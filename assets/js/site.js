@@ -33,8 +33,16 @@
     tsinghua: "清华大学",
     bupt: "北京邮电大学",
     huashunxinan: "华顺信安",
-    scut: "华南理工大学"
+    scut: "华南理工大学",
+    dlut: "大连理工大学"
   };
+
+  const partnerGroups = [
+    { key: "school", title: t("schools") }
+  ].map((group) => ({
+    ...group,
+    partners: siteData.partners.filter((partner) => (partner.category || "school") === group.key)
+  }));
 
   function t(key, ...args) {
     const table = i18n[lang] || i18n.en;
@@ -391,13 +399,14 @@
     const partnerCountHome = document.getElementById("partner-count-home");
     const memberCount = document.getElementById("member-count");
     const partnerCount = document.getElementById("partner-count");
+    const visiblePartnerCount = partnerGroups.reduce((count, group) => count + group.partners.length, 0);
 
     if (publicationCount) {
       publicationCount.textContent = String(siteData.publications.length || 0);
     }
 
     if (partnerCountHome) {
-      partnerCountHome.textContent = String(siteData.partners.length || 0);
+      partnerCountHome.textContent = String(visiblePartnerCount);
     }
 
     if (memberCount) {
@@ -405,7 +414,7 @@
     }
 
     if (partnerCount) {
-      partnerCount.textContent = String(siteData.partners.length || 0);
+      partnerCount.textContent = String(visiblePartnerCount);
     }
   }
 
@@ -498,10 +507,6 @@
       return;
     }
 
-    const groups = [
-      { key: "school", title: t("schools") }
-    ];
-
     const renderPartnerCard = (partner) => `
       <a class="partner-card" href="${partner.url || "#"}" target="_blank" rel="noreferrer" data-partner="${partner.slug || ""}">
         ${
@@ -514,16 +519,15 @@
       </a>
     `;
 
-    container.innerHTML = groups
-      .map((group) => {
-        const partners = siteData.partners.filter((partner) => (partner.category || "school") === group.key);
+    container.innerHTML = partnerGroups
+      .map(({ title, partners }) => {
         if (!partners.length) {
           return "";
         }
 
         return `
           <section class="partner-group">
-            <h3 class="partner-group-title">${group.title}</h3>
+            <h3 class="partner-group-title">${title}</h3>
             <div class="partner-grid">
               ${partners
                 .map((partner) => {

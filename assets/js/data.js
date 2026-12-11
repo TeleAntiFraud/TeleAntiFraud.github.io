@@ -2,6 +2,25 @@ window.TAF_SITE = {
   publications: [
     {
       title:
+        "Can Agents Keep Up with Time? An Empirical Analysis of Temporal Adaptation After a Conversational Hiatus",
+      shortTitle: "Can Agents Keep Up with Time?",
+      venue: "arXiv 2026",
+      status: "Preprint",
+      year: "2026",
+      sortDate: "2026-11",
+      summary:
+        "A benchmark that tests whether agents revise their advice when a user resumes a conversation after a scheduled event has passed. The study finds that agents can recognize that an event date has passed and still recommend preparing for it.",
+      image: "assets/img/session-rekindling.png",
+      imageAlt: "Timeline contrasting outdated preparation advice with a clarifying response after a scheduled event has passed",
+      links: {
+        github: "https://github.com/Adoreu2/session-rekindling-benchmark",
+        arxiv: "https://arxiv.org/abs/2611.17806",
+        hfModel: "",
+        hfDataset: ""
+      }
+    },
+    {
+      title:
         "Beyond Risk Cues: A Mechanism-Level Benchmark and Verifiable Debate for Scam Video Detection on the Web",
       shortTitle: "MechScam & ScamCourt",
       venue: "arXiv 2026",
@@ -277,6 +296,27 @@ window.TAF_SITE = {
       handle: "@charlesbcs",
       url: "https://github.com/charlesbcs",
       avatar: "assets/img/members/charlesbcs.png"
+    },
+    {
+      name: "JOKER",
+      role: "Research Contributor",
+      handle: "@DUT-lujunyu",
+      url: "https://github.com/DUT-lujunyu",
+      avatar: "assets/img/members/DUT-lujunyu.png"
+    },
+    {
+      name: "beiduofenYmz",
+      role: "Research Contributor",
+      handle: "@beiduofenYmz",
+      url: "https://github.com/beiduofenYmz",
+      avatar: "assets/img/members/beiduofenYmz.png"
+    },
+    {
+      name: "Hemappsuc",
+      role: "Research Contributor",
+      handle: "@Hemappsuc",
+      url: "https://github.com/Hemappsuc",
+      avatar: "assets/img/members/Hemappsuc.png"
     }
   ],
   partners: [
@@ -351,6 +391,15 @@ window.TAF_SITE = {
       url: "https://www.scut.edu.cn/",
       logo: "assets/img/scut-logo-20260420.png",
       logoText: "SCUT"
+    },
+    {
+      slug: "dlut",
+      name: "Dalian University of Technology",
+      category: "school",
+      type: "Academic Partner",
+      url: "https://www.dlut.edu.cn/",
+      logo: "assets/img/dlut-logo.png",
+      logoText: "DUT"
     }
   ]
 };
