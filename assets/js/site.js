@@ -340,7 +340,7 @@
               <p>${item.summary}</p>
             </div>
             <div class="resource-list">
-              ${createResourceLink("GitHub", item.links.github, "github")}
+              ${createResourceLink("GitHub", item.links.github || item.links.code, "github")}
               ${createResourceLink("arXiv", item.links.arxiv, "arxiv")}
               ${createResourceLink("HF Model", item.links.hfModel, "hf-model")}
               ${createResourceLink("HF Dataset", item.links.hfDataset, "hf-dataset")}
@@ -374,7 +374,7 @@
             </div>
             <div class="publication-side">
               <div class="resource-list">
-                ${createResourceLink("GitHub", item.links.github, "github")}
+                ${createResourceLink("GitHub", item.links.github || item.links.code, "github")}
                 ${createResourceLink("arXiv", item.links.arxiv, "arxiv")}
                 ${createResourceLink("HF Model", item.links.hfModel, "hf-model")}
                 ${createResourceLink("HF Dataset", item.links.hfDataset, "hf-dataset")}

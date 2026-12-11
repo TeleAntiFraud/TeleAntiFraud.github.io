@@ -2,6 +2,103 @@ window.TAF_SITE = {
   publications: [
     {
       title:
+        "Beyond Risk Cues: A Mechanism-Level Benchmark and Verifiable Debate for Scam Video Detection on the Web",
+      shortTitle: "MechScam & ScamCourt",
+      venue: "arXiv 2026",
+      status: "Preprint",
+      year: "2026",
+      sortDate: "2026-11",
+      summary:
+        "A mechanism-level scam video benchmark with evidence-grounded annotations, paired with a debate framework that verifies citations to distinguish scams from similar benign content.",
+      image: "assets/img/mechscam.jpg",
+      imageAlt: "MechScam benchmark construction overview",
+      links: {
+        github: "https://github.com/SuperYFan/MechScam",
+        arxiv: "https://arxiv.org/abs/2611.06110",
+        hfModel: "",
+        hfDataset: ""
+      }
+    },
+    {
+      title:
+        "FRAUDSkill: Structured Frozen-Weight Skill Optimization for Audio Anti-Fraud Detection",
+      shortTitle: "FRAUDSkill",
+      venue: "arXiv 2026",
+      status: "Preprint",
+      year: "2026",
+      sortDate: "2026-09",
+      summary:
+        "A frozen-weight audio anti-fraud framework that optimizes external skill programs, route policies, and decision rules, with structured output control and validation-guided multi-path inference.",
+      image: "assets/img/fraudskill.png",
+      imageAlt: "FRAUDSkill optimization and inference framework",
+      links: {
+        github: "",
+        code: "https://anonymous.4open.science/r/FRAUDSKILL-114514",
+        arxiv: "https://arxiv.org/abs/2609.18766",
+        hfModel: "",
+        hfDataset: ""
+      }
+    },
+    {
+      title:
+        "TeleAntiFraud 2.0: A Refreshable, Profile-Grounded, and Audio-Based Benchmark for Telecom Fraud Detection",
+      shortTitle: "TeleAntiFraud 2.0",
+      venue: "arXiv 2026",
+      status: "Preprint",
+      year: "2026",
+      sortDate: "2026-09",
+      summary:
+        "A refreshable audio benchmark built from profile-grounded fraud and near-domain benign dialogues, using mixed-tree generation and monthly frozen evaluation sets to assess telecom fraud detection.",
+      image: "assets/img/teleantifraud-2.png",
+      imageAlt: "TeleAntiFraud 2.0 generation and evaluation framework",
+      links: {
+        github: "https://github.com/muqovo/TeleAntiFraud-2.0",
+        arxiv: "https://arxiv.org/abs/2609.18748",
+        hfModel: "",
+        hfDataset: ""
+      }
+    },
+    {
+      title:
+        "RiskChainBench: A Benchmark for Obfuscated Platform Message Restoration and Evidence-Grounded Web Investigation",
+      shortTitle: "RiskChainBench",
+      venue: "arXiv 2026",
+      status: "Preprint",
+      year: "2026",
+      sortDate: "2026-09",
+      summary:
+        "A two-stage benchmark linking obfuscated message restoration to evidence-grounded web investigation, with separate task scoring and a frozen entry gate for end-to-end evaluation.",
+      image: "assets/img/riskchainbench.png",
+      imageAlt: "RiskChainBench restoration and web investigation overview",
+      links: {
+        github: "https://github.com/mattheliu/riskchainbench",
+        arxiv: "https://arxiv.org/abs/2609.16900",
+        hfModel: "",
+        hfDataset: ""
+      }
+    },
+    {
+      title:
+        "FraudSMSWalker: Benchmarking Agentic Large Language Models for SMS-to-Webpage Fraud Detection",
+      shortTitle: "FraudSMSWalker",
+      venue: "arXiv 2026",
+      status: "Preprint",
+      year: "2026",
+      sortDate: "2026-06",
+      summary:
+        "A bilingual SMS-to-webpage fraud benchmark that masks URL and domain cues to evaluate whether web agents make accurate, evidence-grounded judgments across fraudulent and hard benign service scenarios.",
+      image: "assets/img/fraudsmswalker.png",
+      imageAlt: "FraudSMSWalker benchmark and browser-agent evaluation overview",
+      links: {
+        github: "",
+        code: "https://anonymous.4open.science/w/FraudMessageWalker-Bench",
+        arxiv: "https://arxiv.org/abs/2606.16659",
+        hfModel: "",
+        hfDataset: ""
+      }
+    },
+    {
+      title:
         "SAFE-QAQ: End-to-End Slow-Thinking Audio-Text Fraud Detection via Reinforcement Learning",
       shortTitle: "SAFE-QAQ",
       venue: "ACL 2026 Main",
@@ -166,6 +263,20 @@ window.TAF_SITE = {
       handle: "@ATang0729",
       url: "https://github.com/ATang0729",
       avatar: "assets/img/members/ATang0729.png"
+    },
+    {
+      name: "Yifan Wang",
+      role: "Research Contributor",
+      handle: "@SuperYFan",
+      url: "https://github.com/SuperYFan",
+      avatar: "assets/img/members/SuperYFan.png"
+    },
+    {
+      name: "charles不吃素",
+      role: "Research Contributor",
+      handle: "@charlesbcs",
+      url: "https://github.com/charlesbcs",
+      avatar: "assets/img/members/charlesbcs.png"
     }
   ],
   partners: [
