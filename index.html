@@ -14,7 +14,9 @@
       href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Source+Serif+4:wght@400;600;700&amp;display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/css/styles.css?v=20261211a" />
+    <link rel="stylesheet" href="assets/css/styles.css?v=classic-4" />
+    <link rel="stylesheet" href="assets/css/research.css?v=classic-4" />
+    <link rel="stylesheet" href="assets/css/home.css?v=classic-4" />
   </head>
   <body data-page="home" data-lang="en" data-asset-prefix="">
     <div class="site-shell">
@@ -39,138 +41,152 @@
       <main>
         <section class="hero">
           <div class="hero-copy">
-            <p class="eyebrow">Telecom anti-fraud research</p>
-            <h1>TeleAntiFraud research</h1>
-            <p class="lead">
-              Jointly initiated with
-              <strong>People's Public Security University of China</strong>,
-              the community focuses on public datasets, model releases,
-              benchmarks, and reproducible research infrastructure for telecom
-              fraud detection.
-            </p>
-            <div class="hero-metrics">
-              <div class="metric-card">
-                <strong id="publication-count"></strong>
-                <span>Research papers</span>
-              </div>
-              <div class="metric-card">
-                <strong id="partner-count-home"></strong>
-                <span>Collaborating institutions</span>
-              </div>
-              <div class="metric-card">
-                <strong>Open</strong>
-                <span>Code, model, dataset</span>
-              </div>
-            </div>
+            <p class="eyebrow"><span class="sound-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Telecom anti-fraud research community</p>
+            <h1>TeleAntiFraud</h1>
+            <p class="lead">Co-founded with the <strong>People's Public Security University of China</strong>, we share datasets, models and benchmarks for reproducible research on telecom fraud.</p>
             <div class="hero-actions">
-              <a class="button button-primary" href="publications.html"
-                >Explore Publications</a
-              >
-              <a class="button button-secondary" href="community.html"
-                >View Community</a
-              >
+              <a class="button button-primary" href="#research-map">Explore research <span aria-hidden="true">↓</span></a>
+              <a class="button button-secondary" href="publications.html">Publications</a>
+            </div>
+            <div class="hero-metrics">
+              <a class="metric-card" href="publications.html">
+                <strong id="publication-count"></strong>
+                <span>Papers</span>
+              </a>
+              <a class="metric-card" href="community.html">
+                <strong id="member-count"></strong>
+                <span>Members</span>
+              </a>
+              <a class="metric-card" href="#school-heading">
+                <strong id="partner-count-home"></strong>
+                <span>Universities</span>
+              </a>
             </div>
           </div>
-          <aside class="hero-panel">
-            <div class="hero-slider" id="hero-slider"></div>
-          </aside>
+          <div class="globe-stage">
+            <canvas class="globe" aria-hidden="true"></canvas>
+            <button class="motion-toggle" type="button"></button>
+          </div>
         </section>
 
         <section class="home-columns">
           <article class="feature-card">
-            <p class="section-tag">Public Resources</p>
-            <h2>Open materials already available</h2>
+            <p class="section-tag">Open research</p>
+            <h2>Open resources</h2>
             <div class="resource-stack">
               <a
                 class="resource-panel"
-                href="publications.html#teleantifraud-28k"
+                href="https://huggingface.co/datasets/JimmyMa99/TeleAntiFraud" target="_blank" rel="noreferrer"
               >
+                <span class="resource-symbol"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg></span>
                 <strong>TeleAntiFraud Dataset</strong>
-                <span>Dataset release and publication entry</span>
+                <span>Audio and text data on Hugging Face</span>
               </a>
               <a
                 class="resource-panel"
-                href="publications.html#teleantifraud-28k"
+                href="https://huggingface.co/JimmyMa99/AntiFraud-SFT" target="_blank" rel="noreferrer"
               >
+                <span class="resource-symbol"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg></span>
                 <strong>AntiFraud-SFT Model</strong>
-                <span>Model release and publication entry</span>
+                <span>Model weights on Hugging Face</span>
               </a>
               <a class="resource-panel" href="publications.html">
+                <span class="resource-symbol"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M13 2H5v20h14V8zM13 2v6h6M9 13h6m-6 4h5"/></svg></span>
                 <strong>Papers and Repositories</strong>
                 <span>GitHub, arXiv, model, and dataset entry points</span>
               </a>
             </div>
           </article>
-          <article class="feature-card">
-            <p class="section-tag">Latest News</p>
-            <h2>Recent progress</h2>
-            <div class="news-list">
-              <article class="news-item">
-                <span class="news-date">2026</span>
+          <article class="feature-card" id="milestones">
+            <p class="section-tag">Research progress</p>
+            <h2>Research milestones</h2>
+            <ol class="news-list">
+              <li class="news-item">
+                <time datetime="2026-11">Nov 2026</time>
+                <div>
+                  <a class="news-link" href="publications.html#mechscam-scamcourt">MechScam and ScamCourt preprint released</a>
+                  <p>Detecting scam videos by identifying fraud mechanisms and verifying evidence.</p>
+                </div>
+              </li>
+              <li class="news-item">
+                <time datetime="2026-09">Sep 2026</time>
+                <div>
+                  <a class="news-link" href="publications.html#teleantifraud-2-0">TeleAntiFraud 2.0 preprint released</a>
+                  <p>An audio benchmark with user profiles and monthly evaluation sets.</p>
+                </div>
+              </li>
+              <li class="news-item">
+                <time datetime="2026">2026</time>
                 <div>
                   <a class="news-link" href="publications.html#safe-qaq">SAFE-QAQ accepted to ACL 2026 Main Conference</a>
-                  <p>
-                    End-to-end slow-thinking audio-text fraud detection via
-                    reinforcement learning.
-                  </p>
+                  <p>Reinforcement learning for fraud detection using audio and text.</p>
                 </div>
-              </article>
-              <article class="news-item">
-                <span class="news-date">2025</span>
+              </li>
+              <li class="news-item">
+                <time datetime="2025">2025</time>
                 <div>
                   <a class="news-link" href="publications.html#teleantifraud-28k">TeleAntiFraud-28k accepted to ACM MM 2025</a>
-                  <p>
-                    Public dataset and benchmark for telecom fraud detection.
-                  </p>
+                  <p>The dataset, AntiFraud-SFT model and evaluation code are public.</p>
                 </div>
-              </article>
-              <article class="news-item">
-                <span class="news-date">Release</span>
-                <div>
-                  <a class="news-link" href="publications.html#teleantifraud-28k">Dataset and model resources are public</a>
-                  <p>
-                    Current releases include code, arXiv pages, Hugging Face
-                    model, and dataset access.
-                  </p>
-                </div>
-              </article>
-            </div>
+              </li>
+            </ol>
           </article>
         </section>
 
-        <section class="home-publications">
+        <section class="home-publications map-section" id="research-map" aria-labelledby="map-title">
+          <div class="section-head">
+            <div>
+              <p class="section-tag">Research areas</p>
+              <h2 id="map-title">Research map</h2>
+            </div>
+            <a class="text-link" href="publications.html?view=map">Filter papers ↗</a>
+          </div>
+          <div id="home-map"></div>
+        </section>
+
+        <section class="home-publications featured" id="featured">
           <div class="section-head">
             <div>
               <p class="section-tag">Featured Publications</p>
-              <h2>Selected papers and associated resources</h2>
+              <h2>Selected papers</h2>
             </div>
             <a class="text-link" href="publications.html">View full list</a>
           </div>
-          <div class="publication-preview" id="publication-preview"></div>
+          <div class="spotlight">
+            <aside class="hero-panel">
+              <div class="hero-slider" id="hero-slider"></div>
+            </aside>
+            <div class="publication-preview" id="publication-preview"></div>
+          </div>
         </section>
 
         <section class="cta-band">
           <div>
-            <p class="section-tag">Community</p>
-            <h2>Members and collaborating institutions</h2>
-            <p>
-              A growing network of researchers, contributors, and academic
-              partners working on open telecom anti-fraud research.
-            </p>
+            <h2>Join our research community</h2>
+            <p>Share data, reproduce experiments or build evaluation benchmarks with researchers and developers.</p>
           </div>
-          <a class="button button-primary" href="community.html"
-            >Community</a
-          >
+          <div class="join-buttons">
+            <a class="button button-primary" href="https://my.feishu.cn/share/base/form/shrcn7sX3k8gtwXdaHd4SJG92ig" target="_blank" rel="noreferrer">Join us ↗</a>
+            <a class="button button-secondary" href="https://github.com/TeleAntiFraud" target="_blank" rel="noreferrer">GitHub ↗</a>
+          </div>
+        </section>
+
+        <section class="school-wall" aria-labelledby="school-heading">
+          <h2 id="school-heading">Partners</h2>
+          <dl class="partner-totals"></dl>
+          <ul id="school-list" aria-label="Featured universities"></ul>
         </section>
       </main>
 
-      <footer class="site-footer">
+      <footer class="site-footer" id="footer">
         <p>TeleAntiFraud Community</p>
         <p>An open-source telecom anti-fraud research community for a global audience.</p>
       </footer>
     </div>
 
-    <script src="assets/js/data.js?v=20261211d"></script>
-    <script src="assets/js/site.js?v=20261211d"></script>
+    <script src="assets/js/data.js?v=classic-4"></script>
+    <script src="assets/js/research.js?v=classic-4"></script>
+    <script src="assets/js/site.js?v=classic-4"></script>
+    <script src="assets/js/globe.js?v=classic-4"></script>
   </body>
 </html>

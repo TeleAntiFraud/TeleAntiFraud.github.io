@@ -4,6 +4,13 @@ window.TAF_SITE = {
       title:
         "Can Agents Keep Up with Time? An Empirical Analysis of Temporal Adaptation After a Conversational Hiatus",
       shortTitle: "Can Agents Keep Up with Time?",
+      topic: "agents",
+      summaryZh: "研究用户隔一段时间回到对话后，智能体能否发现时间变化，并据此更新建议。",
+      citation: {
+        key: "su2026agentstimeempiricalanalysis",
+        authors: "Hongguan Su and Ming Wang and Shun Zhang and Yifan Wang and Rong Yin and Zhiming Ma and Mengzheng Yang and Peng Chen",
+        primaryClass: "cs.AI"
+      },
       venue: "arXiv 2026",
       status: "Preprint",
       year: "2026",
@@ -23,6 +30,14 @@ window.TAF_SITE = {
       title:
         "Beyond Risk Cues: A Mechanism-Level Benchmark and Verifiable Debate for Scam Video Detection on the Web",
       shortTitle: "MechScam & ScamCourt",
+      topic: "video",
+      featured: true,
+      summaryZh: "从诈骗机制出发标注网络视频，通过可核验的证据和多方辩论判断视频是否涉及诈骗。",
+      citation: {
+        key: "wang2026riskcuesmechanismlevelbenchmark",
+        authors: "Yifan Wang and Junyu Lu and Shun Zhang and Chaozhuo Li and Fanliang Bu and Rong Yin and Lingbin Bu and Changrong Min and Peng Chen",
+        primaryClass: "cs.AI"
+      },
       venue: "arXiv 2026",
       status: "Preprint",
       year: "2026",
@@ -42,6 +57,13 @@ window.TAF_SITE = {
       title:
         "FRAUDSkill: Structured Frozen-Weight Skill Optimization for Audio Anti-Fraud Detection",
       shortTitle: "FRAUDSkill",
+      topic: "audio",
+      summaryZh: "冻结模型权重，在验证集上优化技能、路由与决策规则，提升语音诈骗检测能力。",
+      citation: {
+        key: "hu2026fraudskillstructuredfrozenweightskill",
+        authors: "Chengxian Hu and Zhiming Ma and Mingjun Pan and Yifan Wang and Shun Zhang and Qifan Wang and Zhilei Zhao and Yijin Zhou and Yuxi Zhao and Huiyuan Liu and Peidong Wang and Peng Chen",
+        primaryClass: "cs.SD"
+      },
       venue: "arXiv 2026",
       status: "Preprint",
       year: "2026",
@@ -62,6 +84,14 @@ window.TAF_SITE = {
       title:
         "TeleAntiFraud 2.0: A Refreshable, Profile-Grounded, and Audio-Based Benchmark for Telecom Fraud Detection",
       shortTitle: "TeleAntiFraud 2.0",
+      topic: "audio",
+      featured: true,
+      summaryZh: "利用用户画像构建诈骗与易混淆的正常对话，按月更新语音评测集，检验模型应对新型骗局的能力。",
+      citation: {
+        key: "liu2026teleantifraud20refreshableprofilegrounded",
+        authors: "Huiyuan Liu and Zhiming Ma and Yanxing Liu and Shun Zhang and Qifan Wang and Di Liu and Yifan Wang and Yuyang Deng and Haoyang Meng and Yijin Zhou and Yuxi Zhao and Chengxian Hu and Peidong Wang and Peng Chen",
+        primaryClass: "cs.SD"
+      },
       venue: "arXiv 2026",
       status: "Preprint",
       year: "2026",
@@ -81,6 +111,13 @@ window.TAF_SITE = {
       title:
         "RiskChainBench: A Benchmark for Obfuscated Platform Message Restoration and Evidence-Grounded Web Investigation",
       shortTitle: "RiskChainBench",
+      topic: "web",
+      summaryZh: "评测模型能否还原经过混淆的平台消息，再根据网页证据完成风险调查。",
+      citation: {
+        key: "liu2026riskchainbenchbenchmarkobfuscatedplatform",
+        authors: "ZhuoXin Liu and Zhiming Ma and Ying Zhang and Mengzheng Yang and Yifan Wang and Zhengqi Huang and Yanhan Zhou and Zekun Lin and Jun Zhang and Shun Zhang and Yue Chen and Qiao Zhao and Peng Chen",
+        primaryClass: "cs.CL"
+      },
       venue: "arXiv 2026",
       status: "Preprint",
       year: "2026",
@@ -100,6 +137,14 @@ window.TAF_SITE = {
       title:
         "FraudSMSWalker: Benchmarking Agentic Large Language Models for SMS-to-Webpage Fraud Detection",
       shortTitle: "FraudSMSWalker",
+      topic: "web",
+      featured: true,
+      summaryZh: "跟踪短信中的链接，结合落地页识别诈骗，评测智能体在中英文场景下的表现。",
+      citation: {
+        key: "zhou2026fraudsmswalkerbenchmarkingagenticlarge",
+        authors: "Y. H. Zhou and Z. M. Ma and Y. J. Zhou and Y. T. Li and H. X. Xiang and Y. M. Cheng and T. L. Chen and K. J. Zhang and Z. H. Nan and J. H. Ni and Z. Wu and Q. Y. Pan and S. Zhang and S. Cheng and M. Y. Luo",
+        primaryClass: "cs.CL"
+      },
       venue: "arXiv 2026",
       status: "Preprint",
       year: "2026",
@@ -120,6 +165,13 @@ window.TAF_SITE = {
       title:
         "SAFE-QAQ: End-to-End Slow-Thinking Audio-Text Fraud Detection via Reinforcement Learning",
       shortTitle: "SAFE-QAQ",
+      topic: "audio",
+      summaryZh: "通过强化学习让模型结合语音和文本逐步推理，端到端识别电信诈骗。",
+      citation: {
+        key: "wang2026safeqaqendtoendslowthinkingaudiotext",
+        authors: "Peidong Wang and Zhiming Ma and Xin Dai and Yongkang Liu and Shi Feng and Xiaocui Yang and Wenxing Hu and Zhihao Wang and Mingjun Pan and Li Yuan and Daling Wang",
+        primaryClass: "cs.SD"
+      },
       venue: "ACL 2026 Main",
       status: "Accepted",
       year: "2026",
@@ -139,6 +191,14 @@ window.TAF_SITE = {
       title:
         "A Systematic Analysis of the Impact of Persona Steering on LLM Capabilities",
       shortTitle: "Persona Steering",
+      topic: "agents",
+      featured: true,
+      summaryZh: "分析不同角色设定对大语言模型能力的影响，并根据任务动态选择角色。",
+      citation: {
+        key: "chen2026systematicanalysisimpactpersona",
+        authors: "Jiaqi Chen and Ming Wang and Tingna Xie and Shi Feng and Yongkang Liu",
+        primaryClass: "cs.CL"
+      },
       venue: "CogSci 2026",
       status: "Accepted",
       year: "2026",
@@ -158,6 +218,13 @@ window.TAF_SITE = {
       title:
         "TeleAntiFraud-28k: An Audio-Text Slow-Thinking Dataset for Telecom Fraud Detection",
       shortTitle: "TeleAntiFraud-28k",
+      topic: "audio",
+      summaryZh: "面向电信诈骗分析的开源语音与文本数据集，同时提供评测资源和监督微调模型。",
+      citation: {
+        key: "ma2025teleantifraud28kaudiotextslowthinkingdataset",
+        authors: "Zhiming Ma and Peidong Wang and Minhua Huang and Jingpeng Wang and Kai Wu and Xiangzhao Lv and Yachun Pang and Yin Yang and Wenjie Tang and Yuchen Kang",
+        primaryClass: "cs.CL"
+      },
       venue: "ACM MM 2025",
       status: "Accepted",
       year: "2025",
@@ -177,6 +244,13 @@ window.TAF_SITE = {
       title:
         "Fraud-R1: A Multi-Round Benchmark for Assessing the Robustness of LLM Against Augmented Fraud and Phishing Inducements",
       shortTitle: "Fraud-R1",
+      topic: "agents",
+      summaryZh: "通过多轮对话测试大语言模型应对诈骗和钓鱼诱导的能力。",
+      citation: {
+        key: "yang2025fraudr1multiroundbenchmark",
+        authors: "Shu Yang and Shenzhe Zhu and Zeyu Wu and Keyu Wang and Junchi Yao and Junchao Wu and Lijie Hu and Mengdi Li and Derek F. Wong and Di Wang",
+        primaryClass: "cs.CL"
+      },
       venue: "Findings of ACL 2025",
       status: "Accepted",
       year: "2025",
@@ -196,6 +270,14 @@ window.TAF_SITE = {
       title:
         "AnnaAgent: Dynamic Evolution Agent System with Multi-Session Memory for Realistic Seeker Simulation",
       shortTitle: "AnnaAgent",
+      topic: "agents",
+      summaryZh: "利用跨会话记忆和动态演化机制，模拟在多次对话中持续变化的求助者。",
+      citation: {
+        key: "wang2025annaagentdynamicevolutionagent",
+        doi: "https://doi.org/10.18653/v1/2025.findings-acl.1192",
+        authors: "Ming Wang and Peidong Wang and Lin Wu and Xiaocui Yang and Daling Wang and Shi Feng and Yuxin Chen and Bixuan Wang and Yifei Zhang",
+        primaryClass: "cs.CL"
+      },
       venue: "Findings of ACL 2025",
       status: "Accepted",
       year: "2025",
@@ -319,6 +401,8 @@ window.TAF_SITE = {
       avatar: "assets/img/members/Hemappsuc.png"
     }
   ],
+  // Totals include collaborators beyond the featured university logos.
+  partnerTotals: { companies: "30+", schools: "10+" },
   partners: [
     {
       slug: "ppsuc",
@@ -346,6 +430,15 @@ window.TAF_SITE = {
       url: "https://www.buaa.edu.cn/",
       logo: "assets/img/buaa-logo.jpg",
       logoText: "BUAA"
+    },
+    {
+      slug: "dlut",
+      name: "Dalian University of Technology",
+      category: "school",
+      type: "Academic Partner",
+      url: "https://www.dlut.edu.cn/",
+      logo: "assets/img/dlut-logo.png",
+      logoText: "DUT"
     },
     {
       slug: "pku",
@@ -391,15 +484,6 @@ window.TAF_SITE = {
       url: "https://www.scut.edu.cn/",
       logo: "assets/img/scut-logo-20260420.png",
       logoText: "SCUT"
-    },
-    {
-      slug: "dlut",
-      name: "Dalian University of Technology",
-      category: "school",
-      type: "Academic Partner",
-      url: "https://www.dlut.edu.cn/",
-      logo: "assets/img/dlut-logo.png",
-      logoText: "DUT"
     }
   ]
 };
