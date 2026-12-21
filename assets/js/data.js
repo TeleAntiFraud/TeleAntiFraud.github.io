@@ -331,6 +331,27 @@ window.TAF_SITE = {
       avatar: "assets/img/members/charlesbcs.png"
     },
     {
+      name: "beiduofenYmz",
+      role: "Community Administrator",
+      handle: "@beiduofenYmz",
+      url: "https://github.com/beiduofenYmz",
+      avatar: "assets/img/members/beiduofenYmz.png"
+    },
+    {
+      name: "sci-m-wang",
+      role: "Research Contributor",
+      handle: "@sci-m-wang",
+      url: "https://github.com/sci-m-wang",
+      avatar: "assets/img/members/sci-m-wang.png"
+    },
+    {
+      name: "JOKER",
+      role: "Research Contributor",
+      handle: "@DUT-lujunyu",
+      url: "https://github.com/DUT-lujunyu",
+      avatar: "assets/img/members/DUT-lujunyu.png"
+    },
+    {
       name: "Control-derek",
       role: "Research Contributor",
       handle: "@Control-derek",
@@ -366,13 +387,6 @@ window.TAF_SITE = {
       avatar: "assets/img/members/muqovo.png"
     },
     {
-      name: "sci-m-wang",
-      role: "Research Contributor",
-      handle: "@sci-m-wang",
-      url: "https://github.com/sci-m-wang",
-      avatar: "assets/img/members/sci-m-wang.png"
-    },
-    {
       name: "xiaoluo333",
       role: "Research Contributor",
       handle: "@xiaoluo333",
@@ -392,20 +406,6 @@ window.TAF_SITE = {
       handle: "@ATang0729",
       url: "https://github.com/ATang0729",
       avatar: "assets/img/members/ATang0729.png"
-    },
-    {
-      name: "JOKER",
-      role: "Research Contributor",
-      handle: "@DUT-lujunyu",
-      url: "https://github.com/DUT-lujunyu",
-      avatar: "assets/img/members/DUT-lujunyu.png"
-    },
-    {
-      name: "beiduofenYmz",
-      role: "Research Contributor",
-      handle: "@beiduofenYmz",
-      url: "https://github.com/beiduofenYmz",
-      avatar: "assets/img/members/beiduofenYmz.png"
     }
   ],
   // Reported totals include partners outside the featured university list.
