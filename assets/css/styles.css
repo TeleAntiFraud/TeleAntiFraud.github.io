@@ -67,7 +67,7 @@ h2 {
 .site-shell {
   width: min(calc(100% - 32px), var(--max-width));
   margin: 0 auto;
-  padding: 24px 0 0;
+  padding: 24px 0 48px;
 }
 
 .site-header {
@@ -275,59 +275,6 @@ main {
   display: grid;
 }
 
-.signal-network {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  color: var(--accent);
-}
-
-.signal-packets use {
-  stroke-dasharray: 1.1 98.9;
-  animation: transmit 13s linear infinite;
-}
-
-.signal-packets use:nth-child(2) {
-  animation-duration: 17s;
-  animation-delay: -6s;
-}
-
-.signal-packets use:nth-child(3) {
-  animation-delay: -2s;
-  animation-direction: reverse;
-}
-
-.signal-wave {
-  animation: broadcast 4s ease-out infinite;
-}
-
-.signal-check path[pathLength] {
-  stroke-dasharray: 8 100;
-  animation: inspect-signal 8s linear infinite;
-}
-
-.signal-check g {
-  animation: verified 8s ease-out infinite;
-}
-
-@keyframes inspect-signal {
-  0%, 5% { opacity: 0; stroke-dashoffset: 8; }
-  10% { opacity: 1; }
-  42%, 100% { stroke-dashoffset: -100; }
-}
-
-@keyframes verified {
-  0%, 37%, 66%, 100% { opacity: 0; }
-  44%, 52% { opacity: 1; }
-}
-
-.hero.paused .signal-network * {
-  animation-play-state: paused;
-}
-
 .footer-column a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -363,15 +310,6 @@ main {
   border-left: 9px solid;
 }
 
-@keyframes transmit {
-  to { stroke-dashoffset: -100; }
-}
-
-@keyframes broadcast {
-  from { r: 12px; opacity: .95; }
-  to { r: 47px; opacity: 0; }
-}
-
 .page-hero,
 .publication-table-section,
 .community-layout,
@@ -399,16 +337,6 @@ main {
   isolation: isolate;
   overflow: hidden;
   background: linear-gradient(110deg, #fffbf4 25%, #ebf4ec 96%);
-}
-
-.page-art {
-  position: absolute;
-  z-index: -1;
-  right: 0;
-  width: 50%;
-  height: 100%;
-  color: var(--accent);
-  mask-image: linear-gradient(90deg, transparent, #000 36%);
 }
 
 .hero-copy,
@@ -648,11 +576,11 @@ main {
 
 .partner-totals {
   display: flex;
-  gap: clamp(18px, 2.6vw, 40px);
   align-items: center;
+  gap: clamp(14px, 3vw, 42px);
   margin: 0;
-  color: var(--muted);
   font-size: .96rem;
+  color: var(--muted);
 }
 .partner-totals div {
   display: flex;
@@ -660,29 +588,19 @@ main {
   align-items: baseline;
 }
 .partner-totals div + div {
-  padding-left: clamp(18px, 2.6vw, 40px);
   border-left: 1px solid var(--line);
+  padding-left: clamp(14px, 3vw, 42px);
 }
 .partner-totals dd {
   margin: 0;
-  font-size: clamp(1.65rem, 2.6vw, 2.25rem);
+  font-size: clamp(1.6rem, 2.6vw, 2.25rem);
   font-weight: 600;
   color: var(--accent-strong);
   line-height: 1.1;
 }
-#universities .section-head { align-items: center; flex-wrap: wrap; }
-.partner-group .partner-card h3 { overflow-wrap: anywhere; hyphens: auto; }
-@media (max-width: 960px) {
-  #universities .section-head { align-items: flex-start; }
-}
 @media (max-width: 620px) {
-  .partner-totals {
-    gap: 14px;
-    font-size: clamp(.74rem, 3.3vw, .9rem);
-    text-align: center;
-  }
   .partner-totals div { flex-direction: column-reverse; align-items: center; gap: 6px; }
-  .partner-totals div + div { padding-left: 14px; }
+  .partner-totals { font-size: clamp(.73rem, 3.3vw, .9rem); text-align: center; }
 }
 
 .school-wall {
@@ -1129,13 +1047,6 @@ main {
   border-color: rgba(11, 110, 99, 0.2);
 }
 
-.member-card-base {
-  display: grid;
-  justify-items: start;
-  gap: 12px;
-  transition: opacity 220ms ease, transform 220ms ease;
-}
-
 .member-summary {
   display: grid;
   gap: 2px;
@@ -1158,43 +1069,6 @@ main {
   border-radius: 50%;
   object-fit: cover;
   background: linear-gradient(135deg, rgba(11, 110, 99, 0.14), rgba(207, 92, 54, 0.18));
-}
-
-.member-card-overlay {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  align-content: center;
-  justify-items: start;
-  gap: 6px;
-  padding: 18px;
-  background: linear-gradient(180deg, rgba(7, 78, 71, 0.9), rgba(11, 110, 99, 0.92));
-  color: #fff;
-  opacity: 0;
-  transform: scale(1.03);
-  transition: opacity 220ms ease, transform 220ms ease;
-}
-
-.member-card-overlay strong {
-  font-size: 1rem;
-}
-
-.member-card-overlay span {
-  font-size: 0.92rem;
-  line-height: 1.45;
-  color: rgba(255, 255, 255, 0.88);
-}
-
-.member-card:hover .member-card-overlay,
-.member-card:focus-visible .member-card-overlay {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.member-card:hover .member-card-base,
-.member-card:focus-visible .member-card-base {
-  opacity: 0;
-  transform: scale(0.98);
 }
 
 .partner-logo {
@@ -1261,45 +1135,13 @@ main {
 
 .site-footer {
   display: grid;
-  grid-template-columns: 2fr repeat(3, minmax(0, 1fr));
+  grid-template-columns: 2fr repeat(3, 1fr);
   gap: 24px;
-  margin-top: 50px;
-  padding: 44px 10px 48px;
+  margin-top: 42px;
+  padding: 32px 6px 0;
   border-top: 1px solid var(--line);
-  color: #38544f;
+  color: var(--muted);
   font-size: .92rem;
-  position: relative;
-  isolation: isolate;
-}
-/* Keep the poster's bright architectural strokes and tint them with the
-   paper theme's ink. Only the background fades, leaving link text intact. */
-.site-footer::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(90deg, transparent, var(--accent) 10% 90%, transparent);
-  opacity: .17;
-  mask-image: linear-gradient(transparent, black 16% 74%, transparent 99%),
-    url("../img/ppsuc-skyline.png");
-  mask-position: center, center bottom;
-  mask-size: 100% 100%, 101% 111%;
-  mask-repeat: no-repeat;
-  mask-mode: alpha, luminance;
-  mask-composite: intersect;
-}
-@media (min-width: 721px) and (max-width: 960px) {
-  footer.site-footer { grid-template-columns: 1.65fr repeat(3, minmax(0, 1fr)); gap: 18px; }
-}
-@media (max-width: 720px) {
-  .site-footer { margin-top: 34px; padding: 28px 8px 36px; }
-  .site-footer::before {
-    mask-size: 100% 100%, auto 100%;
-    mask-image: linear-gradient(transparent 11%, black 27% 74%, transparent 99%),
-      url("../img/ppsuc-skyline.png");
-    opacity: .13;
-  }
 }
 
 .footer-brand {
@@ -1388,7 +1230,6 @@ main {
 }
 
 @media (max-width: 720px) {
-  .page-art { width: 54%; opacity: .21; mask-image: linear-gradient(90deg, transparent, black); }
   .site-footer {
     grid-template-columns: 1fr 1.4fr 1fr;
     gap: 18px 10px;
@@ -1537,15 +1378,6 @@ main {
     height: 48px;
   }
 
-  .member-card-overlay {
-    display: none;
-  }
-
-  .member-card-base {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
   .publication-row {
     padding: 18px;
     scroll-margin-top: 14px;
@@ -1576,15 +1408,6 @@ main {
     animation: none;
     opacity: 1;
     transform: none;
-  }
-
-  .signal-check,
-  .signal-check g,
-  .signal-check path[pathLength],
-  .signal-packets use,
-  .signal-wave {
-    animation: none;
-    display: none;
   }
 
   .school-wall a:is(:hover, :focus-visible) img {

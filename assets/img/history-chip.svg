@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 320" fill="none" stroke="#befaff" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="top" x2=".73" y2="1">
+      <stop stop-color="#178aa2"/><stop offset=".36" stop-color="#0a435e"/><stop offset=".71" stop-color="#0b3048"/><stop offset="1" stop-color="#117793"/>
+    </linearGradient>
+    <linearGradient id="silicon" x2=".6" y2="1">
+      <stop stop-color="#249eb8"/><stop offset=".45" stop-color="#0d627e"/><stop offset="1" stop-color="#0a213d"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#117793"/><stop offset=".19" stop-color="#0a213d"/><stop offset=".8" stop-color="#091f34"/><stop offset="1" stop-color="#0c4c67"/>
+    </linearGradient>
+    <linearGradient id="pin" x2="0" y2="1">
+      <stop stop-color="#c1fcff"/><stop offset=".35" stop-color="#1cb8cd"/><stop offset=".55" stop-color="#0d435f"/><stop offset="1" stop-color="#6df7ff"/>
+    </linearGradient>
+    <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r=".68" fill="#7eecff" stroke="none"/>
+    </pattern>
+    <g id="traces" stroke="#469fb9" stroke-width="1.1">
+      <path d="M-60 -77V-104L-78 -122H-92M-50 -77V-116L-43 -123V-139M-40 -77V-96L-26 -110V-126M-30 -77V-91L-14 -107V-144M-20 -77V-95M-10 -77V-94L4 -108V-120M0 -77V-89L16 -105V-145M10 -77V-89L31 -110V-127M20 -77V-86L45 -111M30 -77V-87L42 -99H55L66 -110V-135M40 -77V-89H66L82 -105M50 -77V-85H75L88 -98"/>
+      <g fill="#97f7ff" stroke="none">
+        <circle cx="-92" cy="-122" r="2.3"/><circle cx="-43" cy="-139" r="2.2"/>
+        <circle cx="-26" cy="-126" r="1.7"/><circle cx="-14" cy="-144" r="2.5"/>
+        <circle cx="-20" cy="-95" r="1.5"/><circle cx="4" cy="-120" r="1.8"/>
+        <circle cx="16" cy="-145" r="2"/><circle cx="31" cy="-127" r="1.8"/>
+        <circle cx="45" cy="-111" r="1.5"/><circle cx="66" cy="-135" r="2.3"/>
+        <circle cx="82" cy="-105" r="1.5"/><circle cx="88" cy="-98" r="1.9"/>
+      </g>
+    </g>
+    <g id="pin-row">
+      <path id="contact" d="M0 0L-7 8V16L-13 23H-8L-2 16V8L5 0Z" fill="url(#pin)" stroke="#86eeff" stroke-width=".8"/>
+      <use xlink:href="#contact" x="10"/><use xlink:href="#contact" x="20"/>
+    </g>
+    <g id="side" transform="matrix(.86 .54 0 1 -129 0)">
+      <rect width="150" height="22" fill="url(#edge)" stroke-width="1.4"/>
+      <path d="M0 4H150M0 19H150" stroke="#55e8ff" stroke-width=".8"/>
+      <use xlink:href="#pin-row" x="2.5" y="9"/><use xlink:href="#pin-row" x="32.5" y="9"/>
+      <use xlink:href="#pin-row" x="62.5" y="9"/><use xlink:href="#pin-row" x="92.5" y="9"/>
+      <use xlink:href="#pin-row" x="122.5" y="9"/>
+    </g>
+    <g id="etched" stroke="#7ce6fc">
+      <path d="M-57 -62H55M-51 -67H23M28 -67H37M43 -67H57" stroke-dasharray="3 3"/>
+      <path d="M-42 -45V-58M-36 -45V-56M-30 -45V-57M-24 -45V-50L-17 -57M-12 -45V-52L-7 -57M-6 -45V-51M0 -45V-57M6 -45V-51M12 -45V-57M18 -45V-56M24 -45V-51L30 -57M36 -45V-57M42 -45V-57" stroke-width="1.5"/>
+      <circle cx="-62" cy="-62" r="3.5" stroke-width="1.2"/>
+      <path d="M-65 -62H-59M-62 -65V-59"/>
+    </g>
+  </defs>
+  <g transform="translate(240 137)">
+    <g transform="matrix(.805 .56 -.805 .56 0 25)">
+      <use xlink:href="#traces"/><use xlink:href="#traces" transform="rotate(90)"/>
+      <use xlink:href="#traces" transform="rotate(180)"/><use xlink:href="#traces" transform="rotate(270)"/>
+    </g>
+    <use xlink:href="#side"/>
+    <use xlink:href="#side" transform="scale(-1 1)"/>
+    <g transform="matrix(.86 .54 -.86 .54 0 0)">
+      <rect x="-75" y="-75" width="150" height="150" fill="url(#top)" stroke-width="1.9"/>
+      <rect x="-72" y="-72" width="144" height="144" rx="4" fill="url(#dots)" fill-opacity=".48" stroke="#68d8ec"/>
+      <use xlink:href="#etched"/><use xlink:href="#etched" transform="rotate(90)"/>
+      <use xlink:href="#etched" transform="rotate(180)"/><use xlink:href="#etched" transform="rotate(270)"/>
+      <circle cx="-62" cy="62" r="3.7" fill="#ffb562" stroke="none"/>
+      <path d="M-54 -67H-26M19 67H39" stroke="#ffb562" stroke-width="3"/>
+    </g>
+    <path d="M-77 -10V0L0 49L77 0V-10" fill="url(#edge)"/>
+    <path d="M-77 -4L0 45L77 -4M0 38V49" stroke="#72d7ed" stroke-width=".8"/>
+    <g transform="matrix(.86 .54 -.86 .54 0 -10)">
+      <rect x="-45" y="-45" width="90" height="90" fill="url(#silicon)" stroke-width="2"/>
+      <rect x="-41" y="-41" width="82" height="82" rx="2" fill="url(#dots)" fill-opacity=".44" stroke="#69e6fa"/>
+      <path d="M-35 -24V-35H-24M35 -24V-35H24M-35 24V35H-24M35 24V35H24" stroke-width="2"/>
+      <path d="M-29 23L-14 -23H-3L12 23H3L0 13H-17L-20 23ZM-14 5H-3L-8.5 -13ZM18 -23H27V23H18Z" fill-rule="evenodd" stroke="none" fill="#d1fdff"/>
+    </g>
+  </g>
+</svg>

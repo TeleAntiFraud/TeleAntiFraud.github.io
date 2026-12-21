@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="enamel" x2=".72" y2="1">
+      <stop stop-color="#15829c"/><stop offset=".39" stop-color="#0c405c"/>
+      <stop offset=".82" stop-color="#091f3e"/><stop offset="1" stop-color="#10486a"/>
+    </linearGradient>
+    <linearGradient id="top" x1="0" y1="1" x2=".85" y2="0">
+      <stop stop-color="#12637b"/><stop offset=".48" stop-color="#48bed1"/>
+      <stop offset="1" stop-color="#146181"/>
+    </linearGradient>
+    <linearGradient id="side" x1=".4" y1="0" x2=".15" y2="1">
+      <stop stop-color="#147495"/><stop offset=".38" stop-color="#0b2f50"/>
+      <stop offset=".9" stop-color="#071c37"/><stop offset="1" stop-color="#186585"/>
+    </linearGradient>
+    <linearGradient id="rim" x1=".1" y1=".22" x2=".88" y2=".75">
+      <stop stop-color="#e0ffff"/><stop offset=".22" stop-color="#3ec7db"/>
+      <stop offset=".48" stop-color="#a2fcff"/><stop offset=".74" stop-color="#2485a7"/>
+      <stop offset="1" stop-color="#85f8ff"/>
+    </linearGradient>
+    <radialGradient id="chrome" gradientUnits="userSpaceOnUse" cx="95" cy="-19" r="79">
+      <stop offset=".618" stop-color="#8feeff"/><stop offset=".65" stop-color="#197ca1"/>
+      <stop offset=".74" stop-color="#0d324c"/><stop offset=".8" stop-color="#126487"/>
+      <stop offset=".89" stop-color="#7ae3ec"/><stop offset=".91" stop-color="#ccffff"/>
+      <stop offset=".945" stop-color="#339db2"/><stop offset="1" stop-color="#15647f"/>
+    </radialGradient>
+    <pattern id="etch" patternUnits="userSpaceOnUse" width="5" height="5">
+      <circle cx="1.5" cy="1.5" r=".76" fill="#98fbff" opacity=".43"/>
+    </pattern>
+    <g id="socket" stroke="#8cebf4">
+      <ellipse rx="23" ry="10.5" cy="1" fill="#11445b" stroke-width="1.4"/>
+      <ellipse rx="23" ry="10.5" cy="-3" fill="#146f82"/>
+      <ellipse rx="18.5" ry="8.5" cy="-3" fill="#041d32" stroke="#44bdd1"/>
+    </g>
+    <g id="routes" stroke="#55cddc" stroke-width="1.15">
+      <path d="M1 40H21L31 50H45M1 55H23L32 64H54M1 75H22L29 68H40M1 93H30L39 84H48"/>
+      <path d="M6 108H25L39 94H61M6 20H28L49 41H60M1 29H24L36 41" opacity=".51"/>
+      <g fill="#95f9ff" stroke="none">
+        <circle cx="21" cy="40" r="2"/><circle cx="32" cy="64" r="2"/>
+        <circle cx="22" cy="75" r="1.5"/><circle cx="30" cy="93" r="2"/>
+        <circle cx="39" cy="94" r="1.5"/><circle cx="28" cy="20" r="1.5"/>
+      </g>
+    </g>
+    <g id="fastener">
+      <circle r="4.4" fill="#0d4358" stroke="#83eaff"/>
+      <path d="M-1.6 1.6L1.6-1.6" stroke="#befaff" stroke-width="1.6"/>
+    </g>
+  </defs>
+
+  <!-- Isometric housing and two sockets -->
+  <path d="M126 127L174 100.6 364 132.9 316 159.3Z" fill="url(#top)" stroke="#befaff" stroke-width="1.6"/>
+  <path d="M126 127L174 100.6 364 132.9 316 159.3Z" fill="url(#etch)"/>
+  <path d="M132 126L175 103 357 134M143 122L322 153" stroke="#b2fbff" opacity=".63"/>
+  <g transform="matrix(1 .17 0 1 150 113.8)">
+    <use href="#socket" x="31"/><use href="#socket" x="159"/>
+    <!-- Reflective U-shaped shackle -->
+    <path d="M16-4V-19A79 79 0 0 1 174-19V-4Q159 5 144-4V-19A49 49 0 0 0 46-19V-4Q31 5 16-4Z"
+          fill="url(#chrome)" stroke="#a9f7ff" stroke-width="1.5"/>
+    <path d="M16-8V-19A79 79 0 0 1 174-19V-9" stroke="#43d9ff" stroke-width="7" opacity=".12"/>
+    <path d="M22-5V-19A73 73 0 0 1 168-19V-6M42-4V-19A53 53 0 0 1 148-19V-5" stroke="#dcffff" opacity=".7"/>
+    <path d="M31-5V-19A64 64 0 0 1 159-19V-5" stroke="#94eaf9" stroke-dasharray="1 3" opacity=".62"/>
+    <path d="M24-51A78 78 0 0 1 98-97M110-90A72 72 0 0 1 152-63" stroke="#fff" stroke-width="2"/>
+    <path d="M17-16Q31-8 45-16M145-16Q159-8 173-16" stroke="#0d425c" stroke-width="2"/>
+    <path d="M17-14Q31-6 45-14M145-14Q159-6 173-14" stroke="#caffff"/>
+  </g>
+
+  <g transform="matrix(1 -.55 0 1 316 159.3)">
+    <path d="M0 0H48V130H0Z" fill="url(#side)" stroke="#74d9ee" stroke-width="1.6"/>
+    <path d="M0 0H48V130H0Z" fill="url(#etch)" opacity=".48"/>
+    <path d="M4 0V130M42 0V130M9 10H36V119H9Z" stroke="#71cbeb" opacity=".6"/>
+    <path d="M15 23H30M15 29H30M15 35H30M15 41H30M15 47H30" stroke="#82e1ed" stroke-width="2.3"/>
+    <rect x="15" y="65" width="16" height="42" rx="5" fill="#071f33" stroke="#357e91"/>
+    <path d="M23 75V91" stroke="#24b5cd" stroke-width="3.5"/>
+    <circle cx="23" cy="99" r="3" fill="#ffb978"/>
+  </g>
+
+  <g transform="matrix(1 .17 0 1 126 127)">
+    <rect width="190" height="130" fill="url(#enamel)" stroke="url(#rim)" stroke-width="2"/>
+    <rect x="3" y="3" width="184" height="124" fill="url(#etch)" opacity=".55"/>
+    <path d="M0 0H190L184 6H6L0 0M0 0V130L6 124V6Z" fill="#c1fbff" opacity=".25"/>
+    <rect x="6" y="6" width="178" height="118" stroke="#83deed" opacity=".7"/>
+    <use href="#routes"/><use href="#routes" transform="translate(190) scale(-1 1)"/>
+    <use href="#fastener" x="15" y="15"/><use href="#fastener" x="175" y="15"/>
+    <use href="#fastener" x="15" y="115"/><use href="#fastener" x="175" y="115"/>
+    <g transform="translate(95 65)">
+      <circle r="51" stroke="#3484a0" stroke-width="1.5"/>
+      <circle r="47" fill="#061c32" stroke="url(#rim)" stroke-width="2"/>
+      <circle r="42.5" fill="url(#side)" stroke="#8df6ff" stroke-width="4" stroke-dasharray=".6 3.85"/>
+      <circle r="37.5" fill="url(#enamel)" stroke="#69cfe4"/>
+      <path d="M-35-32A47 47 0 0 1 8-46M46 7A47 47 0 0 1 41 23" stroke="#e5ffff" stroke-width="2.8"/>
+      <path d="M-24 40A47 47 0 0 1-35 31" stroke="#ffc488" stroke-width="3"/>
+      <path d="M-6 3A14 14 0 1 1 6 3L10 22H-10Z" stroke="#8afffb" opacity=".18" stroke-width="10"/>
+      <path d="M-6 3A14 14 0 1 1 6 3L10 22H-10Z" fill="#06192d" stroke="#d2ffff" stroke-width="2.1"/>
+      <path d="M-11-8A11 11 0 0 1 2-21M8 19H-5" stroke="#51bdd2" stroke-width="2.4"/>
+    </g>
+    <circle cx="21" cy="40" r="2.4" fill="#ffbd78"/>
+    <path d="M0 32V0H52M151 130H190V105" stroke="#d4ffff" stroke-width="2"/>
+  </g>
+  <g stroke="#67dbff" stroke-width="1.2">
+    <path d="M126 182L102 178 88 164H69M126 202L85 195M126 220L112 218 95 235H81M364 187L389 173H412M364 200L388 187H401" opacity=".52"/>
+    <g fill="#a8ffff" stroke="none">
+      <circle cx="69" cy="164" r="2"/><circle cx="85" cy="195" r="1.7"/>
+      <circle cx="81" cy="235" r="1.5"/><circle cx="412" cy="173" r="2.3"/><circle cx="401" cy="187" r="1.6"/>
+    </g>
+  </g>
+</svg>

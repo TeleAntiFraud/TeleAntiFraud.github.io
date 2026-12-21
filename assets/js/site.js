@@ -14,8 +14,6 @@
       showAllMembers: (count) => `Show All Members (${count})`,
       collapseMembers: "Collapse Members",
       schools: "Featured universities",
-      schoolTotal: "Partner universities",
-      companyTotal: "Partner companies",
       companies: "Companies"
     },
     zh: {
@@ -23,8 +21,6 @@
       showAllMembers: (count) => `展开全部成员（${count}）`,
       collapseMembers: "收起成员",
       schools: "部分合作高校",
-      schoolTotal: "合作学校",
-      companyTotal: "合作公司",
       companies: "合作企业"
     }
   };
@@ -245,103 +241,6 @@
     `;
   }
 
-  function renderSignalNetwork() {
-    const hero = document.querySelector(".hero");
-    if (!hero) return;
-
-    // Reuse each route for the stationary link and its moving signal.
-    const routes = [
-      "M-20 94 Q42 30 120 49 T301 47 Q396 -4 490 66 T672 111 Q734 92 826 -12",
-      "M492 -12 Q604 0 672 111 T706 331 Q653 468 533 475 T310 516 Q150 432 -20 533",
-      "M465 564 Q612 532 706 331 T1026 126 Q1128 115 1200 32"
-    ];
-    const nodes = [
-      [12, 152], [34, 37], [120, 49], [221, 16], [301, 47], [410, 18], [490, 66],
-      [568, 31], [632, 175], [737, 193], [671, 251], [706, 331], [762, 417],
-      [650, 487], [533, 475], [434, 529], [310, 516], [171, 479], [75, 536],
-      [1097, 38], [1152, 124], [1155, 414], [1088, 518]
-    ];
-    hero.insertAdjacentHTML("afterbegin", `
-      <svg class="signal-network" aria-hidden="true" focusable="false"
-           viewBox="0 0 1180 550" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          ${routes.map((d, i) => `<path id="route-${i}" pathLength="100" d="${d}" />`).join("")}
-        </defs>
-        <g fill="none" stroke="currentColor">
-          <path opacity=".42" d="M-8 10 34 37 120 49 221 16 301 47 410 18 490 66 568 31 672 111 737 193 671 251 706 331 762 417 650 487 533 475 434 529 310 516 171 479 75 536 -10 457
-            M34 37 12 152 -8 191 M120 49 167 -8 M410 18 568 31 636 -9
-            M490 66 632 175 672 111 671 251 632 175 737 193 706 331 650 487 684 556
-            M533 475 631 402 650 487 434 529 M171 479 215 568 M1032 -8 1097 38 1152 124 1190 210
-            M1097 38 1190 30 M1200 316 1155 414 1088 518 1198 471 1155 414 M1088 518 946 564" />
-          ${routes.map((_, i) => `<use href="#route-${i}" opacity=".72" />`).join("")}
-          <g class="signal-packets" stroke-width="3" stroke-linecap="round">
-            ${routes.map((_, i) => `<use href="#route-${i}" />`).join("")}
-          </g>
-        </g>
-        <g fill="currentColor">
-          ${nodes.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" />`).join("")}
-          <g transform="translate(672 111)">
-            <circle class="relay-core" r="5" />
-            <g stroke="currentColor" fill="none">
-              <circle r="12" />
-              <circle r="21" opacity=".55" />
-              <circle class="signal-wave" r="21" />
-            </g>
-          </g>
-        </g>
-        <g class="signal-check">
-          <path d="M490 66 Q584 136 672 111" stroke="#b45121" stroke-width="3"
-                fill="none" pathLength="100" stroke-linecap="round" />
-          <g transform="translate(672 111)">
-            <circle r="13" fill="currentColor" />
-            <path d="M-6 0 -2 4 6 -5" stroke="white" stroke-width="2.5" fill="none" />
-          </g>
-        </g>
-      </svg>
-    `);
-
-    const network = hero.querySelector(".signal-network");
-    const interactive = window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)");
-    hero.addEventListener("pointermove", (event) => {
-      if (!interactive.matches || hero.classList.contains("paused")) return;
-      const bounds = network.getBoundingClientRect();
-      network.style.setProperty("--pointer", `${event.clientX - bounds.left}px ${event.clientY - bounds.top}px`);
-    });
-    hero.addEventListener("pointerleave", () => network.style.removeProperty("--pointer"));
-  }
-
-  function renderPageArt() {
-    const banner = document.querySelector(".page-hero");
-    if (!banner) return;
-    const people = document.body.dataset.page === "community";
-    const lines = [];
-    if (people) {
-      // Each orbit represents a community member.
-      const count = siteData.members.length;
-      for (let i = 0; i < count; i++) {
-        const angle = i * 180 / count;
-        const a = 150 + 24 * Math.sin(i * 13);
-        lines.push(`<g transform="rotate(${angle} 290 120)">
-          <ellipse cx="290" cy="120" rx="${a}" ry="64" stroke="currentColor" opacity=".22" />
-          <circle cx="${290 + a * (i % 2 ? 1 : -1)}" cy="120" r="5.5"
-            stroke="#fffdf6" stroke-width="2" fill="${i % 5 === 0 ? "#c9763b" : "currentColor"}" />
-        </g>`);
-      }
-    } else {
-      for (let i = -12; i <= 12; i++) {
-        const k = i / 12;
-        lines.push(`<path d="M0 120 Q80 ${80 + 45*k} 142 120
-          C235 ${183 - 103*k} 215 ${-59 - 27*k} 315 ${120 - 85*k}
-          S398 ${260 + 96*k} 477 ${120 + 19*k} S579 ${130 + 115*k} 620 110"
-          stroke="${i < -6 ? "#bd6c2e" : "currentColor"}" opacity="${.21 + .3 * (1 - Math.abs(k))}"/>`);
-      }
-    }
-    banner.insertAdjacentHTML("afterbegin", `
-      <svg aria-hidden="true" class="page-art" viewBox="0 0 560 240" preserveAspectRatio="xMidYMid slice" fill="none">
-        ${lines.join("")}
-      </svg>`);
-  }
-
   function renderHeroSlider() {
     const container = document.getElementById("hero-slider");
     if (!container || !siteData.publications.length) {
@@ -438,6 +337,7 @@
     let paused = motion.matches;
     function syncMotion() {
       hero.classList.toggle("paused", paused);
+      document.body.classList.toggle("motion-paused", paused);
       const label = paused
         ? (lang === "zh" ? "播放首页动画与轮播" : "Play animation and slideshow")
         : (lang === "zh" ? "暂停首页动画与轮播" : "Pause animation and slideshow");
@@ -475,6 +375,7 @@
     const columns = [
       [label("研究", "Research"), [
         [label("论文成果", "Publications"), "publications.html"],
+        [label("资料库", "Library"), "library.html"],
         [label("研究图谱", "Research map"), "index.html#research-map"],
         [label("科研进展", "Milestones"), "index.html#milestones"]
       ]],
@@ -509,13 +410,14 @@
     const { companies, schools } = siteData.partnerTotals;
     document.querySelectorAll(".partner-totals").forEach((summary) => {
       summary.innerHTML = `
-        <div><dt>${t("companyTotal")}</dt><dd>${companies}</dd></div>
-        <div><dt>${t("schoolTotal")}</dt><dd>${schools}</dd></div>
+        <div><dt>${lang === "zh" ? "合作公司" : "Partner companies"}</dt><dd>${companies}</dd></div>
+        <div><dt>${lang === "zh" ? "合作学校" : "Partner universities"}</dt><dd>${schools}</dd></div>
       `;
     });
 
     if (publicationCount) {
-      publicationCount.textContent = String(siteData.publications.length || 0);
+      const count = siteData.publications.length;
+      publicationCount.textContent = count >= 10 ? `${Math.floor(count / 10) * 10}+` : String(count);
     }
 
     if (partnerCountHome) {
@@ -551,7 +453,12 @@
       return;
     }
 
-    const defaultVisibleCount = 8;
+    const roles = lang === "zh" ? {
+      "Community Initiator": "社区发起人",
+      "Community Administrator": "社区管理员",
+      "Research Contributor": "研究贡献者"
+    } : {};
+    const defaultVisibleCount = 10;
     let expanded = false;
 
     function draw() {
@@ -563,17 +470,12 @@
       container.innerHTML = visibleMembers
         .map(
           (member) => `
-            <a class="member-card" href="${member.url || "#"}" target="_blank" rel="noreferrer">
-              <div class="member-card-base">
-                <img class="member-avatar" src="${resolveAssetUrl(member.avatar || "")}" alt="${member.name}" loading="lazy" decoding="async" />
-                <div class="member-summary">
-                  <h3>${member.name}</h3>
-                  <p>${member.handle || ""}</p>
-                </div>
-              </div>
-              <div class="member-card-overlay">
-                <strong>${member.name}</strong>
-                <span>${member.role || ""}</span>
+            <a class="member-card" data-role="${member.role || ""}" href="${member.url || "#"}" target="_blank" rel="noreferrer">
+              <img class="member-avatar" src="${resolveAssetUrl(member.avatar || "")}" width="88" height="88" alt="" loading="lazy" decoding="async" />
+              <div class="member-summary">
+                <h3>${member.name}</h3>
+                <p>${member.handle || ""}</p>
+                <span class="member-role">${roles[member.role] || member.role || ""}</span>
               </div>
             </a>
           `
@@ -590,7 +492,7 @@
       }
 
       controls.innerHTML = `
-        <button class="button button-secondary member-toggle" type="button">
+        <button class="button button-secondary member-toggle" type="button" aria-controls="member-grid" aria-expanded="${expanded}">
           ${expanded ? t("collapseMembers") : t("showAllMembers", siteData.members.length)}
         </button>
       `;
@@ -598,6 +500,7 @@
       controls.querySelector(".member-toggle").addEventListener("click", () => {
         expanded = !expanded;
         draw();
+        controls.querySelector(".member-toggle").focus({ preventScroll: expanded });
       });
     }
 
@@ -613,9 +516,9 @@
     if (!list) return;
     const schools = partnerGroups.find((group) => group.key === "school").partners;
     list.innerHTML = schools.map((school) => `
-      <li>
+      <li data-school="${school.logoText}">
         <a href="${school.url}" target="_blank" rel="noreferrer" title="${partnerName(school)}">
-          <img src="${resolveAssetUrl(school.logo)}" alt="" width="68" height="68" decoding="async" />
+          <img src="${resolveAssetUrl(school.logo)}" alt="" width="68" height="68" decoding="sync" />
           <span>${partnerName(school)}</span>
         </a>
       </li>
@@ -642,11 +545,11 @@
       <a class="partner-card" href="${partner.url || "#"}" target="_blank" rel="noreferrer" data-partner="${partner.slug || ""}">
         ${
           partner.logo
-            ? `<img class="partner-logo-image" src="${resolveAssetUrl(partner.logo)}" alt="${partnerName(partner)}" loading="lazy" decoding="async" />`
+            ? `<img class="partner-logo-image" src="${resolveAssetUrl(partner.logo)}" alt="" loading="lazy" decoding="async" />`
             : `<span class="partner-logo">${partner.logoText || "LOGO"}</span>`
         }
         <h3>${partnerName(partner)}</h3>
-        <p>${lang === "zh" && partner.category === "school" ? "学术合作伙伴" : partner.type || ""}</p>
+        <p>${partner.type || ""}</p>
       </a>
     `;
 
@@ -677,8 +580,6 @@
   enhanceSiteNav();
   enhanceLanguageSwitch();
   renderFooter();
-  renderSignalNetwork();
-  renderPageArt();
   renderHeroSlider();
   renderSchoolWall();
   if (window.initResearch) {

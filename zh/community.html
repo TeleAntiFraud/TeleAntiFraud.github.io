@@ -14,51 +14,57 @@
       href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Source+Serif+4:wght@400;600;700&amp;display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="../assets/css/styles.css?v=classic-4" />
+    <link rel="stylesheet" href="../assets/css/styles.css?v=night-1" />
+    <link rel="stylesheet" href="../assets/css/home.css?v=library-1" />
+    <link rel="stylesheet" href="../assets/css/sections.css?v=members-1" />
   </head>
   <body data-page="community" data-lang="zh" data-asset-prefix="../">
     <div class="site-shell">
       <header class="site-header">
-        <a class="brand" href="/zh/index.html">
+        <a class="brand" href="index.html">
+          <span class="sound-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
           <span class="brand-text">TeleAntiFraud 社区</span>
         </a>
         <div class="site-header-right">
           <nav class="site-nav" aria-label="主导航">
-            <a href="/zh/index.html">首页</a>
-            <a href="/zh/publications.html">论文成果</a>
-            <a href="/zh/community.html">社区成员</a>
+            <a href="index.html">首页</a>
+            <a href="publications.html">论文成果</a>
+            <a href="library.html">资料库</a>
+            <a href="community.html">社区成员</a>
             <a href="https://my.feishu.cn/share/base/form/shrcn7sX3k8gtwXdaHd4SJG92ig" target="_blank" rel="noreferrer">加入我们</a>
           </nav>
           <div class="lang-switch" aria-label="语言切换">
-            <a href="/community.html" data-lang-link="en">EN</a>
-            <a href="/zh/community.html" data-lang-link="zh">中文</a>
+            <a href="../community.html" data-lang-link="en">EN</a>
+            <a href="community.html" data-lang-link="zh">中文</a>
           </div>
         </div>
       </header>
 
       <main>
         <section class="page-hero">
+          <div class="banner-sky" aria-hidden="true">
+            <canvas class="constellation-dust" width="2400" height="680"></canvas>
+            <div class="community-earth">
+              <canvas class="earth-surface" width="1440" height="1440"></canvas>
+              <canvas class="earth-links" width="1440" height="1440"></canvas>
+            </div>
+          </div>
           <p class="eyebrow">TeleAntiFraud</p>
-          <h1>社区</h1>
+          <h1 id="page-title">社区成员</h1>
           <div class="page-quick-stats">
-            <div class="quick-stat">
+            <a class="quick-stat" href="#members">
               <strong id="member-count"></strong>
               <span>社区成员</span>
-            </div>
-            <div class="quick-stat">
+            </a>
+            <a class="quick-stat" href="#universities">
               <strong id="partner-count"></strong>
               <span>合作高校</span>
-            </div>
+            </a>
           </div>
         </section>
 
-        <section class="community-layout">
-          <div class="community-block">
-            <div class="section-head">
-              <div>
-                <h2>社区成员</h2>
-              </div>
-            </div>
+        <section class="community-layout" aria-labelledby="page-title">
+          <div class="community-block" id="members">
             <div class="community-grid" id="member-grid"></div>
             <div class="member-controls" id="member-controls"></div>
           </div>
@@ -77,11 +83,14 @@
 
       <footer class="site-footer" id="footer">
         <p>TeleAntiFraud 社区</p>
-        <p>一个专注于电信反诈研究的开源社区。</p>
+        <p>一个面向全球的开源电信反诈研究社区。</p>
+        <p class="earth-credit"><a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/" target="_blank" rel="noreferrer">地球夜景 · NASA Earth Observatory</a></p>
       </footer>
     </div>
 
-    <script src="../assets/js/data.js?v=classic-4"></script>
-    <script src="../assets/js/site.js?v=classic-4"></script>
+    <script src="../assets/js/data.js?v=members-1"></script>
+    <script src="../assets/js/site.js?v=members-1"></script>
+    <script src="../assets/js/earth.js?v=gallery-1"></script>
+    <script src="../assets/js/sections.js?v=night-1"></script>
   </body>
 </html>

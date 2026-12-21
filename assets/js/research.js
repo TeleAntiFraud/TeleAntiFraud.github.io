@@ -230,45 +230,6 @@ window.initResearch = function ({ papers, lang, resolveAssetUrl, slugifyPublicat
     plot.classList.add("constellation");
   }
 
-  function starField(container) {
-    const sky = document.createElement("canvas");
-    sky.className = "star-field";
-    sky.setAttribute("aria-hidden", "true");
-    sky.width = 1800;
-    sky.height = 1050;
-    container.prepend(sky);
-    const context = sky.getContext("2d");
-    if (!context) return;
-    let seed = 712;
-    const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-    for (let i = 0; i < 6700; i++) {
-      const x = random() * sky.width;
-      const band = (random() + random() + random() - 1.5) * 220;
-      const y = i < 3200 ? random() * sky.height : 910 - x * .45 + band + 60 * Math.cos(x / 240);
-      const r = i % 79 === 0 ? 1.65 : random() * .88;
-      context.fillStyle = i % 7 === 0 ? "#bb8755" : i % 3 ? "#467b91" : "#ffffff";
-      context.globalAlpha = random() * .65;
-      context.beginPath();
-      context.arc(x, y, r, 0, Math.PI * 2);
-      context.fill();
-      // A few brighter points keep the sky visible against the pale paper.
-      if (i % 157 === 0) {
-        context.fillStyle = "#ffffff";
-        context.globalAlpha = .95;
-        context.beginPath();
-        context.moveTo(x, y - 7);
-        context.lineTo(x + 1.3, y - 1.3);
-        context.lineTo(x + 6, y);
-        context.lineTo(x + 1.3, y + 1.3);
-        context.lineTo(x, y + 7);
-        context.lineTo(x - 1.3, y + 1.3);
-        context.lineTo(x - 6, y);
-        context.lineTo(x - 1.3, y - 1.3);
-        context.fill();
-      }
-    }
-  }
-
   function drawMap(container, items) {
     observer.disconnect();
     const groups = new Map(Object.keys(topics).map(key => [key, []]));
@@ -297,7 +258,16 @@ window.initResearch = function ({ papers, lang, resolveAssetUrl, slugifyPublicat
     const plot = container.querySelector(".map-plot");
     const panel = container.querySelector(".map-preview");
     if (container.id === "home-map") {
-      starField(container.closest(".map-section"));
+      const section = container.closest(".map-section");
+      window.renderCosmos(section);
+      panel.setAttribute("aria-live", "polite");
+      section.querySelector(".shuffle-paper").onclick = () => {
+        const choices = plot.querySelectorAll(".leaf:not(.current)");
+        const next = choices[Math.floor(Math.random() * choices.length)];
+        if (!next) return;
+        preview(next);
+        if (!panel.getClientRects().length) next.click();
+      };
       arrangeStars(plot);
       const reveal = new IntersectionObserver(([entry]) => {
         if (!entry.isIntersecting) return;
@@ -343,7 +313,7 @@ window.initResearch = function ({ papers, lang, resolveAssetUrl, slugifyPublicat
       <div class="search-line">
         <label class="search-box">${icon("search")}
           <input name="q" type="search" autocomplete="off" aria-label="${t("搜索论文", "Search papers")}"
-            placeholder="${t("搜索标题、作者、会议或关键词", "Search by title, author, venue or keyword")}">
+            placeholder="${t("搜索标题、作者、会议或关键词", "Search papers or authors")}">
         </label>
         <div class="view-switch" role="group" aria-label="${t("浏览方式", "View")}">
           ${Object.entries(views).map(([key, label]) =>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 320" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="case" x1=".27" x2=".62" y2="1">
+      <stop stop-color="#0e3a57"/><stop offset=".25" stop-color="#257b90"/><stop offset=".69" stop-color="#0e4e68"/><stop offset=".96" stop-color="#0b314d"/><stop offset="1" stop-color="#27889d"/>
+    </linearGradient>
+    <linearGradient id="handle" x1=".38" y1=".15" x2=".33" y2=".77">
+      <stop stop-color="#67d4de"/><stop offset=".09" stop-color="#2788a1"/><stop offset=".46" stop-color="#0c4564"/><stop offset=".84" stop-color="#0b2342"/><stop offset="1" stop-color="#0d5273"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#3b9cb1"/><stop offset=".1" stop-color="#17516c"/><stop offset=".63" stop-color="#092943"/><stop offset=".82" stop-color="#174a60"/><stop offset=".87" stop-color="#0a2e4a"/><stop offset="1" stop-color="#06172d"/>
+    </linearGradient>
+    <linearGradient id="ring" x2=".65" y2="1">
+      <stop stop-color="#abf7ff"/><stop offset=".17" stop-color="#56c5d7"/><stop offset=".48" stop-color="#155574"/><stop offset=".95" stop-color="#2694aa"/><stop offset="1" stop-color="#94ebfa"/>
+    </linearGradient>
+    <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".62" fill="#a2ffff" opacity=".38"/>
+    </pattern>
+    <g id="socket">
+      <circle r="10" fill="#04203d" stroke="#aefaff" stroke-width="1.45"/>
+      <path d="M-8 2a8 8 0 0 1 16 0" stroke="#021426" stroke-width="2.2"/>
+    </g>
+    <path id="cord" d="M91 82Q47 85 61 129c-22 -2 -11 14 2 6 c-22 -2 -11 14 2 6 c-22 -2 -11 14 2 6 c-22 -2 -11 14 2 6 c-22 -2 -11 14 2 6 c-22 -2 -11 14 2 6 c-22 -2 -11 14 2 6 c-22 -2 -11 14 2 6 c-22 -2 -11 14 2 6 c-22 -2 -11 14 2 6 c-22 -2 -11 14 2 6 c-22 -2 -11 14 2 6 c-22 -2 -11 14 2 6 c-22 -2 -11 14 2 6 c-22 -2 -11 14 2 6 c-22 -2 -11 14 2 6 c-22 -2 -11 14 2 6 c-22 -2 -11 14 2 6C106 309 31 257 74 232L115 211"/>
+    <path id="deck" d="M102 211L133 111Q136 99 153 95L207 77Q219 72 239 76L324 90Q343 93 346 105L372 212Q375 221 364 226L305 250Q295 254 281 252L115 225Q99 223 102 211Z"/>
+    <path id="receiver" d="M80 88Q72 83 77 72L92 47Q103 30 134 32Q155 33 172 43C221 39 280 43 317 61Q343 55 357 68Q372 81 380 113Q382 123 374 129Q356 146 321 139L294 126Q287 121 291 109L296 91C257 77 201 74 167 78L160 96Q154 107 133 106Q103 105 80 88Z"/>
+  </defs>
+  <!-- Coiled handset lead -->
+  <use xlink:href="#cord" stroke="#77dfee" stroke-width="5"/>
+  <use xlink:href="#cord" stroke="#0d435e" stroke-width="3.1"/>
+  <path d="M106 219v14q-1 7 10 10l173 30q11 2 23-3l53-24q10-5 7-18" fill="#061f36" stroke="#6fc6de" stroke-width="2"/>
+  <path d="M102 211v17q0 9 12 11l169 29q13 3 25-2l58-25q9-4 7-14l-2-15" fill="url(#edge)" stroke="#75dbed" stroke-width="2"/>
+  <path d="M107 231l176 30q13 3 23-2l61-26" stroke="#56bdce" stroke-width="1.2"/>
+  <use xlink:href="#deck" fill="url(#case)" stroke="#93effa" stroke-width="2.3"/>
+  <use xlink:href="#deck" fill="url(#dots)"/>
+  <path d="M306 246Q313 241 311 226L306 123L337 101Q343 99 344 107L370 212Q373 220 364 224Z" fill="url(#edge)" stroke="#6eebff" stroke-width="1.4"/>
+  <path d="M113 204L138 120M119 217L282 243Q296 245 298 236M323 217L352 205M325 224L354 212" stroke="#72d4df" stroke-width="1.2"/>
+  <path d="M319 149l10 47m-5-49 10 47m-5-49 10 47m-5-49 10 47m-5-49 10 47" stroke="#030f29" stroke-width="3.3"/>
+  <!-- Rotary plate and finger stop -->
+  <g transform="matrix(1 .155 -.17 .77 213 169)">
+    <circle cy="4" r="85" fill="#041931" stroke="#73def0" stroke-width="2"/>
+    <circle r="85" fill="#082a48" stroke="url(#ring)" stroke-width="5"/>
+    <circle r="80" stroke="#5aabbc" stroke-width="1"/>
+    <circle r="67" fill="url(#ring)" stroke="#bdf9ff" stroke-width="2"/>
+    <circle r="64" stroke="#aefaff" stroke-width=".85"/>
+    <circle r="40" fill="#051e38" stroke="#88ebf7" stroke-width="2.2"/>
+    <circle r="34" fill="url(#case)" stroke="#d2ffff" stroke-width="1.8"/>
+    <circle r="29" fill="url(#dots)" stroke="#7bd5e0"/>
+    <g font-family="Arial, sans-serif" font-weight="bold" font-size="13" text-anchor="middle" fill="#c5f9ff">
+    <use xlink:href="#socket" x="44.9" y="-28.1"/><text x="61.9" y="-34.7">1</text>
+    <use xlink:href="#socket" x="25.7" y="-46.4"/><text x="35.4" y="-59.8">2</text>
+    <use xlink:href="#socket" x="0.0" y="-53.0"/><text x="0.0" y="-69.0">3</text>
+    <use xlink:href="#socket" x="-25.7" y="-46.4"/><text x="-35.4" y="-59.8">4</text>
+    <use xlink:href="#socket" x="-44.9" y="-28.1"/><text x="-61.9" y="-34.7">5</text>
+    <use xlink:href="#socket" x="-52.9" y="-2.8"/><text x="-72.9" y="0.2">6</text>
+    <use xlink:href="#socket" x="-47.6" y="23.2"/><text x="-65.6" y="36.0">7</text>
+    <use xlink:href="#socket" x="-30.4" y="43.4"/><text x="-41.9" y="63.8">8</text>
+    <use xlink:href="#socket" x="-5.5" y="52.7"/><text x="-7.6" y="76.6">9</text>
+    <use xlink:href="#socket" x="20.7" y="48.8"/><text x="28.5" y="71.2">0</text>
+    </g>
+    <path d="M-18 0h3m4-6V6m5-17v22m6-28v34m6-26V9m5-14V5m4-5h3" stroke="#ffda9a" stroke-width="3.5"/>
+    <path d="M79-4H48q-9 0-11 10l-2 9 10-7h34q6 0 6-6t-6-6Z" fill="#ffc785" stroke="#ffebc4" stroke-width="1.5"/>
+  </g>
+  <!-- Cradle, handset and mouthpieces -->
+  <path d="M127 81L120 116Q148 125 163 111L172 67M275 86L286 132Q321 146 334 130L325 82" fill="url(#edge)" stroke="#9aeaf7" stroke-width="2"/>
+  <use xlink:href="#receiver" fill="url(#handle)" stroke="#aefaff" stroke-width="2.5"/>
+  <use xlink:href="#receiver" fill="url(#dots)"/>
+  <path d="M81 75Q119 98 158 90M79 81Q119 105 157 96M172 43l-6 34M316 62q-13 8-20 28M294 107q41 32 84 8M292 115q43 32 85 7" stroke="#92f4ff" stroke-width="1.5"/>
+  <path d="M96 53Q116 27 157 44M177 49Q256 44 306 64M325 67Q357 56 371 105" stroke="#deffff" stroke-width="2.4"/>
+  <path d="M171 55Q250 49 299 69M102 61q22 14 53 14M309 87Q331 102 364 96" stroke="#94ebf2" stroke-width="1.2"/>
+  <path d="M148 119L154 90Q157 81 168 88L177 101L171 119Q159 123 148 119ZM272 125L271 106Q274 98 284 101L298 116L299 139Q281 137 272 125Z" fill="url(#handle)" stroke="#b4fbff" stroke-width="2"/>
+  <path d="M323 236l12-5m4-2 3-1" stroke="#ffd296" stroke-width="3.2"/>
+</svg>

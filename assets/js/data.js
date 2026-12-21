@@ -296,11 +296,39 @@ window.TAF_SITE = {
   ],
   members: [
     {
+      name: "Jason Zhang",
+      role: "Community Initiator",
+      handle: "@topDreamer",
+      url: "https://github.com/topDreamer",
+      avatar: "assets/img/members/topDreamer.png"
+    },
+    {
       name: "Ma Jimmy",
       role: "Community Initiator",
       handle: "@JimmyMa99",
       url: "https://github.com/JimmyMa99",
       avatar: "assets/img/members/JimmyMa99.png"
+    },
+    {
+      name: "Yifan Wang",
+      role: "Community Administrator",
+      handle: "@SuperYFan",
+      url: "https://github.com/SuperYFan",
+      avatar: "assets/img/members/SuperYFan.png"
+    },
+    {
+      name: "Hemappsuc",
+      role: "Community Administrator",
+      handle: "@Hemappsuc",
+      url: "https://github.com/Hemappsuc",
+      avatar: "assets/img/members/Hemappsuc.png"
+    },
+    {
+      name: "charles不吃素",
+      role: "Community Administrator",
+      handle: "@charlesbcs",
+      url: "https://github.com/charlesbcs",
+      avatar: "assets/img/members/charlesbcs.png"
     },
     {
       name: "Control-derek",
@@ -366,20 +394,6 @@ window.TAF_SITE = {
       avatar: "assets/img/members/ATang0729.png"
     },
     {
-      name: "Yifan Wang",
-      role: "Research Contributor",
-      handle: "@SuperYFan",
-      url: "https://github.com/SuperYFan",
-      avatar: "assets/img/members/SuperYFan.png"
-    },
-    {
-      name: "charles不吃素",
-      role: "Research Contributor",
-      handle: "@charlesbcs",
-      url: "https://github.com/charlesbcs",
-      avatar: "assets/img/members/charlesbcs.png"
-    },
-    {
       name: "JOKER",
       role: "Research Contributor",
       handle: "@DUT-lujunyu",
@@ -392,16 +406,9 @@ window.TAF_SITE = {
       handle: "@beiduofenYmz",
       url: "https://github.com/beiduofenYmz",
       avatar: "assets/img/members/beiduofenYmz.png"
-    },
-    {
-      name: "Hemappsuc",
-      role: "Research Contributor",
-      handle: "@Hemappsuc",
-      url: "https://github.com/Hemappsuc",
-      avatar: "assets/img/members/Hemappsuc.png"
     }
   ],
-  // Totals include collaborators beyond the featured university logos.
+  // Reported totals include partners outside the featured university list.
   partnerTotals: { companies: "30+", schools: "10+" },
   partners: [
     {

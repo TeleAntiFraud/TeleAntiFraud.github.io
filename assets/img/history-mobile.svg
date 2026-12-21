@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 320" fill="none" stroke="#befaff" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="case" x2=".25" y2="1">
+      <stop stop-color="#befaff"/><stop offset=".12" stop-color="#117793"/><stop offset=".29" stop-color="#153d51"/><stop offset=".82" stop-color="#0a213d"/><stop offset=".94" stop-color="#117793"/><stop offset="1" stop-color="#4dcddc"/>
+    </linearGradient>
+    <linearGradient id="frame" x2=".7" y2="1">
+      <stop stop-color="#188aa6"/><stop offset=".45" stop-color="#0a213d"/><stop offset="1" stop-color="#117793"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="1" y2="1">
+      <stop stop-color="#07192e"/><stop offset=".68" stop-color="#0a3952"/><stop offset="1" stop-color="#0d718a"/>
+    </linearGradient>
+    <linearGradient id="note" x2="0" y2="1">
+      <stop stop-color="#1792ae"/><stop offset=".07" stop-color="#117793"/><stop offset="1" stop-color="#092843"/>
+    </linearGradient>
+    <pattern id="dots" width="4.5" height="4.5" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r=".62" fill="#74ecff" stroke="none" opacity=".6"/>
+    </pattern>
+    <g id="key">
+      <rect x="146" width="5" height="26" rx="2.5" fill="#07192e" stroke="#76e5f9" stroke-width=".75"/>
+      <path d="M147 2v21" stroke="#26acc3" stroke-width="1.4"/>
+    </g>
+    <path id="bubble" d="M12 0H99Q111 0 111 12V46Q111 58 99 58H89V75L68 58H12Q0 58 0 46V12Q0 0 12 0Z"/>
+    <g id="message">
+      <use xlink:href="#bubble" transform="translate(4 -4)" fill="url(#case)" stroke-width=".85"/>
+      <use xlink:href="#bubble" fill="url(#note)" stroke-width="1.35"/>
+      <use xlink:href="#bubble" fill="url(#dots)" stroke="none"/>
+      <path d="M3 36V12Q3 3 12 3H73M78 3H95" stroke="#73e8ff" opacity=".8"/>
+    </g>
+  </defs>
+  <g transform="matrix(.94 .265 -.156 .987 188 23)">
+    <path d="M13 1L25 -6Q28 -7 32 -7H137Q154 -7 154 10V206Q154 216 148 220L134 230L25 221Z" fill="url(#case)" stroke-width="1.35"/>
+    <path d="M139 223L147 217Q151 214 151 206V11Q151 -4 137 -4H25" stroke="#57dced" stroke-width=".7"/>
+    <path d="M142 33L154 25M142 199L154 191" stroke="#72d4e0"/>
+    <use xlink:href="#key" y="51"/>
+    <use xlink:href="#key" y="82"/>
+    <rect width="142" height="234" rx="18" fill="url(#frame)" stroke-width="1.65"/>
+    <rect x="3.3" y="3.3" width="135.4" height="227.4" rx="15" stroke="#7eefff" stroke-width=".75"/>
+    <rect x="7" y="7" width="128" height="220" rx="13" fill="url(#glass)" stroke="#62e2ee"/>
+    <rect x="7" y="7" width="128" height="220" rx="13" fill="url(#dots)" stroke="none" opacity=".62"/>
+    <path d="M7 96L105 7H122L7 112ZM8 122L134 8V12L8 127Z" stroke="none" fill="#53ddff" opacity=".07"/>
+    <rect x="50" y="12" width="42" height="9" rx="4.5" fill="#061626" stroke="#58bcda" stroke-width=".8"/>
+    <circle cx="86" cy="16.5" r="2.25" stroke="#72e0ef"/>
+    <path d="M58 16.5H77M18 17H25M28 17H32" stroke-width="1.8"/>
+    <rect x="112" y="14" width="11" height="5" rx="1.4"/>
+    <path d="M125 16V17M100 18V17M103 18V15M106 18V13M114 16.5H119" stroke-width="1.6"/>
+    <g stroke="#6cdbef" opacity=".63">
+      <circle cx="70" cy=" 93" r="42" stroke-dasharray="2 5"/>
+      <circle cx="70" cy="93" r="36" opacity=".55"/>
+      <path d="M17 35H35M17 39H27M110 44H122V68M16 131V152H28M17 171H66M17 177H46"/>
+      <rect x="17" y="191" width="106" height="18" rx="9" fill="#0a213d"/>
+      <path d="M25 200H31M28 197V203M39 200H64" stroke-width="1.4"/>
+    </g>
+    <path d="M107 200L116 196L113 204L111 201Z" fill="#befaff"/>
+    <path d="M47 219H95" stroke-width="2.5"/>
+  </g>
+  <g transform="matrix(1 .235 -.1 1 91 63)">
+    <use xlink:href="#message"/>
+    <path d="M18 18H38M45 18H87M18 29H70M77 29H94M18 40H54" stroke="#aff7ff" stroke-width="2.8"/>
+    <circle cx="100" cy="2" r="16" fill="#0a213d" stroke="#ffb562" stroke-width="1.6"/>
+    <path d="M100 -6V3M100 9V9.2" stroke="#ffb562" stroke-width="3.8"/>
+  </g>
+  <g transform="matrix(1 -.23 -.1 1 267 149)">
+    <use xlink:href="#message" transform="translate(111) scale(-1 1)"/>
+    <g fill="#bcfaff" stroke="#befaff">
+      <circle cx="32" cy="29" r="5"/><circle cx="55" cy="29" r="5"/><circle cx="78" cy="29" r="5"/>
+    </g>
+  </g>
+  <g stroke="#64d4ee" stroke-width=".95">
+    <path d="M80 157L108 164L122 182L153 190M113 199L130 203M333 102L350 99L365 78L397 71M342 114L366 109"/>
+    <g fill="#bcfaff">
+      <circle cx="80" cy="157" r="2"/><circle cx="113" cy="199" r="1.6"/><circle cx="366" cy="109" r="1.6"/>
+    </g>
+    <circle cx="397" cy="71" r="2.4" fill="#ffb562" stroke="#ffb562"/>
+  </g>
+</svg>

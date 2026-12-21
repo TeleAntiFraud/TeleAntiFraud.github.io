@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 320" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="top" x2=".63" y2="1">
+      <stop stop-color="#0c3450"/><stop offset=".62" stop-color="#117793"/><stop offset="1" stop-color="#4ac1c9"/>
+    </linearGradient>
+    <linearGradient id="housing" x2=".69" y2="1">
+      <stop stop-color="#227693"/><stop offset=".34" stop-color="#104865"/><stop offset="1" stop-color="#0a213d"/>
+    </linearGradient>
+    <linearGradient id="side" x2=".8" y2=".4">
+      <stop stop-color="#11617a"/><stop offset=".42" stop-color="#0a213d"/><stop offset="1" stop-color="#103d54"/>
+    </linearGradient>
+    <radialGradient id="glass" cx=".55" cy=".5" r=".62">
+      <stop stop-color="#117793"/><stop offset=".81" stop-color="#073751"/><stop offset="1" stop-color="#03172c"/>
+    </radialGradient>
+    <pattern id="dots" patternUnits="userSpaceOnUse" width="4" height="4">
+      <circle cx="1" cy="1" r=".56" fill="#85ebfa" opacity=".32"/>
+    </pattern>
+    <pattern id="scan" patternUnits="userSpaceOnUse" width="1" height="3">
+      <path d="M0 0h1" stroke="#7be9fe" opacity=".19"/>
+    </pattern>
+    <path id="tube" d="M29 17q63-4 129 0 9 1 10 11 4 35 0 71-1 10-11 11-65 4-129 0-10-1-11-12-3-35 0-69 1-11 12-12Z"/>
+    <path id="vent" d="M0 0v28m5-28v28m5-28v28m5-28v28m5-28v28m5-28v28m5-28v28" stroke="#67c2d8" stroke-width="1.7"/>
+    <pattern id="keys" patternUnits="userSpaceOnUse" width="9" height="9">
+      <rect x=".5" y="1" width="7.4" height="6.8" rx="1" fill="#0c324c" stroke="#8ad4e5" stroke-width=".6"/>
+      <path d="M1 6V2h6" stroke="#bbf5ff" stroke-width=".75"/>
+    </pattern>
+  </defs>
+
+  <!-- Mouse cable and swivel stand. -->
+  <path d="M307 174c23 2 76 6 82 22 7 18-53 21-47 43" stroke="#45869e" stroke-width="2.6"/>
+  <path d="M307 173c23 2 76 6 82 22 7 18-53 21-47 43" stroke="#a1eeff" stroke-width=".85"/>
+  <g transform="matrix(.98 .17 0 1 108 62)" stroke="#88ddea">
+    <path d="M38 151v11l113 1 30-23v-10Z" fill="url(#housing)"/>
+    <path d="M38 151h113l30-21H68Z" fill="url(#top)"/>
+    <path d="M47 126v17q5 10 52 10t47-10v-17Z" fill="url(#side)"/>
+    <path d="M151 151v12m-108-5h97" opacity=".54"/>
+
+    <!-- Tapered tube enclosure and ventilation louvers. -->
+    <path d="M20-10 65-42q3-2 9-2h158q8 0 8 8V69q0 5-5 9l-43 45-24-118Z" fill="url(#side)"/>
+    <path d="m20-10 45-32q3-2 9-2h158q6 0 7 3L194-9Z" fill="url(#top)"/>
+    <path d="m20-10 45-32q3-2 9-2h158q8 0 8 8V69q0 5-5 9l-43 45-24-118Z" fill="url(#dots)" stroke="none"/>
+    <g stroke-width="1.3" stroke="#092f48">
+      <path d="M109-38h95m-100 4h95m-100 4h95m-100 4h95m-100 4h95m-100 4h95"/>
+    </g>
+    <g transform="matrix(.72 -.54 0 1 211 -13)">
+      <use xlink:href="#vent"/><use xlink:href="#vent" y="59"/>
+    </g>
+    <path d="m5 0 16-12h174q9 0 9 9v122q0 7-6 11l-12 8Z" fill="url(#side)"/>
+    <path d="m5 0 16-12h174q7 0 8 5L190 4Z" fill="url(#top)"/>
+    <path d="m194 1 1 128m4-132v127" opacity=".42"/>
+    <rect width="192" height="139" rx="8" fill="url(#housing)" stroke="#befaff" stroke-width="1.55"/>
+    <rect width="192" height="139" rx="8" fill="url(#dots)" stroke="none"/>
+    <rect x="9" y="9" width="169" height="110" rx="16" fill="#082238" stroke="#49a8c6"/>
+    <use xlink:href="#tube" fill="url(#glass)" stroke="#7ce3ed"/>
+    <use xlink:href="#tube" fill="url(#scan)" stroke="none"/>
+    <path d="M20 55q-1-25 4-30t58-5" stroke="#befaff" stroke-width="1.6" opacity=".6"/>
+    <path d="m20 83 1-39q0-17 9-18l59-3Z" fill="#94f9ff" stroke="none" opacity=".06"/>
+
+    <!-- Pixel mail glyph on phosphor glass. -->
+    <g transform="translate(63 43)">
+      <path d="M0 2h61v39H0Z" fill="#0b5671" stroke="#71faff" stroke-width="6" opacity=".23"/>
+      <path d="M0 2h61v39H0ZM1 3l29 22L60 3M1 40l20-21m39 21L40 19" stroke="#c3ffff" stroke-width="2"/>
+      <circle cx="60" cy="2" r="13.7" fill="#123c54" stroke="#ffb674" stroke-width="1.5"/>
+      <path d="M65 7a8 8 0 1 1 3-6q0 5-3 5-2 0-2-2v-7m-.5 3a3 4 0 1 1-6 0 3 4 0 1 1 6 0" stroke="#ffd5a0" stroke-width="1.4"/>
+    </g>
+    <path d="M30 56h15m-9 6h18m-10 6h10m-28 29h18m2 0h2" stroke="#7bf9f4" opacity=".83"/>
+    <path d="M12 129h24m4 0h3m65-1h22m4 0h8" stroke-width="2"/>
+    <circle cx="174" cy="128" r="5" fill="url(#side)"/><circle cx="174" cy="128" r="2.4" stroke="none" fill="#ffb265"/>
+    <rect x="150" y="126" width="11" height="4" rx="1" stroke="#5bbbd3"/>
+    <path d="M6 4h93M3 52V9m10 109h61" stroke="#befaff" stroke-width=".8"/>
+  </g>
+
+  <!-- The keycaps and keypad share a single perspective plane. -->
+  <g transform="matrix(.98 .17 0 1 79 248)" stroke="#83d8ea">
+    <path d="M0 0v8l184 2 47-42v-7Z" fill="url(#side)"/>
+    <path d="M184 1v9M6 4l172 2" opacity=".65"/>
+    <g transform="matrix(1 0 .84 -.72 0 0)">
+      <rect width="185" height="56" rx="3" fill="url(#top)" stroke="#c3faff" stroke-width="1.6"/>
+      <path d="M5 5h136v45H5Zm142 0h33v45h-33Z" fill="url(#keys)" stroke="#0c4862"/>
+      <rect x="36" y="5" width="56" height="9" fill="#0b3954"/>
+      <rect x="129" y="31" width="10" height="10" fill="#efad72" stroke="none"/>
+    </g>
+  </g>
+  <g transform="matrix(.94 .23 -.6 .57 335 237)" stroke="#8cddeb">
+    <rect x="0" y="7" width="37" height="54" rx="16" fill="url(#side)"/>
+    <rect width="37" height="54" rx="16" fill="url(#top)" stroke="#befaff" stroke-width="1.4"/>
+    <path d="M1 20h35M18 0v20" stroke="#0a3956" stroke-width="1.6"/>
+  </g>
+</svg>

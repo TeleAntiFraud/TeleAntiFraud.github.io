@@ -1,0 +1,513 @@
+{
+  "updatedAt": "2026-12-20",
+  "papers": [
+    {
+      "id": "2612.26774",
+      "title": "SCAMBRIDGE: Bridging Language Models and Humans in Scam Detection through Psychological Techniques",
+      "authors": [
+        "Zhiqi Wang",
+        "Yichi Zhang",
+        "Xiaozhi Yang",
+        "Dongwon Lee",
+        "Yuchen Yang"
+      ],
+      "published": "2026-12-16",
+      "topic": "social",
+      "summaryZh": "SCAMBRIDGE 标出消息中制造紧迫感、借用权威等话术，并通过 196 人的实验考察这些解释能否帮助读者独立识别骗局。",
+      "summaryEn": "A study with 196 participants tests whether highlighting pressure tactics such as urgency and appeals to authority helps readers recognize scams on their own.",
+      "code": "https://github.com/ZhiqiEliWang/scambridge"
+    },
+    {
+      "id": "2612.17509",
+      "title": "Confound-Aware Phishing-Domain Detection on Certificate-Transparency Streams",
+      "authors": [
+        "Naveen Karthikeyan",
+        "Pranav Swaroop S",
+        "R Suhaas",
+        "Gokulakrishnan S"
+      ],
+      "published": "2026-12-10",
+      "topic": "web",
+      "summaryZh": "研究者在证书透明度日志中匹配域名长度、后缀和注册时间等条件，检验数据采集偏差对钓鱼域名识别结果的影响。",
+      "summaryEn": "The authors control for domain length, suffix and registration age to measure how dataset bias affects phishing detection in certificate transparency logs."
+    },
+    {
+      "id": "2612.16558",
+      "title": "Efficient Phishing Website Detection with Typed Decision Models",
+      "authors": [
+        "Georg Goldenits",
+        "Sebastian Raubitzek",
+        "Ahmad Mohsin",
+        "Helge Janicke",
+        "Andreas Ekelhart"
+      ],
+      "published": "2026-12-10",
+      "topic": "web",
+      "summaryZh": "先用 12 个问题快速筛查网页，再把可疑页面交给大模型复核，研究同时评估了更换数据集后漏报风险的变化。",
+      "summaryEn": "A twelve-question filter routes suspicious sites to a larger model for review, with tests measuring missed threats when the page distribution changes."
+    },
+    {
+      "id": "2612.15995",
+      "title": "On the Robustness of Small Language Models for Smishing Detection Against Adversarial Text Perturbations",
+      "authors": [
+        "Seyed Mohammad Sanjari",
+        "Mir Mehedi A. Pritom",
+        "Maanak Gupta"
+      ],
+      "published": "2026-12-10",
+      "topic": "sms",
+      "summaryZh": "六款小语言模型接受了 2,107 条短信的测试，研究者比较措辞变化对诈骗漏报和正常短信误报的不同影响。",
+      "summaryEn": "Across 2,107 texts, the authors assess how wording changes affect both missed scams and false warnings from six small language models."
+    },
+    {
+      "id": "2612.13187",
+      "title": "A dataset of phishing and legitimate emails with human classification judgments and psychometric profiles",
+      "authors": [
+        "Giuseppe Desolda",
+        "Andrea Esposito",
+        "Francesco Greco",
+        "Cesare Tucci"
+      ],
+      "published": "2026-12-08",
+      "topic": "web",
+      "summaryZh": "这项研究将 541 人对模拟邮件的真假判断、信心评分与心理量表关联，便于分析哪些因素影响钓鱼邮件识别。",
+      "summaryEn": "The dataset links email judgments from 541 participants to confidence ratings and psychological profiles for research into phishing susceptibility."
+    },
+    {
+      "id": "2612.06014",
+      "title": "Cheap Date? Measuring The Cost of Agentic AI Romance Scams",
+      "authors": [
+        "John Francis",
+        "Jonathan Bright",
+        "John D Gallacher"
+      ],
+      "published": "2026-12-03",
+      "topic": "social",
+      "summaryZh": "研究团队在模拟社交环境中估算智能体参与婚恋诈骗的成本，讨论模型能力与安全限制如何影响滥用风险。",
+      "summaryEn": "A simulated dating environment helps estimate the cost of AI-assisted romance scams and assess how model safeguards affect misuse risks."
+    },
+    {
+      "id": "2611.30106",
+      "title": "Ultrasound Watermark: Real-time Acoustic Watermarking against Voice Scams on Smartphones",
+      "authors": [
+        "Renzhi Hao",
+        "Shirui Cao",
+        "Yizhu Wen",
+        "Rishav Gupta",
+        "Dharani Nadendla",
+        "Mehran Kafai",
+        "Hanqing Guo",
+        "Dong Li"
+      ],
+      "published": "2026-11-23",
+      "topic": "voice",
+      "summaryZh": "手机通过超声波感知说话时的面部动作，为实时通话生成与发音同步的声学水印，帮助识别合成语音和录音重放。",
+      "summaryEn": "A smartphone uses ultrasound to sense facial motion and embeds a synchronized acoustic watermark to identify synthesized or replayed speech during calls."
+    },
+    {
+      "id": "2611.24899",
+      "title": "\"I Don't Think It's a Scam\": A First Look at Family Intervention Barriers in Elder Abuse Discussions on Reddit and Baidu Tieba",
+      "authors": [
+        "Yipeng Wang",
+        "Huy Gia Han Vu",
+        "Jiaming Liu",
+        "Mihika Mehta",
+        "Poojitha Thota",
+        "Shirin Nilizadeh",
+        "Mohit Singhal"
+      ],
+      "published": "2026-11-18",
+      "topic": "social",
+      "summaryZh": "研究者对比 Reddit 和百度贴吧的家庭求助帖，分析亲属发现老年人可能受骗后，为什么仍难以介入。",
+      "summaryEn": "Posts on Reddit and Baidu Tieba reveal the barriers families face when they recognize a scam but struggle to help an older relative."
+    },
+    {
+      "id": "2611.06110",
+      "title": "Beyond Risk Cues: A Mechanism-Level Benchmark and Verifiable Debate for Scam Video Detection on the Web",
+      "authors": [
+        "Yifan Wang",
+        "Junyu Lu",
+        "Shun Zhang",
+        "Chaozhuo Li",
+        "Fanliang Bu",
+        "Rong Yin",
+        "Lingbin Bu",
+        "Changrong Min",
+        "Peng Chen"
+      ],
+      "published": "2026-11-04",
+      "topic": "video",
+      "summaryZh": "MechScam 收录了 6,614 段视频，研究者让两个模型围绕可核验的画面证据辩论，区分骗局与外观相似的广告。",
+      "summaryEn": "Using 6,614 videos, MechScam tests whether debate over verifiable evidence helps distinguish scams from similar-looking ads.",
+      "code": "https://github.com/SuperYFan/MechScam"
+    },
+    {
+      "id": "2610.16449",
+      "title": "CryptoFlowBench: Benchmarking Multi-Hop Reasoning on Blockchains for Cryptocurrency Fund Tracing",
+      "authors": [
+        "Runang He",
+        "Tongya Zheng",
+        "Jing Cao",
+        "Yucheng Ying",
+        "Shunyu Liu",
+        "Bingde Hu",
+        "Yang Gao",
+        "Zeyuan Hu",
+        "Jianrong Zhang",
+        "Mingli Song"
+      ],
+      "published": "2026-10-12",
+      "topic": "finance",
+      "summaryZh": "CryptoFlowBench 依据公开事件报告设计四类任务，检验模型能否沿多笔区块链交易追踪涉案资金去向。",
+      "summaryEn": "CryptoFlowBench turns incident reports into four tasks that test how well models follow illicit funds across a sequence of blockchain transactions."
+    },
+    {
+      "id": "2610.20631",
+      "title": "Real-time Chatbot Romance Scam Detection in Stage Classification",
+      "authors": [
+        "Yi-cheng Liu",
+        "Guan-ru Lai",
+        "Yi-cheng Lai",
+        "Lyn Chao-ling Chen"
+      ],
+      "published": "2026-09-30",
+      "topic": "social",
+      "summaryZh": "这款聊天助手根据七个阶段识别婚恋诈骗的进展，并结合对话解释当前风险和防范建议。",
+      "summaryEn": "A chatbot maps ongoing conversations to seven stages of romance fraud and explains the risks and precautions associated with each stage."
+    },
+    {
+      "id": "2609.18766",
+      "title": "FRAUDSkill: Structured Frozen-Weight Skill Optimization for Audio Anti-Fraud Detection",
+      "authors": [
+        "Chengxian Hu",
+        "Zhiming Ma",
+        "Mingjun Pan",
+        "Yifan Wang",
+        "Shun Zhang",
+        "Qifan Wang",
+        "Zhilei Zhao",
+        "Yijin Zhou",
+        "Yuxi Zhao",
+        "Huiyuan Liu",
+        "Peidong Wang",
+        "Peng Chen"
+      ],
+      "published": "2026-09-16",
+      "topic": "voice",
+      "summaryZh": "FRAUDSkill 将判定规则放在语音模型之外，在保持模型权重不变的情况下调整通话场景识别和诈骗分类流程。",
+      "summaryEn": "FRAUDSkill updates external decision rules for identifying call scenarios and classifying fraud while keeping the speech model frozen."
+    },
+    {
+      "id": "2609.18748",
+      "title": "TeleAntiFraud 2.0: A Refreshable, Profile-Grounded, and Audio-Based Benchmark for Telecom Fraud Detection",
+      "authors": [
+        "Huiyuan Liu",
+        "Zhiming Ma",
+        "Yanxing Liu",
+        "Shun Zhang",
+        "Qifan Wang",
+        "Di Liu",
+        "Yifan Wang",
+        "Yuyang Deng",
+        "Haoyang Meng",
+        "Yijin Zhou",
+        "Yuxi Zhao",
+        "Chengxian Hu",
+        "Peidong Wang",
+        "Peng Chen"
+      ],
+      "published": "2026-09-16",
+      "topic": "voice",
+      "summaryZh": "研究团队每月生成 900 通中文模拟电话，将同一业务场景中的正常通话与诈骗话术放在一起，检验模型能否分辨两者。",
+      "summaryEn": "Each monthly test set pairs simulated scams with plausible service calls in similar situations across 900 Chinese conversations.",
+      "code": "https://github.com/muqovo/TeleAntiFraud-2.0"
+    },
+    {
+      "id": "2609.16900",
+      "title": "RiskChainBench: A Benchmark for Obfuscated Platform Message Restoration and Evidence-Grounded Web Investigation",
+      "authors": [
+        "ZhuoXin Liu",
+        "Zhiming Ma",
+        "Ying Zhang",
+        "Mengzheng Yang",
+        "Yifan Wang",
+        "Zhengqi Huang",
+        "Yanhan Zhou",
+        "Zekun Lin",
+        "Jun Zhang",
+        "Shun Zhang",
+        "Yue Chen",
+        "Qiao Zhao",
+        "Peng Chen"
+      ],
+      "published": "2026-09-15",
+      "topic": "web",
+      "summaryZh": "RiskChainBench 把混淆消息还原和网站取证分开评分，检验模型在哪一步丢失了判断风险所需的证据。",
+      "summaryEn": "RiskChainBench scores message reconstruction and website investigation separately to locate gaps in how models gather evidence of risk.",
+      "code": "https://github.com/mattheliu/riskchainbench"
+    },
+    {
+      "id": "2609.20223",
+      "title": "Before the Warning Comes Too Late: Incremental Phone-Scam Detection from Speech",
+      "authors": [
+        "Khang Nhat Hoang Vo",
+        "Anh Trac Duc Dinh",
+        "Tai Tien Ta",
+        "Tho Quan"
+      ],
+      "published": "2026-07-28",
+      "topic": "voice",
+      "summaryZh": "StreamFraudNet 直接分析通话音频，在前 10 秒后首次给出风险判断，随后每两秒更新一次。",
+      "summaryEn": "StreamFraudNet scores a call directly from the audio after the first ten seconds and revises its estimate every two seconds.",
+      "code": "https://github.com/VILaR-Research-Group/fraud-phonecall-detection"
+    },
+    {
+      "id": "2607.17353",
+      "title": "Measuring and Evaluating the Performance of Generative AI Models for Scam Detection",
+      "authors": [
+        "Cem Topcuoglu",
+        "Seyed Ali Akhavani",
+        "Harel Berger",
+        "Sadia Afroz",
+        "Michalis Pachilakis",
+        "Vibhor Sehgal",
+        "Leyla Bilge",
+        "Engin Kirda"
+      ],
+      "published": "2026-07-19",
+      "topic": "other",
+      "summaryZh": "研究者比较九款大语言模型和一个微调分类器，考察提示方式如何影响它们对陌生骗局的识别能力。",
+      "summaryEn": "A comparison of nine language models and a fine-tuned classifier examines how prompting strategies affect generalization to unfamiliar scams."
+    },
+    {
+      "id": "2606.16659",
+      "title": "FraudSMSWalker: Benchmarking Agentic Large Language Models for SMS-to-Webpage Fraud Detection",
+      "authors": [
+        "Y. H. Zhou",
+        "Z. M. Ma",
+        "Y. J. Zhou",
+        "Y. T. Li",
+        "H. X. Xiang",
+        "Y. M. Cheng",
+        "T. L. Chen",
+        "K. J. Zhang",
+        "Z. H. Nan",
+        "J. H. Ni",
+        "Z. Wu",
+        "Q. Y. Pan",
+        "S. Zhang",
+        "S. Cheng",
+        "M. Y. Luo"
+      ],
+      "published": "2026-06-15",
+      "topic": "sms",
+      "summaryZh": "在 699 组双语样本中隐藏网址信息，检验智能体能否根据短信承诺与网页实际要求之间的差异识别诈骗。",
+      "summaryEn": "Across 699 bilingual examples, agents must compare the SMS claim with the action a page requests without seeing the URL."
+    },
+    {
+      "id": "2606.06879",
+      "title": "An Expanded Synthetic Conversation Dataset for Multi-Turn Smishing Detection",
+      "authors": [
+        "Carl Lochstampfor",
+        "Ayan Roy"
+      ],
+      "published": "2026-06-05",
+      "topic": "sms",
+      "summaryZh": "COVA-X 收录了 10,985 段面向老年人的模拟短信对话，检验扩充训练样本能否改善多轮诈骗识别。",
+      "summaryEn": "COVA-X uses 10,985 simulated conversations about scams targeting older adults to measure how training data scale affects detection across multiple messages."
+    },
+    {
+      "id": "2605.12243",
+      "title": "PreScam: A Benchmark for Predicting Scam Progression from Early Conversations",
+      "authors": [
+        "Weixiang Sun",
+        "Shang Ma",
+        "Yiyang Li",
+        "Tianyi Ma",
+        "Zehong Wang",
+        "Colby Nelson",
+        "Xusheng Xiao",
+        "Yanfang Ye"
+      ],
+      "published": "2026-05-12",
+      "topic": "social",
+      "summaryZh": "PreScam 从用户举报中整理出 11,573 段诈骗对话，测试模型能否从早期交流预测骗子接下来的行为。",
+      "summaryEn": "PreScam uses 11,573 conversations drawn from user reports to test how well models can anticipate a scammer’s next move from early exchanges."
+    },
+    {
+      "id": "2605.12075",
+      "title": "The Deepfakes We Missed: We Built Detectors for a Threat That Didn't Arrive",
+      "authors": [
+        "Shaina Raza"
+      ],
+      "published": "2026-05-12",
+      "topic": "video",
+      "summaryZh": "这篇观点论文对比深度伪造研究与实际受害事件，讨论以换脸视频为主的评测能否反映语音克隆和情感诈骗的危害。",
+      "summaryEn": "This position paper compares deepfake research priorities with reported harms and asks how well face-swap benchmarks reflect the risks of voice cloning and emotional manipulation."
+    },
+    {
+      "id": "2604.12329",
+      "title": "UniDetect: LLM-Driven Universal Fraud Detection across Heterogeneous Blockchains",
+      "authors": [
+        "Shuyi Miao",
+        "Wangjie Qiu",
+        "Shengda Zhuo",
+        "Fei Shen",
+        "Dan Lin",
+        "Xingtong Yu",
+        "Chua Tat-Seng",
+        "Zhiming Zheng"
+      ],
+      "published": "2026-04-14",
+      "topic": "finance",
+      "summaryZh": "UniDetect 将不同区块链上的交易记录整理成统一的文字摘要，结合交易网络结构识别可疑账户。",
+      "summaryEn": "UniDetect combines standardized transaction summaries with network patterns to identify potentially fraudulent accounts across different blockchains.",
+      "code": "https://github.com/msy0513/UniDetect"
+    },
+    {
+      "id": "2602.21394",
+      "title": "MemoPhishAgent: Memory-Augmented Multi-Modal LLM Agent for Phishing URL Detection",
+      "authors": [
+        "Xuan Chen",
+        "Hao Liu",
+        "Tao Yuan",
+        "Mehran Kafai",
+        "Piotr Habas",
+        "Xiangyu Zhang"
+      ],
+      "published": "2026-02-24",
+      "topic": "web",
+      "summaryZh": "MemoPhishAgent 调用检测工具并参考过去的判断记录，在五个社交平台收集的可疑网址上测试钓鱼识别能力。",
+      "summaryEn": "MemoPhishAgent combines detection tools with records of past decisions to assess suspicious links gathered from five social platforms.",
+      "code": "https://github.com/XuanChen-xc/MemoPhishAgent"
+    },
+    {
+      "id": "2602.20061",
+      "title": "Can You Tell It's AI? Human Perception of Synthetic Voices in Vishing Scenarios",
+      "authors": [
+        "Zoha Hayat Bhatti",
+        "Bakhtawar Ahtisham",
+        "Seemal Tausif",
+        "Niklas George",
+        "Nida ul Habib Bajwa",
+        "Mobin Javed"
+      ],
+      "published": "2026-02-23",
+      "topic": "voice",
+      "summaryZh": "22 名参与者听辨 16 段模拟诈骗录音，研究分析停顿、语气和情绪表现如何影响他们对合成语音的判断。",
+      "summaryEn": "A listening study with 22 participants investigates how pauses, tone and emotion shape judgments of synthetic voices in simulated scam calls."
+    },
+    {
+      "id": "2509.23418",
+      "title": "Beyond Metadata: Multimodal, Policy-Aware Detection of YouTube Scam Videos",
+      "authors": [
+        "Ummay Kulsum",
+        "Aafaq Sabir",
+        "Abhinaya S. B.",
+        "Anupam Das"
+      ],
+      "published": "2025-09-27",
+      "topic": "video",
+      "summaryZh": "研究者将 YouTube 视频标题、简介和画面结合起来，检验视觉证据能否帮助识别文字描述看似正常的诈骗视频。",
+      "summaryEn": "The authors test whether adding video frames to YouTube titles and descriptions reveals scams concealed by seemingly ordinary metadata."
+    },
+    {
+      "id": "2505.18233",
+      "title": "POSTER: A Multi-Signal Model for Detecting Evasive Smishing",
+      "authors": [
+        "Shaghayegh Hosseinpour",
+        "Sanchari Das"
+      ],
+      "published": "2025-05-23",
+      "topic": "sms",
+      "summaryZh": "在五个数据集的八万余条短信上，研究者结合地区用语、消息结构与字符风格来识别伪装成正常通知的钓鱼短信。",
+      "summaryEn": "The study combines regional vocabulary, message structure and character patterns to spot deceptive texts across five datasets."
+    },
+    {
+      "id": "2503.24115",
+      "title": "TeleAntiFraud-28k: An Audio-Text Slow-Thinking Dataset for Telecom Fraud Detection",
+      "authors": [
+        "Zhiming Ma",
+        "Peidong Wang",
+        "Minhua Huang",
+        "Jingpeng Wang",
+        "Kai Wu",
+        "Xiangzhao Lv",
+        "Yachun Pang",
+        "Yin Yang",
+        "Wenjie Tang",
+        "Yuchen Kang"
+      ],
+      "published": "2025-03-31",
+      "topic": "voice",
+      "summaryZh": "TeleAntiFraud-28k 将 28,511 组语音与文本配对，并标注诈骗判断依据，用来评估场景识别、风险判断和诈骗类型分类。",
+      "summaryEn": "TeleAntiFraud-28k pairs speech with annotated reasoning across 28,511 examples to evaluate call context, fraud detection and scam classification.",
+      "code": "https://github.com/JimmyMa99/TeleAntiFraud"
+    },
+    {
+      "id": "2502.12904",
+      "title": "Fraud-R1 : A Multi-Round Benchmark for Assessing the Robustness of LLM Against Augmented Fraud and Phishing Inducements",
+      "authors": [
+        "Shu Yang",
+        "Shenzhe Zhu",
+        "Zeyu Wu",
+        "Keyu Wang",
+        "Junchi Yao",
+        "Junchao Wu",
+        "Lijie Hu",
+        "Mengdi Li",
+        "Derek F. Wong",
+        "Di Wang"
+      ],
+      "published": "2025-02-18",
+      "topic": "social",
+      "summaryZh": "Fraud-R1 用 8,564 个案例测试模型在多轮对话中面对信任建立、紧迫感和情绪诱导时的判断能力。",
+      "summaryEn": "Fraud-R1 draws on 8,564 cases to evaluate how models respond as a conversation builds trust, adds time pressure and introduces emotional manipulation.",
+      "code": "https://github.com/kaustpradalab/Fraud-R1"
+    },
+    {
+      "id": "2402.18430",
+      "title": "Smishing Dataset I: Phishing SMS Dataset from Smishtank.com",
+      "authors": [
+        "Daniel Timko",
+        "Muhammad Lutfor Rahman"
+      ],
+      "published": "2024-02-28",
+      "topic": "sms",
+      "summaryZh": "对 1,090 条社区提交的钓鱼短信进行整理，保留发件人、冒用品牌和链接域名等线索，方便追踪诈骗活动。",
+      "summaryEn": "This collection of 1,090 reported phishing texts links messages to sender details, impersonated brands and domains for campaign analysis."
+    },
+    {
+      "id": "2003.07314",
+      "title": "Characterizing Cryptocurrency Exchange Scams",
+      "authors": [
+        "Pengcheng Xia",
+        "Bowen Zhang",
+        "Ru Ji",
+        "Bingyu Gao",
+        "Lei Wu",
+        "Xiapu Luo",
+        "Haoyu Wang",
+        "Guoai Xu"
+      ],
+      "published": "2020-03-16",
+      "topic": "apps",
+      "summaryZh": "研究团队梳理了 300 多款冒充加密货币交易所的应用及相关域名，分析它们之间的关联与传播渠道。",
+      "summaryEn": "The study traces links between over 300 fake cryptocurrency exchange apps and fraudulent domains, including how the apps reached users."
+    },
+    {
+      "id": "1703.02002",
+      "title": "FairPlay: Fraud and Malware Detection in Google Play",
+      "authors": [
+        "Mahmudur Rahman",
+        "Mizanur Rahman",
+        "Bogdan Carbunar",
+        "Duen Horng Chau"
+      ],
+      "published": "2017-03-06",
+      "topic": "apps",
+      "summaryZh": "FairPlay 将应用商店评论中的语言特点与用户行为关联起来，分析虚假刷榜与恶意应用传播之间的关系。",
+      "summaryEn": "FairPlay links the language of app reviews with reviewer activity to study the connection between ranking fraud and malware distribution."
+    }
+  ]
+}

@@ -14,19 +14,23 @@
       href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Source+Serif+4:wght@400;600;700&amp;display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/css/styles.css?v=classic-4" />
-    <link rel="stylesheet" href="assets/css/research.css?v=classic-4" />
+    <link rel="stylesheet" href="assets/css/styles.css?v=night-1" />
+    <link rel="stylesheet" href="assets/css/research.css?v=gallery-1" />
+    <link rel="stylesheet" href="assets/css/home.css?v=library-1" />
+    <link rel="stylesheet" href="assets/css/sections.css?v=night-1" />
   </head>
   <body data-page="publications" data-lang="en" data-asset-prefix="">
     <div class="site-shell">
       <header class="site-header">
         <a class="brand" href="index.html">
+          <span class="sound-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
           <span class="brand-text">TeleAntiFraud Community</span>
         </a>
         <div class="site-header-right">
           <nav class="site-nav" aria-label="Main">
             <a href="index.html">Home</a>
             <a href="publications.html">Publications</a>
+            <a href="library.html">Library</a>
             <a href="community.html">Community</a>
             <a href="https://my.feishu.cn/share/base/form/shrcn7sX3k8gtwXdaHd4SJG92ig" target="_blank" rel="noreferrer">Join Us</a>
           </nav>
@@ -39,12 +43,16 @@
 
       <main>
         <section class="page-hero">
+          <div class="banner-sky" aria-hidden="true">
+            <canvas class="constellation-dust" width="2400" height="680"></canvas>
+            <canvas class="research-signal" width="2000" height="600"></canvas>
+          </div>
           <p class="eyebrow">TeleAntiFraud</p>
-          <h1>Publications</h1>
+          <h1 id="page-title">Publications</h1>
           <p class="lead">Papers, repositories, and public model or dataset resources for telecom anti-fraud research.</p>
         </section>
 
-        <section class="publication-table-section">
+        <section class="publication-table-section" aria-labelledby="page-title">
           <div id="paper-tools"></div>
           <div class="publication-table" id="publication-table"></div>
         </section>
@@ -52,12 +60,13 @@
 
       <footer class="site-footer" id="footer">
         <p>TeleAntiFraud Community</p>
-        <p>An open-source community focused on telecom anti-fraud research.</p>
+        <p>An open-source telecom anti-fraud research community for a global audience.</p>
       </footer>
     </div>
 
-    <script src="assets/js/data.js?v=classic-4"></script>
-    <script src="assets/js/research.js?v=classic-4"></script>
-    <script src="assets/js/site.js?v=classic-4"></script>
+    <script src="assets/js/data.js?v=gallery-1"></script>
+    <script src="assets/js/research.js?v=night-1"></script>
+    <script src="assets/js/site.js?v=library-1"></script>
+    <script src="assets/js/sections.js?v=night-1"></script>
   </body>
 </html>
