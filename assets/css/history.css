@@ -16,7 +16,14 @@
   font-weight: 600;
   text-wrap: balance;
 }
-.show-eras, .era-tabs button {
+.era-controls { display: flex; align-items: center; gap: 22px; }
+.era-controls .play-eras { color: var(--ice); white-space: nowrap; font-size: .9rem; min-height: 44px; }
+@media (max-width: 960px) {
+  .chronicle-heading { flex-direction: column; align-items: start; gap: 6px; }
+  .era-controls { width: 100%; justify-content: space-between; }
+  #eras-heading { font-size: clamp(1.2rem, 5.3vw, 2rem); }
+}
+.show-eras, .era-tabs button, .play-eras {
   background: none;
   border: 0;
   cursor: pointer;
@@ -103,7 +110,11 @@
   box-shadow: 0 0 14px #82fdfa77;
 }
 
-.era-panel:not([hidden]) {
+/* Overlay collapsed eras so autoplay never moves the sections below. */
+#era-panels { display: grid; }
+#era-panels:has([hidden]) .era-panel { grid-area: 1 / 1; }
+.era-panel[hidden] { visibility: hidden; }
+.era-panel {
   display: grid;
   grid-template-columns: 44% minmax(0, 1fr);
   gap: 4%;
@@ -195,12 +206,12 @@
 .era-event a { color: var(--ice); display: inline-block; }
 .era-event a:hover { text-decoration: underline; }
 @media (min-width: 781px) and (max-width: 1100px) {
-  .era-panel:not([hidden]) { grid-template-columns: 39% 1fr; gap: 3%; }
+  .era-panel { grid-template-columns: 39% 1fr; gap: 3%; }
   .era-event { grid-template-columns: 7.1em 1fr; }
 }
 @media (max-width: 780px) {
   #history { scroll-margin-top: 80px; }
-  .era-panel:not([hidden]) { grid-template-columns: 1fr; gap: 22px; }
+  .era-panel { grid-template-columns: 1fr; gap: 22px; }
   .era-art { width: min(88%, 360px); justify-self: center; }
   .era-art::before { inset-inline: -6%; }
   .era-tabs { grid-template-columns: repeat(8, minmax(0, 1fr)); row-gap: 20px; }
@@ -219,8 +230,8 @@
   .show-eras { font-size: .8rem; gap: 6px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  body:not(.motion-paused) .era-panel:not([hidden]) .era-art { animation: illuminate .5s ease-out both; }
-  body:not(.motion-paused) .era-panel:not([hidden]) .era-copy { animation: illustrate .36s ease-out both; }
+  body:not(.motion-paused) .era-panel:not([hidden]) .era-art { animation: illuminate 1.2s ease-out both; }
+  body:not(.motion-paused) .era-panel:not([hidden]) .era-copy { animation: illustrate 1s ease-out both; }
   @keyframes illuminate { from { opacity: 0; transform: translateY(8px) scale(.97); } }
   @keyframes illustrate { from { opacity: 0; transform: translateX(10px); } }
 }

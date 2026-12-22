@@ -6,6 +6,11 @@
   const panels = history.querySelector("#era-panels");
   const expand = history.querySelector(".show-eras");
   const labels = language ? ["Show all", "Collapse"] : ["展开全部", "收起"];
+  const play = history.querySelector(".play-eras");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let paused = reduced.matches;
+  let visible = false;
+  let timer;
   let active = 0;
   let expanded = false;
 
@@ -34,7 +39,37 @@
       </div>
     </section>`).join("");
 
+  function schedule() {
+    clearTimeout(timer);
+    const stopped = paused || document.body.classList.contains("motion-paused");
+    play.hidden = expanded || document.body.classList.contains("motion-paused");
+    play.textContent = language ? (stopped ? "Play" : "Pause") : (stopped ? "自动播放" : "暂停播放");
+    if (stopped || expanded || !visible || document.hidden || panels.matches(":focus-within")) return;
+    timer = setTimeout(() => {
+      active = (active + 1) % eras.length;
+      display();
+    }, 12000);
+  }
+
+  play.addEventListener("click", () => {
+    paused = !paused;
+    schedule();
+  });
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    schedule();
+  }).observe(panels);
+  document.addEventListener("visibilitychange", schedule);
+  panels.addEventListener("focusin", schedule);
+  panels.addEventListener("focusout", () => queueMicrotask(schedule));
+  reduced.addEventListener("change", () => {
+    paused = reduced.matches;
+    schedule();
+  });
+  new MutationObserver(schedule).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+
   function display() {
+    schedule();
     expand.setAttribute("aria-expanded", String(expanded));
     expand.textContent = labels[Number(expanded)];
     for (let i=0; i<eras.length; i++) {

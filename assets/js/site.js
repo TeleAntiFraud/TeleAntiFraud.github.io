@@ -403,7 +403,6 @@
   }
 
   function renderCommunityStats() {
-    const publicationCount = document.getElementById("publication-count");
     const partnerCountHome = document.getElementById("partner-count-home");
     const memberCount = document.getElementById("member-count");
     const partnerCount = document.getElementById("partner-count");
@@ -414,11 +413,6 @@
         <div><dt>${lang === "zh" ? "合作学校" : "Partner universities"}</dt><dd>${schools}</dd></div>
       `;
     });
-
-    if (publicationCount) {
-      const count = siteData.publications.length;
-      publicationCount.textContent = count >= 10 ? `${Math.floor(count / 10) * 10}+` : String(count);
-    }
 
     if (partnerCountHome) {
       partnerCountHome.textContent = schools;

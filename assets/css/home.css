@@ -71,22 +71,24 @@ main > :is(.school-wall, .home-columns, .featured, .cta-band), .site-footer {
 .school-mark {
   position: relative;
   mix-blend-mode: screen;
-  opacity: .94;
   display: block;
   overflow: hidden;
-  width: clamp(180px, 17vw, 260px);
-  aspect-ratio: 484 / 73;
+  width: clamp(180px, 17.5vw, 280px);
+  aspect-ratio: 644 / 140;
 }
-/* White lockup at (121,77), 484 × 73 on the 724 × 684 identity sheet. */
+/* Blue lockup at (56,304), 644 × 140 on the 724 × 684 identity sheet. */
 .school-mark img {
   position: absolute;
-  height: 937%;
+  left: 0;
   width: auto;
   max-width: none;
-  top: -105.48%;
-  left: 0;
-  transform: translateX(-16.71%);
-  filter: grayscale(1) contrast(2.6);
+  height: 488.57%;
+  top: -217.14%;
+  transform: translateX(-7.735%);
+  filter: grayscale(1) invert(1) contrast(1.65) brightness(1.2);
+}
+@media (max-width: 1280px) {
+  .brand-text > span { display: none; }
 }
 @media (min-width: 1200px) {
   [data-page] .site-nav { grid-auto-columns: auto; gap: 0; }
@@ -194,6 +196,17 @@ main > :is(.school-wall, .home-columns, .featured, .cta-band), .site-footer {
   letter-spacing: .21em;
 }
 html[lang="en"] .eyebrow { text-transform: uppercase; font-size: clamp(.69rem, .92vw, .91rem); letter-spacing: .14em; }
+html[lang="zh-CN"] .hero .eyebrow {
+  font-size: clamp(.78rem, 1.26vw, 1.18rem);
+  letter-spacing: .065em;
+}
+html[lang="en"] .hero .eyebrow {
+  max-width: min(40vw, 42rem);
+  text-transform: none;
+  letter-spacing: .035em;
+  font-size: clamp(.84rem, 1.15vw, 1.08rem);
+  text-wrap: balance;
+}
 .eyebrow::before {
   content: "";
   width: 44px;
@@ -202,16 +215,10 @@ html[lang="en"] .eyebrow { text-transform: uppercase; font-size: clamp(.69rem, .
   box-shadow: 0 0 12px #77e7e2aa;
 }
 .hero h1 {
-  font-family: "Space Grotesk", Arial, sans-serif;
-  font-size: clamp(4rem, 6.95vw, 8.4rem);
-  font-weight: 700;
-  line-height: 1.04;
-  letter-spacing: -.059em;
-  margin: -.04em 0 0 -.055em;
-  background: linear-gradient(141deg, #fff 34%, #e6f5ff 64%, #99ccf1);
-  background-clip: text;
-  color: transparent;
+  width: min(42vw, 51rem);
+  margin: .3vw 0 .3vw -.4vw;
 }
+.hero h1 img { display: block; width: 100%; height: auto; }
 .lead {
   width: min(38vw, 30em);
   font-size: clamp(1rem, 1.22vw, 1.28rem);
@@ -334,9 +341,9 @@ html[lang="zh-CN"] .lead { text-wrap: balance; }
 @media (max-width: 850px) {
   .site-header { gap: 4px; }
   .brand { gap: 7px; }
-  .brand-text { font-size: .9rem; }
+  .brand-text { font-size: .86rem; }
   .site-nav a { font-size: .8rem; }
-  .hero h1 { font-size: 7.25vw; }
+  .hero h1 { width: 44vw; }
   .hero-actions .button { padding-inline: 13px; font-size: .85rem; }
   .metric-card { padding-inline: 20px; }
 }
@@ -345,11 +352,13 @@ html[lang="zh-CN"] .lead { text-wrap: balance; }
   .site-header.compact { padding-block: 8px 5px; }
   .hero { padding-block: 130px 0; min-height: 100svh; flex-direction: column; }
   .hero-copy { text-align: center; justify-items: center; gap: 14px; }
-  .hero h1 { font-size: min(13.6vw, 6rem); }
+  .hero h1 { width: min(85vw, 37rem); margin: .6vw 0; }
   .eyebrow { gap: 8px; font-size: .8rem; }
   html[lang="en"] .eyebrow { font-size: clamp(.58rem, 2.4vw, .8rem); letter-spacing: .09em; }
   .eyebrow::before { width: 22px; }
   .eyebrow::after { content: ""; width: 22px; background: var(--ice); height: 1px; }
+  html[lang="en"] .hero .eyebrow { max-width: min(85vw, 32rem); }
+  html[lang="zh-CN"] .hero .eyebrow { font-size: clamp(.72rem, 3.7vw, 1rem); letter-spacing: .02em; }
   .lead { width: min(90vw, 29em); font-size: clamp(.86rem, 3.4vw, 1rem); line-height: 1.7; text-wrap: balance; }
   .hero-actions { margin-top: 2px; justify-content: center; }
   .hero-actions .button { min-height: 43px; padding-inline: clamp(14px, 4vw, 23px); }
@@ -408,8 +417,10 @@ html[lang="zh-CN"] .lead { text-wrap: balance; }
   html[lang="en"] .site-nav { grid-template-columns: .77fr 1.38fr .86fr 1.3fr .8fr; }
   html[lang="en"] .site-nav a { font-size: clamp(.65rem, 3.1vw, .88rem); }
 }
+@media (max-width: 540px) {
+  .hero .eyebrow::before, .hero .eyebrow::after { display: none; }
+}
 @media (max-width: 370px) {
-  .eyebrow::before, .eyebrow::after { display: none; }
   .hero { padding-top: 112px; }
   .hero-actions .button { padding-inline: 10px; font-size: .78rem; gap: 6px; }
   .hero-actions .button-primary span { margin-left: 0; }
@@ -769,6 +780,18 @@ main [data-topic="agents"] { --topic: #8fcaff; }
   color: #c1d4e4;
   text-shadow: 0 1px 4px #040e1e;
 }
+html[lang="zh-CN"] [data-page] .footer-brand { max-width: none; }
+@media (min-width: 721px) {
+  html[lang="zh-CN"] [data-page] .site-footer { grid-template-columns: max-content repeat(3, 1fr); }
+  html[lang="zh-CN"] [data-page] .footer-brand { min-width: min(33vw, 430px); }
+}
+@media (max-width: 960px) {
+  html[lang="zh-CN"] [data-page] .footer-brand p:last-child { font-size: min(.86rem, 3.45vw); }
+}
+@media (max-width: 374px) {
+  [data-page] .brand { gap: 4px; }
+  [data-page] .brand-text { font-size: .7rem; }
+}
 /* The original hand lettering stays within the footer, behind the links. */
 .site-footer::before {
   content: "";
@@ -800,10 +823,10 @@ main [data-topic="agents"] { --topic: #8fcaff; }
 }
 @media (min-width: 375px) and (max-width: 549px) {
   [data-page] .site-header { padding-inline: 2.5vw; }
-  [data-page] .brand { gap: 6px; }
+  [data-page] .brand { gap: 4px; }
   [data-page] .brand-text { font-size: .78rem; }
   [data-page] .school-brand { padding-left: 6px; height: 19px; }
   html[lang="en"] [data-page] .sound-mark { display: none; }
   html[lang="en"] [data-page] .brand-text { font-size: .71rem; }
-  .school-mark { width: clamp(90px, 87vw - 240px, 139px); height: auto; }
+  .school-mark { width: clamp(70px, 87vw - 268px, 145px); height: auto; }
 }

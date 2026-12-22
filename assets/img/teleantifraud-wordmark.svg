@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 90" role="img" aria-labelledby="title">
+  <title id="title">TeleAntiFraud</title>
+  <defs>
+    <linearGradient id="frost" gradientUnits="userSpaceOnUse" x1="140" y1="0" x2="691" y2="126">
+      <stop stop-color="#fff"/>
+      <stop offset=".55" stop-color="#edf8ff"/>
+      <stop offset="1" stop-color="#abd9ff"/>
+    </linearGradient>
+    <path id="e" fill-rule="evenodd" d="M56 59H15Q17 73 32 73Q42 73 49 66L56 76Q47 85 31 85C12 85 0 73 0 55S12 24 29 24C48 24 58 38 56 59ZM15 48H42Q41 36 29 36Q18 36 15 48Z"/>
+  </defs>
+  <g transform="translate(7 0) skewX(-4) scale(.99 1)" fill="url(#frost)" fill-rule="evenodd">
+    <path d="M0 5H68L64 20H41V84H24V20H0Z"/>
+    <use href="#e" x="51"/>
+    <path d="M115 2H131V84H115Z"/>
+    <use href="#e" x="139"/>
+    <g transform="translate(5 0)">
+      <path d="M196 84L225 13Q228 5 237 5H246L276 84H258L252 67H220L214 84ZM225 53H247L236 22Z"/>
+      <path d="M281 84V25H296V33Q302 24 315 24Q337 24 337 49V84H321V51Q321 38 310 38Q297 38 297 53V84Z"/>
+      <path d="M351 10L367 6V25H384L381 38H367V62Q367 71 376 71H383V84H372Q351 84 351 64V38H343V25H351Z"/>
+      <path d="M392 25H408V84H392Z"/>
+      <path fill="#80e8fa" d="M400 0L410 10L400 20L390 10Z"/>
+      <path d="M421 5H478L474 20H438V39H470L466 54H438V84H421Z"/>
+      <path d="M479 25H494V36Q500 24 518 24L514 40Q495 39 495 58V84H479Z"/>
+      <path d="M578 25V84H563V77Q556 85 545 85C529 85 518 72 518 55S529 24 545 24Q556 24 563 32V25ZM549 38C540 38 534 45 534 55S540 71 549 71S563 64 563 55S558 38 549 38Z"/>
+      <path d="M588 25H604V58Q604 71 615 71Q628 71 628 56V25H644V84H629V76Q623 85 610 85Q588 85 588 60Z"/>
+      <path d="M712 2V84H697V77Q690 85 679 85C663 85 652 72 652 55S663 24 679 24Q690 24 696 32V2ZM683 38C674 38 668 45 668 55S674 71 683 71S697 64 697 55S692 38 683 38Z"/>
+    </g>
+  </g>
+</svg>
