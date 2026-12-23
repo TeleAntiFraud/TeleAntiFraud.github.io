@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-23",
   "papers": [
     {
       "id": "2612.26774",
@@ -142,6 +142,18 @@
       "code": "https://github.com/SuperYFan/MechScam"
     },
     {
+      "id": "2610.26781",
+      "title": "Game of Phones: Harnessing Game Theory and LLMs in 'Bot Wars' to Counteract Phone Scams",
+      "authors": [
+        "Nardine Basta",
+        "Robin Carpentier",
+        "Benjamin Zi Hao Zhao",
+        "Dali Kaafar"
+      ],
+      "published": "2026-10-19",
+      "topic": "voice"
+    },
+    {
       "id": "2610.16449",
       "title": "CryptoFlowBench: Benchmarking Multi-Hop Reasoning on Blockchains for Cryptocurrency Fund Tracing",
       "authors": [
@@ -174,6 +186,37 @@
       "topic": "social",
       "summaryZh": "这款聊天助手根据七个阶段识别婚恋诈骗的进展，并结合对话解释当前风险和防范建议。",
       "summaryEn": "A chatbot maps ongoing conversations to seven stages of romance fraud and explains the risks and precautions associated with each stage."
+    },
+    {
+      "id": "2611.37973",
+      "title": "Robot Operator: Social Robot Based on Large Language Model and Machine Learning for Real-time Phone Fraud Prevention",
+      "authors": [
+        "Chen-jun Liu",
+        "Bo-wei Hsu",
+        "Yi-cheng Liu",
+        "Guan-ru Lai",
+        "An-Te Tsai",
+        "Lyn Chao-ling Chen"
+      ],
+      "published": "2026-09-30",
+      "topic": "voice"
+    },
+    {
+      "id": "2609.23959",
+      "title": "Open-Jev Judgments on CallScreenBench: Calibrated One-Pass Scam Screening with a Small Language Model",
+      "authors": [
+        "Simiao Ren",
+        "Kidus Zewde",
+        "Xingyu Shen",
+        "Yuchen Zhou",
+        "Dennis Ng",
+        "Ankit Raj",
+        "Tommy Duong",
+        "Yuxin Zhang",
+        "Neo Tiangratanakul"
+      ],
+      "published": "2026-09-21",
+      "topic": "voice"
     },
     {
       "id": "2609.18766",
@@ -247,6 +290,62 @@
       "code": "https://github.com/mattheliu/riskchainbench"
     },
     {
+      "id": "2609.07151",
+      "title": "Vishing-Tactics-Bench: Forecasting Exploitation Trajectories in Voice Phishing Calls",
+      "authors": [
+        "Jeongmin Lee",
+        "Dongmyung Sul",
+        "Seung Yun",
+        "Jinxia Huang"
+      ],
+      "published": "2026-09-07",
+      "topic": "voice"
+    },
+    {
+      "id": "2609.07079",
+      "title": "Comparing Self-Supervised and Domain-Invariant Features for Cross-Domain Voice Phishing Detection",
+      "authors": [
+        "Jeongmin Lee",
+        "Seung Yun",
+        "Minkyu Lee",
+        "Ran Han",
+        "Yoonkyu Woo",
+        "Jinxia Huang"
+      ],
+      "published": "2026-09-07",
+      "topic": "voice"
+    },
+    {
+      "id": "2608.24127",
+      "title": "Anatomy of a Scam Call: What 10,000 real scam and spam calls reveal about how phone scammers operate",
+      "authors": [
+        "Ethan Traister",
+        "Ankit Raj",
+        "Jiaqi Gan",
+        "Xingyu Shen",
+        "Tyler Wu",
+        "Yuchen Zhou",
+        "Tommy Duong",
+        "Kidus Zewde",
+        "Siying Chen",
+        "Simiao Ren"
+      ],
+      "published": "2026-08-25",
+      "topic": "voice"
+    },
+    {
+      "id": "2608.12889",
+      "title": "Adversarial Robustness in Smishing Detection: A Comparative Analysis of Adversarial Fragility in Classical vs. Transformer-Based Detection Systems",
+      "authors": [
+        "Denzel Chiuseni",
+        "Athanase Bahizire",
+        "Silva Hama",
+        "Jema David Ndibwile"
+      ],
+      "published": "2026-08-13",
+      "topic": "sms"
+    },
+    {
       "id": "2609.20223",
       "title": "Before the Warning Comes Too Late: Incremental Phone-Scam Detection from Speech",
       "authors": [
@@ -278,6 +377,71 @@
       "topic": "other",
       "summaryZh": "研究者比较九款大语言模型和一个微调分类器，考察提示方式如何影响它们对陌生骗局的识别能力。",
       "summaryEn": "A comparison of nine language models and a fine-tuned classifier examines how prompting strategies affect generalization to unfamiliar scams."
+    },
+    {
+      "id": "2607.11707",
+      "title": "An Explainable Agentic System for Detection of Conversational Scams with Summary-Based Memory",
+      "authors": [
+        "Ahmed Omar Salim Adnan",
+        "Yogananda Manjunath",
+        "Shivanjali Khare"
+      ],
+      "published": "2026-07-13",
+      "topic": "social"
+    },
+    {
+      "id": "2609.00005",
+      "title": "Incremental Risk Assessment of Progressive Elder Financial Scams via Instruction-Tuned Small Language Models",
+      "authors": [
+        "Parviz Ghafariasl",
+        "Weimin Fu",
+        "Xiaolong Guo",
+        "Shing I. Chang"
+      ],
+      "published": "2026-07-11",
+      "topic": "finance"
+    },
+    {
+      "id": "2607.09970",
+      "title": "Evaluating AI Models' Capability to Automate Voice Phishing Attacks",
+      "authors": [
+        "Fred Heiding",
+        "Claudio Mayrink Verdun",
+        "Simon Lermen",
+        "Andrew Kao",
+        "Vitor Albiero",
+        "Lauren Deason",
+        "Irina-Elena Veliche",
+        "Christine Lehane"
+      ],
+      "published": "2026-07-10",
+      "topic": "voice"
+    },
+    {
+      "id": "2606.24523",
+      "title": "Poster: Exploring the Limits of Audio-Based Detection of Turkish Phone Call Scams",
+      "authors": [
+        "Arda Eren",
+        "Micheal Cheung",
+        "Youqian Zhang",
+        "Grace Ngai",
+        "Eugene Yujun Fu"
+      ],
+      "published": "2026-06-23",
+      "topic": "voice"
+    },
+    {
+      "id": "2606.23241",
+      "title": "When Suspicion Becomes Detection. Folk Deception Cues and Detection Strategies in Online Dating Romance Scams",
+      "authors": [
+        "Sima Amirkhani",
+        "Jana Krüger",
+        "Dave Randall",
+        "Gunnar Stevens",
+        "Douglas Zytko"
+      ],
+      "published": "2026-06-22",
+      "topic": "social"
     },
     {
       "id": "2606.16659",
@@ -317,6 +481,18 @@
       "summaryEn": "COVA-X uses 10,985 simulated conversations about scams targeting older adults to measure how training data scale affects detection across multiple messages."
     },
     {
+      "id": "2605.16656",
+      "title": "Read This Paper to Get $50 Million:* An Analysis of Mobile Messaging Scams Using Reddit Data",
+      "authors": [
+        "Allison Lu",
+        "Bernardo B. P. Medeiros",
+        "Kevin R. B. Butler",
+        "Patrick Traynor"
+      ],
+      "published": "2026-05-15",
+      "topic": "social"
+    },
+    {
       "id": "2605.12243",
       "title": "PreScam: A Benchmark for Predicting Scam Progression from Early Conversations",
       "authors": [
@@ -346,6 +522,49 @@
       "summaryEn": "This position paper compares deepfake research priorities with reported harms and asks how well face-swap benchmarks reflect the risks of voice cloning and emotional manipulation."
     },
     {
+      "id": "2605.16363",
+      "title": "ORACLE: Anticipating Scams from Partial Trajectories in Streaming App Usage",
+      "authors": [
+        "Wenbo Gao",
+        "Songbai Tan",
+        "Zhongan Wang",
+        "Fei Shen",
+        "Gang Xu",
+        "Huiping Zhuang",
+        "Yunyun Yang",
+        "Ming Li",
+        "Xiaofeng Zhu"
+      ],
+      "published": "2026-05-09",
+      "topic": "apps"
+    },
+    {
+      "id": "2604.23973",
+      "title": "Making Sense of Scams: Understanding Scam Conversations Through Multi-Level Alignment",
+      "authors": [
+        "Zhenyu Mao",
+        "Jacky Keung",
+        "Xiangyu Li",
+        "Yicheng Sun",
+        "Kehui Chen",
+        "Jingyu Zhang",
+        "Jialong Li"
+      ],
+      "published": "2026-04-27",
+      "topic": "social"
+    },
+    {
+      "id": "2604.17313",
+      "title": "GuardPhish: Securing Open-Source LLMs from Phishing Abuse",
+      "authors": [
+        "Rina Mishra",
+        "Gaurav Varshney",
+        "Doddipatla Sesha Sahithi"
+      ],
+      "published": "2026-04-19",
+      "topic": "web"
+    },
+    {
       "id": "2604.12329",
       "title": "UniDetect: LLM-Driven Universal Fraud Detection across Heterogeneous Blockchains",
       "authors": [
@@ -363,6 +582,41 @@
       "summaryZh": "UniDetect 将不同区块链上的交易记录整理成统一的文字摘要，结合交易网络结构识别可疑账户。",
       "summaryEn": "UniDetect combines standardized transaction summaries with network patterns to identify potentially fraudulent accounts across different blockchains.",
       "code": "https://github.com/msy0513/UniDetect"
+    },
+    {
+      "id": "2604.11752",
+      "title": "A Synthetic Conversational Smishing Dataset for Social Engineering Detection",
+      "authors": [
+        "Carl Lochstampfor",
+        "Ayan Roy"
+      ],
+      "published": "2026-04-13",
+      "topic": "sms"
+    },
+    {
+      "id": "2604.11429",
+      "title": "Short Message Service (SMS) Phishing Attacks and Defenses: A Systematic Review",
+      "authors": [
+        "Mir Mehedi A. Pritom",
+        "Seyed Mohammad Sanjari",
+        "Maraz Mia",
+        "Ashfak Md Shibli",
+        "S M Mostaq Hossain",
+        "Muhammad Ismail",
+        "Shouhuai Xu"
+      ],
+      "published": "2026-04-13",
+      "topic": "sms"
+    },
+    {
+      "id": "2602.24223",
+      "title": "Anansi: Scalable Characterization of Message-Based Job Scams",
+      "authors": [
+        "Abisheka Pitumpe",
+        "Amir Rahmati"
+      ],
+      "published": "2026-02-27",
+      "topic": "sms"
     },
     {
       "id": "2602.21394",
@@ -396,6 +650,35 @@
       "topic": "voice",
       "summaryZh": "22 名参与者听辨 16 段模拟诈骗录音，研究分析停顿、语气和情绪表现如何影响他们对合成语音的判断。",
       "summaryEn": "A listening study with 22 participants investigates how pauses, tone and emotion shape judgments of synthetic voices in simulated scam calls."
+    },
+    {
+      "id": "2602.15298",
+      "title": "X-MAP: eXplainable Misclassification Analysis and Profiling for Spam and Phishing Detection",
+      "authors": [
+        "Qi Zhang",
+        "Dian Chen",
+        "Lance M. Kaplan",
+        "Audun Jøsang",
+        "Dong Hyun Jeong",
+        "Feng Chen",
+        "Jin-Hee Cho"
+      ],
+      "published": "2026-02-17",
+      "topic": "web"
+    },
+    {
+      "id": "2601.20999",
+      "title": "What Are Brands Telling You About Smishing? A Cross-Industry Evaluation of Customer Guidance",
+      "authors": [
+        "Dev Vikesh Doshi",
+        "Mehjabeen Tasnim",
+        "Fernando Landeros",
+        "Chinthagumpala Muni Venkatesh",
+        "Daniel Timko",
+        "Muhammad Lutfor Rahman"
+      ],
+      "published": "2026-01-28",
+      "topic": "sms"
     },
     {
       "id": "2509.23418",
