@@ -3,9 +3,12 @@
 import argparse
 import json
 import re
+import time
 import xml.etree.ElementTree as ET
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
+from html import escape
 from pathlib import Path
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -46,8 +49,23 @@ def fetch():
         "User-Agent": "TeleAntiFraud-Library/1.0 (+https://teleantifraud.github.io/)",
         "Accept": "application/atom+xml",
     })
-    with urlopen(request, timeout=60) as response:
-        return response.read()
+    for attempt in range(3):
+        try:
+            with urlopen(request, timeout=60) as response:
+                return response.read()
+        except (URLError, TimeoutError) as error:
+            if attempt == 2 or (isinstance(error, HTTPError) and
+                                error.code not in (429, 500, 502, 503, 504)):
+                raise
+            delay = 15 * (attempt + 1)
+            if isinstance(error, HTTPError):
+                retry_after = error.headers.get("Retry-After", "")
+                if retry_after:
+                    if not retry_after.isdecimal() or int(retry_after) > 90:
+                        raise
+                    delay = max(delay, int(retry_after))
+            print(f"arXiv temporarily unavailable. Retrying in {delay}s.")
+            time.sleep(delay)
 
 
 def classify(text):
@@ -89,19 +107,58 @@ def parse_feed(xml):
     return papers
 
 
+def read_snapshot(path):
+    data = json.loads(path.read_text(encoding="utf-8"))
+    date.fromisoformat(data["updatedAt"])
+    ids = set()
+    for p in data["papers"]:
+        if not re.fullmatch(r"\d{4}\.\d{4,5}", p["id"]) or p["id"] in ids:
+            raise ValueError(f"Invalid or duplicate arXiv ID: {p['id']}")
+        if not (isinstance(p["title"], str) and p["title"].strip()
+                and isinstance(p["authors"], list) and p["authors"]
+                and all(isinstance(a, str) and a.strip() for a in p["authors"])):
+            raise ValueError(f"Invalid title or authors: {p['id']}")
+        if date.fromisoformat(p["published"]).isoformat() != p["published"]:
+            raise ValueError(f"Expected YYYY-MM-DD: {p['id']}")
+        if p["topic"] not in TOPICS and p["topic"] != "other":
+            raise ValueError(f"Unknown topic: {p['id']}")
+        if p.get("code") and not p["code"].startswith("https://"):
+            raise ValueError(f"Expected HTTPS code URL: {p['id']}")
+        ids.add(p["id"])
+    if not ids or ids.intersection(data.get("excludedIds", [])):
+        raise ValueError("Empty snapshot or excluded paper still in the library")
+    return data
+
+
+def review_report(published, candidate, matched):
+    live = {p["id"]: p for p in published["papers"]}
+    queue = {p["id"]: p for p in candidate["papers"]}
+    additions = [p for key, p in queue.items() if key not in live]
+    changed = [p for key, p in queue.items() if key in live and p != live[key]]
+    removed = [p for key, p in live.items() if key not in queue]
+    lines = ["## 论文资料库 · 每日审核", "",
+             f"本次检索命中 {matched} 篇，官网已收录 {len(live)} 篇。以下为候选分支相对官网的累计差异。", ""]
+    for label, papers in (("待新增", additions), ("待更新", changed), ("待移除", removed)):
+        lines.extend([f"### {label}（{len(papers)}）", ""])
+        for p in papers:
+            title = escape(" ".join(p["title"].split())).replace("[", "&#91;")
+            lines.append(f"- [{p['id']}](https://arxiv.org/abs/{p['id']}) · "
+                         f"{p['published']} · {title}")
+        lines.append("")
+    return "\n".join(lines)
+
+
 def refresh(path, incoming, pending=None, dry_run=False):
     if not incoming:
         print("No matching papers. Kept the previous snapshot.")
         return False
 
-    data = json.loads(path.read_text(encoding="utf-8"))
+    data = read_snapshot(path)
     papers = {paper["id"]: paper.copy() for paper in data["papers"]}
-    if len(papers) != len(data["papers"]):
-        raise ValueError("Duplicate IDs in the library. Review before syncing.")
 
     # Keep outstanding candidates even after they fall outside the latest 100.
     excluded = set(data.get("excludedIds", []))
-    review = json.loads(pending.read_text(encoding="utf-8")) if pending else None
+    review = read_snapshot(pending) if pending else None
     if review:
         excluded.update(review.get("excludedIds", []))
         if excluded:
@@ -134,7 +191,21 @@ def refresh(path, incoming, pending=None, dry_run=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Validate the local index offline")
     parser.add_argument("--pending", type=Path, help="Snapshot from the open review PR")
     parser.add_argument("--dry-run", action="store_true", help="Check without writing")
+    parser.add_argument("--published", type=Path, help="Published snapshot for comparison")
+    parser.add_argument("--report", type=Path, help="Write the review summary as Markdown")
     args = parser.parse_args()
-    refresh(LIBRARY, parse_feed(fetch()), args.pending, args.dry_run)
+    if args.check:
+        snapshot = read_snapshot(LIBRARY)
+        print(f"Validated {len(snapshot['papers'])} papers.")
+        raise SystemExit(0)
+    if args.report and (not args.published or args.dry_run):
+        parser.error("--report requires --published and a non-dry run")
+    incoming = parse_feed(fetch())
+    refresh(LIBRARY, incoming, args.pending, args.dry_run)
+    if args.report:
+        args.report.write_text(review_report(read_snapshot(args.published),
+                                             read_snapshot(LIBRARY), len(incoming)),
+                               encoding="utf-8")

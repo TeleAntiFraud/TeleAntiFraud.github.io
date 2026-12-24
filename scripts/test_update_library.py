@@ -4,9 +4,11 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+from urllib.error import HTTPError
 from xml.etree.ElementTree import ParseError
 
-from update_library import parse_feed, refresh
+from update_library import fetch, parse_feed, read_snapshot, refresh, review_report
 
 
 def feed(title="Smishing &amp; SMS\n    fraud", summary="", comment=""):
@@ -52,6 +54,19 @@ class FeedTests(unittest.TestCase):
             with self.assertRaises((ParseError, ValueError)):
                 parse_feed(xml)
 
+    @patch("update_library.time.sleep")
+    @patch("update_library.urlopen")
+    def test_retry_transient_error_only(self, request, sleep):
+        request.side_effect = [HTTPError("url", 429, "busy", {"Retry-After": "20"}, None),
+                               request.return_value]
+        request.return_value.__enter__.return_value.read.return_value = b"response"
+        self.assertEqual(fetch(), b"response")
+        sleep.assert_called_once_with(20)
+        request.side_effect = HTTPError("url", 400, "bad request", {}, None)
+        with self.assertRaises(HTTPError):
+            fetch()
+        self.assertEqual(request.call_count, 3)
+
 
 class SnapshotTests(unittest.TestCase):
     def setUp(self):
@@ -79,12 +94,41 @@ class SnapshotTests(unittest.TestCase):
         self.assertTrue(refresh(self.path, [self.paper], dry_run=True))
         self.assertEqual(self.path.read_bytes(), original)
 
+    def test_invalid_review_queue_stops_before_writing(self):
+        for bad in ([self.paper, self.paper], [{**self.paper, "id": "../"}],
+                    [{**self.paper, "authors": []}], [{**self.paper, "published": "invalid"}],
+                    [{**self.paper, "topic": "unknown"}], [{**self.paper, "code": "invalid"}]):
+            with self.subTest(papers=bad):
+                original = json.dumps({**self.initial, "papers": bad}).encode()
+                self.path.write_bytes(original)
+                with self.assertRaises(ValueError):
+                    refresh(self.path, [self.paper])
+                self.assertEqual(self.path.read_bytes(), original)
+
+    def test_review_summary_distinguishes_matches_from_unpublished_changes(self):
+        candidate = {**self.paper, "id": "2607.55555", "title": "SMS <review>"}
+        refresh(self.path, [candidate, self.paper])
+        # The next fetch no longer returns the older candidate.
+        self.assertFalse(refresh(self.path, [self.paper]))
+        report = review_report(self.initial, read_snapshot(self.path), 1)
+        self.assertIn("待新增（1）", report)
+        self.assertIn("待更新（1）", report)
+        self.assertIn("待移除（0）", report)
+        self.assertIn("https://arxiv.org/abs/2607.55555", report)
+        self.assertIn("SMS &lt;review&gt;", report)
+
+    def test_excluded_candidate_is_not_readded(self):
+        self.initial["excludedIds"] = ["2607.55555"]
+        self.path.write_text(json.dumps(self.initial), encoding="utf-8")
+        self.assertFalse(refresh(self.path, [{**self.paper, "id": "2607.55555"}]))
+        self.assertEqual(read_snapshot(self.path), self.initial)
+
     def test_keep_unmerged_candidates_and_skip_rejected_ids(self):
         self.initial["excludedIds"] = ["2607.11111"]
         self.path.write_text(json.dumps(self.initial), encoding="utf-8")
         older = {**self.paper, "id": "2601.11111", "published": "2026-01-05"}
         newer = {**self.paper, "id": "2608.12345", "published": "2026-08-04"}
-        pending = {"papers": [older], "excludedIds": ["2607.22222"]}
+        pending = {"updatedAt": "2026-01-05", "papers": [older], "excludedIds": ["2607.22222"]}
         self.pending.write_text(json.dumps(pending), encoding="utf-8")
         rejected = [{**self.paper, "id": num} for num in ("2607.11111", "2607.22222")]
         refresh(self.path, [newer, *rejected], self.pending)

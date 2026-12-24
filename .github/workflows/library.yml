@@ -4,53 +4,42 @@ on:
   schedule:
     - cron: "23 23 * * *" # 07:23 in China
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths: [assets/data/library.json]
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/library.yml
+      - scripts/sync_library.sh
+      - scripts/update_library.py
+      - scripts/test_update_library.py
 
 permissions:
-  contents: write
-  pull-requests: write
-
-concurrency: library-arxiv
+  contents: read
 
 jobs:
-  sync:
-    if: github.ref_name == github.event.repository.default_branch
+  validate:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    env:
-      REVIEW_BRANCH: codex/library-arxiv
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: python3 -B -m unittest discover -s scripts
-      - name: Merge arXiv metadata with the published and pending indexes
-        id: sync
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          options=()
-          count=$(gh pr list --base "$GITHUB_REF_NAME" --head "$REVIEW_BRANCH" \
-            --state open --json isCrossRepository --jq '[.[] | select(.isCrossRepository == false)] | length')
-          if [[ "$count" == 1 ]]; then
-            pending="$RUNNER_TEMP/library-pending.json"
-            gh api "repos/$GITHUB_REPOSITORY/contents/assets/data/library.json?ref=$REVIEW_BRANCH" \
-              -H 'Accept: application/vnd.github.raw+json' > "$pending"
-            options=(--pending "$pending")
-          fi
-          python3 -B scripts/update_library.py "${options[@]}"
-          if ! git diff --quiet -- assets/data/library.json; then
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          fi
-      - name: Open or update the single review draft
-        if: steps.sync.outputs.changed == 'true'
-        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+      - run: python3 -B scripts/update_library.py --check
+
+  sync:
+    if: github.ref_name == github.event.repository.default_branch
+    concurrency: library-arxiv
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          branch: ${{ env.REVIEW_BRANCH }}
-          add-paths: assets/data/library.json
-          commit-message: Refresh the anti-fraud preprint index
-          title: Review new anti-fraud papers from arXiv
-          draft: true
-          body: |
-            Check each paper's relevance, topic and original arXiv record.
-            Add optional bilingual notes and verified links before merging.
+          fetch-depth: 0
+      - run: python3 -B -m unittest discover -s scripts
+      - name: Collect papers and update the review branch only
+        run: bash scripts/sync_library.sh
