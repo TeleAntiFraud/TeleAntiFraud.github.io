@@ -8,7 +8,7 @@ from unittest.mock import patch
 from urllib.error import HTTPError
 from xml.etree.ElementTree import ParseError
 
-from update_library import fetch, parse_feed, read_snapshot, refresh, review_report
+from update_library import fetch, parse_feed, read_snapshot, refresh, review_report, verify_auto
 
 
 def feed(title="Smishing &amp; SMS\n    fraud", summary="", comment=""):
@@ -41,6 +41,8 @@ class FeedTests(unittest.TestCase):
             with self.subTest(title=title):
                 self.assertEqual(parse_feed(feed(title)), [])
         self.assertEqual(parse_feed(feed(comment="This paper has been withdrawn.")), [])
+        self.assertEqual(parse_feed(feed(comment="Retracted by authors.")), [])
+        self.assertEqual(parse_feed(feed(summary="This submission has been withdrawn.")), [])
         for title, topic in (("Video Call Scams", "video"), ("Phone-Scam Detection", "voice"),
                              ("Romance Scams", "social"), ("Detecting Fraudulent Apps", "apps")):
             with self.subTest(title=title):
@@ -50,7 +52,8 @@ class FeedTests(unittest.TestCase):
         self.assertNotIn("summary", paper)
 
     def test_malformed_feed(self):
-        for xml in ("<feed>", "<html/>", feed().replace("2606.12345v2", "api/error")):
+        for xml in ("<feed>", "<html/>", '<feed xmlns="http://www.w3.org/2005/Atom"/>',
+                    feed().replace("2606.12345v2", "api/error")):
             with self.assertRaises((ParseError, ValueError)):
                 parse_feed(xml)
 
@@ -87,6 +90,25 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(saved["papers"], [
             {**self.initial["papers"][0], "title": self.paper["title"]}])
         self.assertFalse(refresh(self.path, [self.paper]))
+
+    def test_auto_allows_screened_metadata_only(self):
+        new = {**self.paper, "id": "2606.23456"}
+        batch = [self.paper, new]
+        refresh(self.path, batch)
+        saved = read_snapshot(self.path)
+        verify_auto(self.initial, saved, batch)
+        report = review_report(self.initial, saved, len(batch), "auto")
+        self.assertIn("新增（1）", report)
+        self.assertIn("更新（1）", report)
+        self.assertNotIn("待", report)
+        with self.assertRaises(ValueError):
+            verify_auto(self.initial, saved, [self.paper])
+        with self.assertRaises(ValueError):
+            verify_auto(self.initial, {**saved, "excludedIds": ["2606.99999"]}, batch)
+        for papers in ([new], [self.paper, new],
+                       [saved["papers"][0], {**new, "code": "https://example.org/"}]):
+            with self.assertRaises(ValueError):
+                verify_auto(self.initial, {**saved, "papers": papers}, batch)
 
     def test_empty_or_dry_run_keeps_original_bytes(self):
         original = self.path.read_bytes()

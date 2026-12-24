@@ -1,4 +1,4 @@
-name: Review new arXiv papers
+name: Sync arXiv papers
 
 on:
   schedule:
@@ -30,10 +30,13 @@ jobs:
       - run: python3 -B scripts/update_library.py --check
 
   sync:
-    if: github.ref_name == github.event.repository.default_branch
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     concurrency: library-arxiv
+    env:
+      LIBRARY_MODE: ${{ vars.LIBRARY_MODE || 'auto' }}
     permissions:
       contents: write
+      pages: write
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -41,5 +44,25 @@ jobs:
         with:
           fetch-depth: 0
       - run: python3 -B -m unittest discover -s scripts
-      - name: Collect papers and update the review branch only
+      - name: Screen papers and push eligible changes
         run: bash scripts/sync_library.sh
+      - name: Publish and verify the public index
+        if: env.LIBRARY_MODE == 'auto'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # A GITHUB_TOKEN push does not trigger a branch-based Pages build.
+          # Also recover an interrupted deployment on the next unchanged run.
+          file=assets/data/library.json
+          url="https://teleantifraud.github.io/$file?rev=$(git rev-parse HEAD)"
+          is_live() {
+            curl -fsSL --max-time 12 "$url&attempt=$1" | cmp -s - "$file"
+          }
+          if is_live 0; then exit 0; fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          for i in {1..18}; do
+            sleep 10
+            if is_live "$i"; then exit 0; fi
+          done
+          echo "::error::The public Pages index does not yet match the approved data."
+          exit 1

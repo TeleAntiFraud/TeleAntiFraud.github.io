@@ -77,8 +77,8 @@ def classify(text):
 
 def parse_feed(xml):
     feed = ET.fromstring(xml)
-    if feed.tag != ATOM + "feed":
-        raise ValueError("Unexpected response from arXiv")
+    if feed.tag != ATOM + "feed" or feed.find(ATOM + "entry") is None:
+        raise ValueError("Unexpected or empty response from arXiv")
     papers = []
     for entry in feed.findall(ATOM + "entry"):
         url = entry.findtext(ATOM + "id", "").strip()
@@ -91,10 +91,13 @@ def parse_feed(xml):
         date = entry.findtext(ATOM + "published", "").replace("Z", "+00:00")
         published = datetime.fromisoformat(date).date().isoformat()
         comment = entry.findtext("{http://arxiv.org/schemas/atom}comment", "")
-        if re.search(r"\bwithdrawn\b", comment, re.I):
+        abstract = entry.findtext(ATOM + "summary", "")
+        if (re.search(r"\b(?:withdrawn|retracted|withdrawal|retraction)\b", comment, re.I)
+                or re.search(r"^(?:this (?:paper|submission|article) (?:has been |is ))?"
+                             r"(?:withdrawn|retracted)\b", abstract.strip(), re.I)):
             continue
         normalized = re.sub(r"[-‐–]", " ", title.lower())
-        summary = " ".join(entry.findtext(ATOM + "summary", "").lower().split())
+        summary = " ".join(abstract.lower().split())
         channel = CHANNEL.search(normalized + " " + summary)
         terms = TERMS if channel else DIRECT
         if not any(re.search(rf"\b{term}\b", normalized) for term in terms):
@@ -130,16 +133,40 @@ def read_snapshot(path):
     return data
 
 
-def review_report(published, candidate, matched):
+def verify_auto(published, candidate, incoming):
+    """Allow only screened records and upstream metadata changes on existing IDs."""
+    old = {p["id"]: p for p in published["papers"]}
+    new = {p["id"]: p for p in candidate["papers"]}
+    approved = {p["id"]: p for p in incoming}
+    if not old.keys() <= new.keys() or published.get("excludedIds") != candidate.get("excludedIds"):
+        raise ValueError("Automatic sync cannot remove papers or change exclusions")
+    for key, paper in new.items():
+        if old.get(key) == paper:
+            continue
+        if key not in approved:
+            raise ValueError(f"Paper did not pass screening: {key}")
+        fields = ("title", "published", "authors") if key in old else (
+            "id", "title", "published", "authors", "topic")
+        expected = {**old.get(key, {}), **{k: approved[key][k] for k in fields}}
+        if paper != expected:
+            raise ValueError(f"Unexpected metadata change: {key}")
+
+
+def review_report(published, candidate, matched, mode="review"):
     live = {p["id"]: p for p in published["papers"]}
     queue = {p["id"]: p for p in candidate["papers"]}
     additions = [p for key, p in queue.items() if key not in live]
     changed = [p for key, p in queue.items() if key in live and p != live[key]]
     removed = [p for key, p in live.items() if key not in queue]
-    lines = ["## 论文资料库 · 每日审核", "",
-             f"本次检索命中 {matched} 篇，官网已收录 {len(live)} 篇。以下为候选分支相对官网的累计差异。", ""]
-    for label, papers in (("待新增", additions), ("待更新", changed), ("待移除", removed)):
-        lines.extend([f"### {label}（{len(papers)}）", ""])
+    if mode == "auto":
+        lines = ["## 论文资料库 · 自动筛选", "",
+                 f"命中 {matched} 篇（含已收录），主分支共 {len(queue)} 篇。网页同步结果见发布步骤。", ""]
+    else:
+        lines = ["## 论文资料库 · 每日审核", "",
+                 f"本次检索命中 {matched} 篇，官网已收录 {len(live)} 篇。以下为候选分支相对官网的累计差异。", ""]
+    prefix = "" if mode == "auto" else "待"
+    for label, papers in (("新增", additions), ("更新", changed), ("移除", removed)):
+        lines.extend([f"### {prefix}{label}（{len(papers)}）", ""])
         for p in papers:
             title = escape(" ".join(p["title"].split())).replace("[", "&#91;")
             lines.append(f"- [{p['id']}](https://arxiv.org/abs/{p['id']}) · "
@@ -185,6 +212,7 @@ def refresh(path, incoming, pending=None, dry_run=False):
         temporary = path.with_suffix(".json.tmp")
         temporary.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n",
                              encoding="utf-8", newline="\n")
+        read_snapshot(temporary)
         temporary.replace(path)
     return True
 
@@ -192,6 +220,7 @@ def refresh(path, incoming, pending=None, dry_run=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Validate the local index offline")
+    parser.add_argument("--mode", choices=("review", "auto"), default="review")
     parser.add_argument("--pending", type=Path, help="Snapshot from the open review PR")
     parser.add_argument("--dry-run", action="store_true", help="Check without writing")
     parser.add_argument("--published", type=Path, help="Published snapshot for comparison")
@@ -203,9 +232,14 @@ if __name__ == "__main__":
         raise SystemExit(0)
     if args.report and (not args.published or args.dry_run):
         parser.error("--report requires --published and a non-dry run")
+    if args.mode == "auto" and (args.pending or not args.published or args.dry_run):
+        parser.error("Automatic sync requires --published and cannot use --pending or --dry-run")
+    published = read_snapshot(args.published) if args.published else None
     incoming = parse_feed(fetch())
     refresh(LIBRARY, incoming, args.pending, args.dry_run)
+    candidate = read_snapshot(LIBRARY)
+    if args.mode == "auto":
+        verify_auto(published, candidate, incoming)
     if args.report:
-        args.report.write_text(review_report(read_snapshot(args.published),
-                                             read_snapshot(LIBRARY), len(incoming)),
+        args.report.write_text(review_report(published, candidate, len(incoming), args.mode),
                                encoding="utf-8")
