@@ -286,6 +286,7 @@ body[data-page="library"] .banner-sky {
 #library-copy { margin: 0; }
 #library-citation p { margin-top: 6px; color: var(--ice); }
 @media (max-width: 1060px) {
+  #library-types { gap: 1.5vw; }
   #library-papers { grid-template-columns: 20% minmax(0,1fr); gap: 20px; }
   #library-topics button { padding-inline: 6px; gap: 6px; }
   .lib-paper footer { gap: 5px 11px; font-size: .84rem; }
@@ -310,7 +311,7 @@ body[data-page="library"] .banner-sky {
   [data-page="library"] .page-hero h1 { font-size: 2.25rem; margin-bottom: 28px; }
   #signal-book { width: 55vw; top: 48%; left: 77%; }
   .library-search { width: 55%; }
-  #library-types { display: grid; grid-template-columns: repeat(6,1fr); position: relative; }
+  #library-types { display: grid; grid-template-columns: repeat(6, minmax(max-content, 1fr)); position: relative; }
   #library-types button { flex-direction: column; padding: 12px 0; font-size: .8rem; }
   #library-types svg { width: 19px; height: 19px; }
   #library-types #library-saved {
@@ -334,6 +335,7 @@ body[data-page="library"] .banner-sky {
   .lib-paper footer { padding-top: 11px; }
 }
 @media (max-width: 580px) {
+  html[lang="en"] #library-types { grid-template-columns: repeat(3, minmax(max-content, 1fr)); }
   [data-page="library"] .page-hero { padding-block: 158px 24px; }
   [data-page="library"] .page-hero h1 { font-size: clamp(1.74rem, 7.1vw, 2.15rem); margin-bottom: 38px; }
   html[lang="en"] [data-page="library"] .page-hero h1 { width: 48%; font-size: clamp(1.6rem, 8vw, 2.5rem); margin-bottom: 20px; }

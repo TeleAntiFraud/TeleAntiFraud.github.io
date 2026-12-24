@@ -4,8 +4,8 @@
   const t = (cn, en) => zh ? cn : en;
   const categories = {
     papers: t('论文', 'Papers'), datasets: t('数据集', 'Datasets'),
-    news: t('新闻', 'News'), code: t('代码', 'Code'),
-    policy: t('政策', 'Policy'), reports: t('报告', 'Reports')
+    news: t('新闻', 'News'), policy: t('政策', 'Policy'),
+    reports: t('报告', 'Reports'), code: t('开源工具', 'Open-source tools')
   };
   // The last field lets a search in either language match the same topics.
   const topics = {
