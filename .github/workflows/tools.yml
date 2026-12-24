@@ -1,0 +1,75 @@
+name: Sync research tools
+
+on:
+  schedule:
+    - cron: "47 0 * * 0,2-6" # 08:47 China time, Tuesday through Sunday
+    - cron: "47 0 * * 1" # Monday includes discovery
+  workflow_dispatch:
+    inputs:
+      discover:
+        description: Search for new repositories
+        type: boolean
+        default: true
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/tools.yml
+      - scripts/update_tools.py
+      - scripts/test_update_tools.py
+      - assets/data/tools.json
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency: library-arxiv
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Validate catalog and run offline tests
+        run: |
+          python3 -B scripts/update_tools.py --check
+          python3 -B -m unittest discover -s scripts
+      - name: Refresh tools and check new candidates
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISCOVER: ${{ github.event.schedule == '47 0 * * 1' || inputs.discover || github.event_name == 'push' }}
+        run: |
+          args=()
+          if [[ "$DISCOVER" == true ]]; then args+=(--discover); fi
+          python3 -B scripts/update_tools.py "${args[@]}"
+          python3 -B scripts/update_tools.py --check
+      - name: Publish only the tool index
+        run: |
+          file=assets/data/tools.json
+          if git diff --quiet -- "$file"; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$file"
+          git commit -m "Refresh research tool catalog" -- "$file"
+          git push origin HEAD:refs/heads/main
+      - name: Check Pages and recover incomplete builds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          file=assets/data/tools.json
+          url="https://teleantifraud.github.io/$file?rev=$(git rev-parse HEAD)"
+          is_live() {
+            curl -fsSL --max-time 12 "$url&attempt=$1" | cmp -s - "$file"
+          }
+          if is_live 0; then exit 0; fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          for i in {1..18}; do
+            sleep 10
+            if is_live "$i"; then exit 0; fi
+          done
+          echo "::error::Published tool index does not match main"
+          exit 1

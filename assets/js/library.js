@@ -19,7 +19,89 @@
     other: ['综合研究', 'Other research', '跨模态']
   };
   const topicName = key => topics[key][zh ? 0 : 1];
+  const toolTopics = {
+    detect: ['诈骗检测', 'Scam detection'],
+    web: ['网站检测', 'Web detection'],
+    apps: ['应用分析', 'App analysis'],
+    video: ['视频鉴伪', 'Video analysis'],
+    bench: ['模型评测', 'Evaluation'],
+    data: ['数据处理', 'Data processing']
+  };
+  const subjectName = key => (section === 'code' ? toolTopics : topics)[key][zh ? 0 : 1];
+  const figures = {
+    detect: 'M3 20h4m3-6v12m4-17v22m4-27v32m4-25v18m4-15v12m4-10v8m4-4h3',
+    web: 'M5 30V8h30v12M5 14h30M10 11h.1m4 0h.1M11 21h7m-7 4h4m-9 5h11M31 28a6 6 0 1 1-12 0 6 6 0 1 1 12 0m-2 4 5 5',
+    apps: 'M10 11V7h20v26H10V11M17 10h6m-5 20h4M14 16h4v4h-4zm8 0h4v4h-4zm-8 7h4m4 0h4M6 14v9m28-9v9',
+    video: 'M5 14V7h8m14 0h8v7m0 12v7h-8m-14 0H5v-7M15 12l12 8-12 8zM5 20h5m20 0h5',
+    bench: 'M20 5 35 16 29 33H11L5 16 20 5v9l10 4-6 8-10 3-3-11 9-4M5 16l6 2m19 0 5-2M11 33l3-4m10-3 5 7',
+    data: 'M20 5 36 13 20 21 4 13 20 5M4 20l16 8 16-8M4 27l16 8 16-8'
+  };
+  const repoKey = href => href?.match(/^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/?$/i)?.[1].toLowerCase();
+  const toolId = tool => 'repo-' + tool.id;
+  const restricted = tool => ['Research only', 'CC BY-NC 4.0'].includes(tool.license);
+  const toolSort = [
+    ['featured', t('精选顺序', 'Featured')], ['stars', t('星标最多', 'Most stars')],
+    ['new', t('最近推送', 'Last push')], ['title', t('名称顺序', 'Name')]
+  ];
+  function prepareTools(feed) {
+    const community = new Set((window.TAF_SITE?.publications || []).map(p => repoKey(p.links?.github)).filter(Boolean));
+    const linked = new Map(papers.filter(p => repoKey(p.code)).map(p => [repoKey(p.code), p]));
+    return feed.tools.filter(item => /^[\w.-]+\/[\w.-]+$/.test(item.repo) &&
+      Number.isSafeInteger(item.id) && Object.hasOwn(toolTopics, item.topic)).map(item => {
+      const key = item.repo.toLowerCase();
+      const paper = linked.get(key);
+      const search = [item.repo, item.name, item.summaryZh, item.summaryEn, item.keywords,
+        ...toolTopics[item.topic], item.language, item.license, paper?.title, paper?.id].join(' ').toLowerCase();
+      return {...item, paper, search, community: community.has(key)};
+    });
+  }
+
+  function toolCard(item) {
+    const id = toolId(item);
+    const starred = saved.has(id);
+    const label = saveLabel(starred);
+    const name = escape(item.name);
+    const base = 'https://github.com/' + escape(item.repo);
+    const available = ['active', 'archived'].includes(item.state);
+    const status = {
+      archived: t('已归档', 'Archived'), unavailable: t('暂不可用', 'Unavailable'),
+      changed: t('仓库或授权变更', 'Repository or license changed')
+    };
+    const license = item.state === 'changed' ? t('授权待核实','Check license')
+      : item.license === 'Research only' ? t('仅限非商业研究','Noncommercial research') : escape(item.license);
+    const external = (href, title, symbol) =>
+      `<a href="${href}" target="_blank" rel="noopener noreferrer">${icon(symbol)}${title}</a>`;
+    const figure = `<svg class="tool-figure" viewBox="0 0 52 52" aria-hidden="true">
+      <circle cx="26" cy="26" r="24" stroke-dasharray="1 4"/>
+      <path transform="translate(6 6)" d="${figures[item.topic]}"/></svg>`;
+    return `<article class="lib-paper lib-tool" data-id="${id}" data-subject="${item.topic}">
+      <header><span>${subjectName(item.topic)}</span>
+        ${item.community ? `<b class="tool-origin">${t('社区成果','Community')}</b>` : ''}
+        <button data-save aria-pressed="${starred}" aria-label="${label} · ${name}" title="${label}">${icon('saved')}</button>
+      </header>
+      <div class="tool-title">${figure}<div>
+        <h3 lang="en">${available ? `<a href="${base}" target="_blank" rel="noopener noreferrer">${name}</a>` : name}</h3>
+        <p>${escape(item.repo.split('/')[0])} · ${item.mode === 'eval' ? t('科研复现','Reproduction') : t('本地部署','Local setup')}</p>
+      </div></div>
+      <p class="tool-description">${escape(zh ? item.summaryZh : item.summaryEn)}</p>
+      <div class="tool-stats">
+        <span aria-label="${item.stars} stars" title="GitHub Stars">${icon('star')}${item.stars.toLocaleString('en-US')}</span>
+        <span aria-label="${item.forks} forks" title="GitHub Forks">${icon('fork')}${item.forks.toLocaleString('en-US')}</span>
+        <span>${escape(item.language)}</span>
+        <span class="${restricted(item) ? 'tool-limited' : ''}">${license}</span>
+      </div>
+      <footer>
+        ${available ? external(base,'GitHub','link') + external(base+'#readme-ov-file',t('文档','Docs'),'docs') : ''}
+        ${item.paper ? `<a href="?q=${item.paper.id}" title="${escape(item.paper.title)}">${icon('papers')}${t('关联论文','Paper')}</a>` : ''}
+        ${item.state !== 'active' ? `<b class="tool-limited">${status[item.state] || status.unavailable}</b>` : ''}
+        <time datetime="${item.pushed}" title="${t('最近推送','Last push')}">${item.pushed.replaceAll('-', '.')}</time>
+      </footer>
+    </article>`;
+  }
   const paths = {
+    star: 'M12 3l2.8 5.8 6.4.9-4.6 4.5 1 6.4-5.6-3-5.6 3 1-6.4-4.6-4.5 6.4-.9z',
+    fork: 'M8 5a2 2 0 1 1-4 0 2 2 0 1 1 4 0m12 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0M6 7v2a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7m-6 5v5m2 2a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+    docs: 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
     papers: 'M6 3h8l5 5v13H5V3h1M14 3v6h5M9 13h6M9 17h4',
     datasets: 'M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0',
     news: 'M5 20h14a2 2 0 0 0 2-2V8h-4M3 18V4h14v14a2 2 0 0 0 2 2M3 18a2 2 0 0 0 2 2M7 8h6M7 12h6M7 16h3',
@@ -37,6 +119,10 @@
   const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
   const saveKey = 'taf.library.saved';
+  let tools = [], paperInfo = t('无法读取论文索引','Paper index unavailable');
+  let toolInfo = t('无法读取工具索引','Tool index unavailable');
+  const paperSort = [...$('order').options].map(o => [o.value,o.text]);
+  const paperPlaceholder = $('query').placeholder;
   let papers = [], saved = new Set(), pageSize = 12;
   try {
     const ids = JSON.parse(localStorage.getItem(saveKey));
@@ -58,8 +144,9 @@
     if (topic) next.set('topic', topic);
     if ($('query').value) next.set('q', $('query').value);
     if ($('year').value) next.set('year', $('year').value);
-    if ($('code').checked) next.set('code', '1');
-    if ($('order').value !== 'new') next.set('sort', $('order').value);
+    if ($('code').checked) next.set(section === 'code' ? 'community' : 'code', '1');
+    if (section === 'code' && $('license').value) next.set('license', $('license').value);
+    if ($('order').selectedIndex > 0) next.set('sort', $('order').value);
     if (view !== 'grid') next.set('view', view);
     const query = next.size ? '?' + next : '';
     if (location.search !== query) history.replaceState(null, '', location.pathname + query);
@@ -67,9 +154,9 @@
   }
 
   const url = p => 'https://arxiv.org/abs/' + p.id;
-  const saveLabel = active => active ? t('取消收藏','Unsave') : t('收藏论文','Save paper');
+  const saveLabel = active => active ? t('取消收藏','Unsave') : section === 'code' ? t('收藏工具','Save tool') : t('收藏论文','Save paper');
   function updateSavedCount() {
-    $('saved').querySelector('span').textContent = papers.filter(p => saved.has(p.id)).length;
+    $('saved').querySelector('span').textContent = currentItems().filter(p => saved.has(recordId(p))).length;
   }
   function article(p) {
     const starred = saved.has(p.id);
@@ -130,18 +217,71 @@
     return `<div class="lib-message"><p>${title}</p><button data-action="${action}">${label}</button></div>`;
   }
 
+  const currentItems = () => section === 'code' ? tools : papers;
+  const recordId = item => section === 'code' ? toolId(item) : item.id;
+  const state = {};
+  function switchSection(next) {
+    state[section] = {topic, q: $('query').value, sort: $('order').value,
+      year: $('year').value, checked: $('code').checked, license: $('license').value};
+    section = next;
+    configure(state[next] || {});
+  }
+
+  function configure(options) {
+    const isTool = section === 'code';
+    const counts = new Map();
+    for (const p of currentItems()) counts.set(p.topic, (counts.get(p.topic) || 0) + 1);
+    topic = counts.has(options.topic) ? options.topic : '';
+    const heading = isTool ? t('工具分类','Tool categories') : t('研究方向','Research topics');
+    const filters = document.querySelector('.library-filters');
+    filters.querySelector('h2').textContent = heading;
+    filters.setAttribute('aria-label', heading);
+    $('topic').setAttribute('aria-label', heading);
+    $('papers').classList.toggle('tool-library', isTool);
+    $('info').textContent = isTool ? toolInfo : paperInfo;
+    $('query').placeholder = isTool ? t('搜索工具、用途、仓库或论文编号','Tool, task, repository or arXiv ID') : paperPlaceholder;
+    $('query').setAttribute('aria-label', $('query').placeholder);
+    $('query').value = (options.q || '').slice(0,160);
+    $('year').hidden = isTool;
+    $('year').value = isTool ? '' : options.year || '';
+    $('license').hidden = !isTool;
+    $('license').value = ['open','limited'].includes(options.license) ? options.license : '';
+    $('code').checked = !!options.checked;
+    $('code').nextElementSibling.textContent = isTool ? t('仅看社区成果','Community only') : t('仅看有代码的论文','With code only');
+    $('order').setAttribute('aria-label', t('排序方式','Sort by'));
+    $('order').replaceChildren(...(isTool ? toolSort : paperSort).map(([value,label]) => new Option(label,value)));
+    if ([...$('order').options].some(o => o.value === options.sort)) $('order').value = options.sort;
+    $('more').textContent = isTool ? t('查看更多工具','Show more tools') : t('查看更多论文','Show more papers');
+    const subjects = ['', ...Object.keys(isTool ? toolTopics : topics).filter(key => counts.has(key))];
+    const all = isTool ? t('全部工具','All tools') : t('全部方向','All topics');
+    $('topic').replaceChildren();
+    $('topics').innerHTML = subjects.map(key => {
+      const name = key ? subjectName(key) : all;
+      const count = key ? counts.get(key) : currentItems().length;
+      $('topic').add(new Option(name + ' (' + count + ')', key));
+      return `<button data-topic="${key}" data-subject="${key}">${name}<span>${count}</span></button>`;
+    }).join('');
+  }
+
   function update(limit = 12) {
     pageSize = limit;
-    const reading = section === 'papers';
-    $('papers').hidden = !reading;
-    $('empty').hidden = reading;
+    const isTool = section === 'code';
+    const catalog = section === 'papers' || isTool;
+    const failed = catalog && !currentItems().length;
+    $('papers').hidden = !catalog || failed;
+    $('empty').hidden = catalog && !failed;
     for (const btn of $('types').querySelectorAll('[data-type]')) {
-      btn.setAttribute('aria-current', btn.dataset.type === section && !savedOnly ? 'page' : 'false');
+      btn.setAttribute('aria-current', btn.dataset.type === section ? 'page' : 'false');
     }
     $('saved').setAttribute('aria-pressed', savedOnly);
     updateSavedCount();
     syncUrl();
-    if (!reading) {
+    if (failed) {
+      $('empty').innerHTML = empty(t('无法读取该栏目，请稍后重试。','This collection could not be loaded.'),
+        'retry', t('重新加载','Retry'));
+      return;
+    }
+    if (!catalog) {
       const name = categories[section];
       $('empty').innerHTML = empty(icon(section) + t(name + '栏目正在整理中。', name + ' will be available soon.'),
         'papers', t('浏览论文','Browse papers'));
@@ -152,24 +292,30 @@
     for (const btn of $('views').children) btn.setAttribute('aria-pressed', btn.dataset.view === view);
     const terms = $('query').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
     const year = $('year').value;
-    const filtered = papers.filter(p =>
-      (!savedOnly || saved.has(p.id)) && (!topic || p.topic === topic) &&
-      (!year || p.published.startsWith(year)) && (!$('code').checked || p.code) &&
+    const license = $('license').value;
+    const filtered = currentItems().filter(p =>
+      (!savedOnly || saved.has(recordId(p))) && (!topic || p.topic === topic) &&
+      (isTool ? (!license || (p.state !== 'changed' && restricted(p) === (license === 'limited'))) && (!$('code').checked || p.community)
+        : (!year || p.published.startsWith(year)) && (!$('code').checked || p.code)) &&
       terms.every(term => p.search.includes(term)));
-    if ($('order').value === 'old') filtered.reverse();
-    if ($('order').value === 'title') filtered.sort((a,b) => a.title.localeCompare(b.title, 'en'));
+    const order = $('order').value;
+    if (order === 'old') filtered.reverse();
+    if (order === 'title') filtered.sort((a,b) => (a.name || a.title).localeCompare(b.name || b.title, 'en'));
+    if (order === 'stars') filtered.sort((a,b) => b.stars - a.stars);
+    if (isTool && order === 'new') filtered.sort((a,b) => b.pushed.localeCompare(a.pushed));
     const n = filtered.length;
-    const resettable = topic || terms.length || year || $('code').checked;
-    $('total').innerHTML = t(`共 <strong>${n}</strong> 篇`, `<strong>${n}</strong> ${n === 1 ? 'paper' : 'papers'}`) +
-      (resettable && n ? ` <button data-action="reset">${reset}</button>` : '');
+    const resettable = topic || terms.length || year || license || $('code').checked;
+    const total = isTool ? t(`共 <strong>${n}</strong> 项`, `<strong>${n}</strong> ${n === 1 ? 'tool' : 'tools'}`)
+      : t(`共 <strong>${n}</strong> 篇`, `<strong>${n}</strong> ${n === 1 ? 'paper' : 'papers'}`);
+    $('total').innerHTML = total + (resettable && n ? ` <button data-action="reset">${reset}</button>` : '');
     $('items').dataset.view = view;
-    $('items').innerHTML = filtered.slice(0, limit).map(article).join('');
+    $('items').innerHTML = filtered.slice(0, limit).map(isTool ? toolCard : article).join('');
     $('more').hidden = n <= limit;
     if (!n) {
       $('items').innerHTML = resettable
-        ? empty(t('未找到匹配的论文。','No papers match these filters.'), 'reset', reset)
-        : empty(t('点击论文右上角的书签，即可收藏到本浏览器。','Use the bookmark on a paper to save it in this browser.'),
-          'papers', t('浏览论文','Browse papers'));
+        ? empty(t('未找到匹配的结果。','No results match these filters.'), 'reset', reset)
+        : empty(t('点击右上角的书签，即可收藏到本浏览器。','Use the bookmark to save items in this browser.'),
+          'browse', isTool ? t('浏览工具','Browse tools') : t('浏览论文','Browse papers'));
     }
   }
 
@@ -198,33 +344,28 @@
   }
 
   function setup() {
-    const counts = new Map();
-    for (const p of papers) counts.set(p.topic, (counts.get(p.topic) || 0) + 1);
-    if (!counts.has(topic)) topic = '';
-    if (section !== 'papers') savedOnly = false;
+    if (!['code','papers'].includes(section)) savedOnly = false;
     $('types').innerHTML = Object.entries(categories).map(([type,label]) =>
       `<button data-type="${type}">${icon(type)}${label}</button>`).join('') +
       `<button id="library-saved" title="${t('保存在当前浏览器','Stored in this browser')}">${icon('saved')}${readingList} <span></span></button>`;
-    const subjects = ['', ...Object.keys(topics).filter(key => counts.has(key))];
-    for (const key of subjects) {
-      const name = key ? topicName(key) : t('全部方向','All topics');
-      $('topic').add(new Option(name + ' (' + (key ? counts.get(key) : papers.length) + ')', key));
-    }
     $('topic').onchange = () => { topic = $('topic').value; update(); };
-    $('topics').innerHTML = subjects.map(key =>
-      `<button data-topic="${key}" data-subject="${key}">${key ? topicName(key) : t('全部方向','All topics')}<span>${key ? counts.get(key) : papers.length}</span></button>`).join('');
     $('views').innerHTML = Object.entries(layouts).map(([key,label]) =>
       `<button data-view="${key}" title="${label}" aria-label="${label}">${icon(key)}</button>`).join('');
     const years = new Set(papers.map(p => p.published.slice(0,4)));
     $('year').add(new Option(t('全部年份', 'All years'), ''));
     for (const year of years) $('year').add(new Option(year, year));
-    if (years.has(params.get('year'))) $('year').value = params.get('year');
-    if (['title','old'].includes(params.get('sort'))) $('order').value = params.get('sort');
-    $('code').checked = params.has('code');
-    $('query').value = (params.get('q') || '').slice(0,160);
+    configure({topic, q: params.get('q'), license: params.get('license'), sort: params.get('sort'),
+      year: params.get('year'), checked: params.has(section === 'code' ? 'community' : 'code')});
     $('query').disabled = false;
-    $('query').oninput = () => { section = 'papers'; update(); };
-    for (const key of ['year','order','code']) $(key).onchange = () => update();
+    $('query').oninput = () => {
+      if (!['papers','code'].includes(section)) {
+        const query = $('query').value;
+        switchSection('papers');
+        $('query').value = query;
+      }
+      update();
+    };
+    for (const key of ['year','order','code','license']) $(key).onchange = () => update();
     document.addEventListener('keydown', event => {
       if (event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey &&
           event.target !== $('query') && !$('citation').open) {
@@ -250,30 +391,41 @@
         return;
       }
       if (btn === $('saved')) {
-        section = 'papers';
+        if (section !== 'code' && section !== 'papers') switchSection('papers');
         savedOnly = !savedOnly;
       } else if (data.type || data.action === 'papers') {
-        section = data.type || 'papers';
+        switchSection(data.type || 'papers');
+        savedOnly = false;
+      } else if (data.action === 'retry') {
+        location.reload();
+        return;
+      } else if (data.action === 'browse') {
         savedOnly = false;
       } else if ('topic' in data) {
         topic = data.topic;
       } else if (data.action === 'reset') {
         topic = '';
-        $('query').value = $('year').value = '';
+        $('query').value = $('year').value = $('license').value = '';
         $('code').checked = false;
       } else return;
       update();
-      if (data.action) $('types').querySelector('[data-type="papers"]').focus({preventScroll:true});
+      if (data.action) $('types').querySelector('[aria-current="page"]').focus({preventScroll:true});
     });
     update();
   }
 
+  async function fetchIndex(name) {
+    const response = await fetch(document.body.dataset.assetPrefix + 'assets/data/' + name + '.json', {cache:'no-cache'});
+    if (!response.ok) throw Error(response.status);
+    return response.json();
+  }
+
   async function load() {
     $('query').disabled = true;
+    const [library, catalog] = await Promise.allSettled([fetchIndex('library'), fetchIndex('tools')]);
     try {
-      const response = await fetch(document.body.dataset.assetPrefix + 'assets/data/library.json', {cache:'no-cache'});
-      if (!response.ok) throw Error(response.status);
-      const feed = await response.json();
+      if (library.status === 'rejected') throw library.reason;
+      const feed = library.value;
       papers = feed.papers.filter(p => /^\d{4}\.\d{4,5}$/.test(p.id) &&
         /^\d{4}-\d{2}-\d{2}$/.test(p.published) && Array.isArray(p.authors) && p.title);
       if (!papers.length) throw Error('Missing papers');
@@ -282,16 +434,20 @@
         if (!Object.hasOwn(topics, p.topic)) p.topic = 'other';
         p.search = [p.title,p.id,'arXiv:'+p.id,url(p), ...p.authors, ...topics[p.topic], p.summaryZh, p.summaryEn].join(' ').toLowerCase();
       }
-      $('info').textContent = t(`${papers.length} 篇 arXiv 预印本 · 更新于 ${feed.updatedAt}`,
+      paperInfo = t(`${papers.length} 篇 arXiv 预印本 · 更新于 ${feed.updatedAt}`,
         `${papers.length} arXiv preprints · Updated ${feed.updatedAt}`);
     } catch (error) {
-      console.error('Library unavailable', error);
-      $('info').textContent = t('暂时无法读取资料库。','Could not load the collection.');
-      $('empty').hidden = false;
-      $('empty').innerHTML = empty(t('请检查网络连接后重试。','Check your connection and try again.'),
-        'retry', t('重新加载','Retry'));
-      $('empty').querySelector('button').onclick = () => location.reload();
-      return;
+      console.warn('Paper index unavailable', error);
+      papers = [];
+    }
+    try {
+      if (catalog.status === 'rejected') throw catalog.reason;
+      const feed = catalog.value;
+      tools = prepareTools(feed);
+      if (!tools.length) throw Error('Missing tools');
+      toolInfo = t(`${tools.length} 款工具 · 更新于 ${feed.updatedAt}`, `${tools.length} tools · Updated ${feed.updatedAt}`);
+    } catch (error) {
+      console.warn('Tool index unavailable', error);
     }
     setup();
   }

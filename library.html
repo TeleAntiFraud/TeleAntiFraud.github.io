@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Research library | TeleAntiFraud Community</title>
     <meta
-      name="description" content="Explore public research on telecom fraud, browse by topic and export citations."
+      name="description" content="Search telecom fraud research papers and open-source tools by topic. Explore repositories, licenses and related papers, or export citations."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="assets/css/styles.css?v=night-1" />
     <link rel="stylesheet" href="assets/css/home.css?v=ailab-3" />
     <link rel="stylesheet" href="assets/css/sections.css?v=night-1" />
-    <link rel="stylesheet" href="assets/css/library.css?v=2" />
+    <link rel="stylesheet" href="assets/css/library.css?v=3" />
   </head>
   <body data-page="library" data-lang="en" data-asset-prefix="">
     <div class="site-shell">
@@ -68,11 +68,16 @@
               <h2>Research topics</h2>
               <div id="library-topics"></div>
               <select id="library-topic" aria-label="Research topic"></select>
-              <label class="library-code"><input type="checkbox" id="library-code" />With code only</label>
+              <label class="library-code"><input type="checkbox" id="library-code" /><span>With code only</span></label>
             </aside>
             <div class="library-results">
               <div class="library-tools">
                 <p role="status" id="library-total"></p>
+                <select id="library-license" aria-label="License scope" hidden>
+                  <option value="">All licenses</option>
+                  <option value="open">Open source</option>
+                  <option value="limited">Noncommercial</option>
+                </select>
                 <select id="library-year" aria-label="Year submitted"></select>
                 <select id="library-order" aria-label="Sort papers">
                   <option value="new">Newest first</option>
@@ -83,6 +88,7 @@
               </div>
               <div id="library-items"></div>
               <button type="button" id="library-more" hidden>Show more papers</button>
+              <p class="tool-note">License labels cover repository code. Check separate terms for models, datasets and third-party components. Dates show the last push to each repository.</p>
             </div>
           </div>
           <noscript>Enable JavaScript to search this collection.</noscript>
@@ -109,6 +115,6 @@
     <script src="assets/js/site.js?v=ailab-2"></script>
     <script src="assets/js/sections.js?v=night-1"></script>
     <script src="assets/js/signal-book.js?v=1"></script>
-    <script src="assets/js/library.js?v=2"></script>
+    <script src="assets/js/library.js?v=3"></script>
   </body>
 </html>

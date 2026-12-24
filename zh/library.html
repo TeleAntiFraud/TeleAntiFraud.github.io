@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>反诈资料库 | TeleAntiFraud 社区</title>
     <meta
-      name="description" content="检索电信反诈领域的公开研究，按方向浏览论文、阅读摘要并导出引用。"
+      name="description" content="按研究方向查找电信反诈论文和开源工具，查看代码仓库、授权范围与关联论文，导出文献引用。"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="../assets/css/styles.css?v=night-1" />
     <link rel="stylesheet" href="../assets/css/home.css?v=ailab-3" />
     <link rel="stylesheet" href="../assets/css/sections.css?v=night-1" />
-    <link rel="stylesheet" href="../assets/css/library.css?v=2" />
+    <link rel="stylesheet" href="../assets/css/library.css?v=3" />
   </head>
   <body data-page="library" data-lang="zh" data-asset-prefix="../">
     <div class="site-shell">
@@ -68,11 +68,16 @@
               <h2>研究方向</h2>
               <div id="library-topics"></div>
               <select id="library-topic" aria-label="研究方向"></select>
-              <label class="library-code"><input type="checkbox" id="library-code" />仅看有代码的论文</label>
+              <label class="library-code"><input type="checkbox" id="library-code" /><span>仅看有代码的论文</span></label>
             </aside>
             <div class="library-results">
               <div class="library-tools">
                 <p role="status" id="library-total"></p>
+                <select id="library-license" aria-label="授权范围" hidden>
+                  <option value="">全部授权</option>
+                  <option value="open">开源许可</option>
+                  <option value="limited">限非商业</option>
+                </select>
                 <select id="library-year" aria-label="提交年份"></select>
                 <select id="library-order" aria-label="排序方式">
                   <option value="new">最新发布</option>
@@ -83,6 +88,7 @@
               </div>
               <div id="library-items"></div>
               <button type="button" id="library-more" hidden>查看更多论文</button>
+              <p class="tool-note">授权信息针对仓库代码。使用模型、数据集或第三方组件前，请查阅各自的许可条款。卡片日期为仓库最近一次推送日期。</p>
             </div>
           </div>
           <noscript>请启用 JavaScript 以检索资料库。</noscript>
@@ -109,6 +115,6 @@
     <script src="../assets/js/site.js?v=ailab-2"></script>
     <script src="../assets/js/sections.js?v=night-1"></script>
     <script src="../assets/js/signal-book.js?v=1"></script>
-    <script src="../assets/js/library.js?v=2"></script>
+    <script src="../assets/js/library.js?v=3"></script>
   </body>
 </html>

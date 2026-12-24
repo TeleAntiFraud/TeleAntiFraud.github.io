@@ -1,4 +1,24 @@
-# 论文资料库维护
+# 资料库维护
+
+## 开源工具
+
+[中文工具页](https://teleantifraud.github.io/zh/library.html?type=code) 和[英文工具页](https://teleantifraud.github.io/library.html?type=code) 读取同一份 [tools.json](../assets/data/tools.json)。浏览器直接读取本站的静态文件，不需要 GitHub token。按 GitHub 仓库地址匹配 `library.json` 的论文链接及 `assets/js/data.js` 的社区成果。
+
+[Sync research tools](../.github/workflows/tools.yml) 在发布到 main 后每天北京时间 08:47 运行，周一增加发现任务。也可在 Actions 中选择 Run workflow 并勾选 discover。采集脚本、工具数据或工作流变化时同样执行完整检查。运行时使用 GitHub 自带的令牌，只有 `assets/data/tools.json` 会被自动提交。网页回读会检查发布的文件是否与本次索引一致。
+
+- 日常同步 GitHub 主语言、Stars、Forks、最近推送日期和归档状态。404 时保留条目并隐藏外链。仓库编号、所有者、路径或许可变化后暂停该条目的外链，核实后再修改配置。检查未能完成或全部仓库不可用时保留原文件。索引未变化时不更新日期，不产生空提交。
+- 每周按反诈关键词搜索公开仓库，同时检查论文已有的 GitHub 链接。自动收录须同时满足论文已有代码链接、支持的研究主题、仓库 README 回链同一 arXiv 编号、有反诈说明及使用指引、代码主语言和可识别的开源许可。跳过分叉、已归档和不可用项目。其余候选只进入 Actions 摘要。论文采集不会自动补写 GitHub 地址，因此仅搜索命中的项目需要维护者核实关联。脚本不下载或执行第三方项目代码。
+- 手动维护可参考首条记录。保留 GitHub 的数字仓库编号与所有者编号，填写双语简介、分类和运行方式。`spdx` 记录 GitHub 的许可识别值。`NOASSERTION` 项须人工核对仓库根目录 LICENSE 并在 `licenseDigest` 记录文件原始字节的 SHA-256。科研限定项目不自动加入，界面单独标注。代码许可不能覆盖所有模型和数据。
+
+在仓库根目录执行以下命令，第二条只联网预览，去掉 `--dry-run` 将更新本地索引。GitHub API 限流时等额度恢复后再运行。
+
+```sh
+python3 -B scripts/update_tools.py --check
+python3 -B scripts/update_tools.py --dry-run --discover
+python3 -B -m unittest discover -s scripts
+```
+
+## 论文
 
 [同步任务](https://github.com/TeleAntiFraud/TeleAntiFraud.github.io/actions/workflows/library.yml) 默认自动筛选并发布。每天北京时间 07:23 在 GitHub 运行，可能有调度延迟，无需开启本机。采集脚本、测试或工作流推送到 main 时也会运行。需要补跑时选择 Sync arXiv papers → Run workflow → main。
 
