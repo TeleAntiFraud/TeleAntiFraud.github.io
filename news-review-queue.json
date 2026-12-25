@@ -1,0 +1,148 @@
+{
+  "updatedAt": "2026-12-25",
+  "results": [
+    {
+      "article_id": "gov-748ade205d6132855293f98d",
+      "title": "“反诈程式”资料库预警提示 延伸至“跨境支付通” 司警局与金管局深化协作 筑牢跨境资金安全防线",
+      "publisher_account": "澳门特区政府",
+      "publish_time": "2026-12-23T00:00+08:00",
+      "url": "https://www.hmo.gov.cn/2026/12/23/ARTIe0nPtLGbLGXdm8q2Os7W261223.shtml",
+      "status": "text_extracted",
+      "body_chars": 672,
+      "images": 0
+    },
+    {
+      "article_id": "gov-0901b359b52057d4ad07c327",
+      "title": "贵州银行铜仁石阡支行：普及反诈金融知识 拧紧青春“安全阀”",
+      "publisher_account": "铜仁市人民政府",
+      "publish_time": "2026-12-22T20:47+08:00",
+      "url": "https://www.tongren.gov.cn/2026/1222/357702.shtml",
+      "status": "text_extracted",
+      "body_chars": 497,
+      "images": 0
+    },
+    {
+      "article_id": "MzA4MDAzNDk0Mw==:2247495239:1",
+      "title": "近期网络博彩类高风险App清单",
+      "publisher_account": "信息通信行业反诈中心",
+      "publish_time": "2026-12-21T13:58+08:00",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA4MDAzNDk0Mw==&mid=2247495239&idx=1&sn=64519c8b78ff4dc269fc1b69af151036&chksm=9fa8c357a8df4a4125e4d48c831539dc474bca625127b1f76082ee62ec4c85bebd1fd506554e",
+      "status": "mixed_media",
+      "body_chars": 148,
+      "images": 1,
+      "ocr": {
+        "status": "complete",
+        "detected": 1,
+        "recognized": 1,
+        "failed": 0
+      },
+      "discoveredVia": "信息通信行业反诈中心 · 涉诈 App 曝光台"
+    },
+    {
+      "article_id": "gov-56ecff165089aa8d2854e048",
+      "title": "工业和信息化部召开信息通信行业电信网络诈骗前端治理工作会议",
+      "publisher_account": "网络安全管理局、办公厅、工信微报",
+      "publish_time": "2026-12-21T10:51+08:00",
+      "url": "https://gxt.fujian.gov.cn/zwgk/xw/hydt/xydt/202612/t20261221_7270070.htm",
+      "status": "text_extracted",
+      "body_chars": 669,
+      "images": 0
+    },
+    {
+      "article_id": "gov-497b4caf88aef82d49bd726a",
+      "title": "96110来电 帮你守住钱袋子",
+      "publisher_account": "天津日报",
+      "publish_time": "2026-12-21T07:39+08:00",
+      "url": "https://www.tj.gov.cn/sy/tjxw/202612/t20261221_7691499.html",
+      "status": "text_extracted",
+      "body_chars": 2067,
+      "images": 0
+    },
+    {
+      "article_id": "gov-43bda4f6762bf78ecd9b0e51",
+      "title": "工业和信息化部：加快推进人工智能赋能反诈治理",
+      "publisher_account": "新华社",
+      "publish_time": "2026-12-18T09:21+08:00",
+      "url": "https://www.beijing.gov.cn/ywdt/zybwdt/202612/t20261218_5000298.html",
+      "status": "text_extracted",
+      "body_chars": 376,
+      "images": 0
+    },
+    {
+      "article_id": "MzI0OTU5MjQ5NQ==:2247509138:1",
+      "title": "不要回答！警惕iMessage虚假快递诈骗",
+      "publisher_account": "武汉市反电信网络诈骗中心",
+      "publish_time": "2026-12-17T15:36+08:00",
+      "url": "https://mp.weixin.qq.com/s/19wpKELTFk-gfNL3nXF7Fg",
+      "status": "mixed_media",
+      "body_chars": 921,
+      "images": 12,
+      "ocr": {
+        "status": "partial",
+        "detected": 12,
+        "recognized": 3,
+        "failed": 1
+      },
+      "discoveredVia": "武汉市经信局 · 反诈专栏"
+    }
+  ],
+  "pendingLinks": [
+    {
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA5MzE5MDAzOA==&mid=2664269502&idx=5&sn=e225779c8e40658d90043b69dbe28e88",
+      "title": "评论 | 铲除山寨App须全链条压实责任",
+      "date": "2026-12-24",
+      "rank": 1798106700.0,
+      "biz": "MzA5MzE5MDAzOA==",
+      "source": "中国信息安全",
+      "attempted": "2026-12-25T15:43+08:00"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA5MzE5MDAzOA==&mid=2664269389&idx=2&sn=7528ee535fa99269f8d9c2d15cf3905e",
+      "title": "关注 | 信息通信行业反诈中心公布近期网络博彩类高风险App清单",
+      "date": "2026-12-21",
+      "rank": 1797845640.0,
+      "biz": "MzA5MzE5MDAzOA==",
+      "source": "中国信息安全"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s?__biz=MzI4NDY2MDMwMw==&mid=2247517067&idx=2&sn=9fb5dde843363ed3459f7fd2ba676b0f",
+      "title": "10款取消备案、15款被约谈、26款被通报，这些APP涉诈情况突出",
+      "date": "2026-12-18",
+      "rank": 1797586980.0,
+      "biz": "MzI4NDY2MDMwMw==",
+      "source": "安全内参"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s?__biz=MzU4ODQ3NTM2OA==&mid=2247506678&idx=1&sn=244b5506d5134ccb61d6288efa03427e",
+      "title": "威胁情报｜DocSend 文档钓鱼，窃取钱包助记词与密码",
+      "date": "2026-12-07",
+      "rank": 1796635200.0,
+      "biz": "MzU4ODQ3NTM2OA==",
+      "source": "慢雾科技"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s?__biz=MzI3NDY3NDUxNg==&mid=2247505942&idx=1&sn=63aede51848c4d0873036d12b15bbb6f",
+      "title": "24小时下架防不住仿冒贷：黑产只靠前20分钟变现",
+      "date": "2026-12-04",
+      "rank": 1796356920.0,
+      "biz": "MzI3NDY3NDUxNg==",
+      "source": "威胁猎人 Threat Hunter"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s?__biz=MzI3NDY3NDUxNg==&mid=2247505907&idx=1&sn=020505f7081fef4d2ee66704103a616d",
+      "title": "绕开电信网的诈骗新物种：2026 涉诈黑灰产脱网演进与跨行业外溢研究报告",
+      "date": "2026-11-30",
+      "rank": 1796019840.0,
+      "biz": "MzI3NDY3NDUxNg==",
+      "source": "威胁猎人 Threat Hunter"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s?__biz=MzI3NDY3NDUxNg==&mid=2247505670&idx=1&sn=f0647f715dfc21daae974251a02c369a",
+      "title": "资金打入真实对公户仍被骗？企业采购涉诈资金链与“冒名认款”风险解析",
+      "date": "2026-11-26",
+      "rank": 1795664280.0,
+      "biz": "MzI3NDY3NDUxNg==",
+      "source": "威胁猎人 Threat Hunter"
+    }
+  ]
+}
