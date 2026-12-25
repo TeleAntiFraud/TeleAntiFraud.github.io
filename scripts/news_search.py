@@ -1,6 +1,7 @@
 """Search public news feeds and verify official anti-fraud articles at source."""
 
 from datetime import datetime, timedelta
+from email.utils import parsedate_to_datetime
 from hashlib import sha256
 from html import unescape
 import re
@@ -53,6 +54,7 @@ def result_url(link):
 
 def search(queries, read):
     official, wechat, warnings = {}, [], []
+    rank = {}
     for query in queries:
         url = f"https://{SEARCH_HOST}/news/search?" + urlencode({"q": query, "format": "rss", "setlang": "zh-cn"})
         try:
@@ -79,7 +81,14 @@ def search(queries, read):
                 continue
             if FOCUS.search(title):
                 official.setdefault(source, title)
-    return official, list(dict.fromkeys(wechat)), warnings
+                try:
+                    date = parsedate_to_datetime(item.findtext("pubDate", ""))
+                    if date.tzinfo is not None:
+                        rank[source] = max(rank.get(source, 0), date.timestamp())
+                except (TypeError, ValueError, OverflowError):
+                    pass
+    ordered = sorted(official, key=lambda url: rank.get(url, 0), reverse=True)
+    return {url: official[url] for url in ordered}, list(dict.fromkeys(wechat)), warnings
 
 
 class OfficialHTML(ArticleHTML):

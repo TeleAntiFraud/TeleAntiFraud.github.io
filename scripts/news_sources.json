@@ -1,16 +1,49 @@
 {
-  "articles": [
-    "https://mp.weixin.qq.com/s/bgOH2ceJ0rUWQX2_z9grlA"
+  "articles": [],
+  "wechatSources": [
+    {
+      "name": "信息通信行业反诈中心 · 涉诈 App 曝光台",
+      "biz": "MzA4MDAzNDk0Mw==",
+      "album": "3996679831474618377"
+    },
+    {
+      "name": "武汉市经信局 · 反诈专栏",
+      "biz": "MzI0OTU5MjQ5NQ==",
+      "page": "https://jxj.wuhan.gov.cn/ztzl/fzxxzl/fzdt/index.html"
+    },
+    {
+      "name": "中国信息安全",
+      "biz": "MzA5MzE5MDAzOA==",
+      "rss": "567cb1a8cf49f3e2c141d9d8085712f42ffc2fef"
+    },
+    {
+      "name": "安全内参",
+      "biz": "MzI4NDY2MDMwMw==",
+      "rss": "d5eb8577bf93aacdd7481ad0c3364939096b99a1"
+    },
+    {
+      "name": "威胁猎人 Threat Hunter",
+      "biz": "MzI3NDY3NDUxNg==",
+      "rss": "9f7e55c77c8eaf5f2adb43289de4fe194f7d34e5"
+    },
+    {
+      "name": "慢雾科技",
+      "biz": "MzU4ODQ3NTM2OA==",
+      "rss": "9e9c3c70e598266a1ac993e50458a10a6d853eb7"
+    }
   ],
   "officialPages": [
-    "https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/",
-    "https://ao.china-embassy.gov.cn/lsfw_0/tsyj/202606/t20260625_11951857.htm"
+    "https://legalinfo.moj.gov.cn/pub/sfbzhfx/zhfxfzzx/fzzxyw/"
   ],
   "searchQueries": [
     "反诈 site:gov.cn",
     "电信网络诈骗 site:gov.cn",
+    "反诈预警 site:gov.cn",
     "涉诈APP site:gov.cn",
-    "反诈 site:mp.weixin.qq.com"
+    "反诈 site:mp.weixin.qq.com",
+    "反诈预警 site:mp.weixin.qq.com",
+    "公安部刑侦局 反诈 site:mp.weixin.qq.com"
   ],
-  "searchMaxAgeDays": 120
+  "searchMaxAgeDays": 30,
+  "wechatMaxAgeDays": 30
 }

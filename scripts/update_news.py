@@ -2,7 +2,7 @@
 
 import argparse
 import csv
-from datetime import datetime
+from datetime import datetime, timedelta
 from functools import lru_cache
 from html.parser import HTMLParser
 import json
@@ -12,7 +12,7 @@ import re
 import shutil
 import subprocess
 from tempfile import TemporaryDirectory
-from urllib.error import HTTPError, URLError
+import time
 from urllib.parse import urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
@@ -21,7 +21,7 @@ from collect_wechat_news import (
     public_url, published_time, query_identity, result,
 )
 from news_search import extract_official, government_url, official_id, search
-import time
+from wechat_discovery import TOPIC as WECHAT_TOPIC, article_link, link_key, subscriptions
 
 BASE = Path(__file__).resolve().parent
 INDEX = BASE.parent / "assets/data/news.json"
@@ -74,26 +74,41 @@ class SourceLinks(HTMLParser):
         self.active = None
         self.parts = []
         self.links = []
+        self.hidden = False
 
     def handle_starttag(self, tag, attrs):
+        if tag in {"script", "style"}:
+            self.hidden = True
         if tag == "a":
             self.active = dict(attrs).get("href")
             self.parts = [dict(attrs).get("title") or ""]
 
     def handle_endtag(self, tag):
+        if tag in {"script", "style"}:
+            self.hidden = False
         if tag == "a" and self.active:
             self.links.append((self.active, " ".join(self.parts).strip()))
             self.active = None
 
     def handle_data(self, data):
+        if self.hidden:
+            return
         if self.active:
             self.parts.append(data)
+        else:
+            # Some government sites print a WeChat URL as text, without an anchor.
+            for match in re.finditer(r"https?://mp\.weixin\.qq\.com/s(?:/[\w-]+|\?[\w%=&+./-]+)", data, re.ASCII):
+                self.links.append((match[0], ""))
 
 
 def page_links(page, read=read_public):
     response, _ = read(page, OFFICIAL_HOSTS, 3 * 1024 * 1024)
+    return parse_links(page, response.decode("utf-8", "replace"))
+
+
+def parse_links(page, source):
     parser = SourceLinks()
-    parser.feed(response.decode("utf-8", "replace"))
+    parser.feed(source)
     return [(urljoin(page, url), text) for url, text in parser.links]
 
 
@@ -110,7 +125,7 @@ def discover(config, read=read_public):
                                      if trusted_url(url, OFFICIAL_HOSTS) and TOPIC.search(label) and url != page))
         for url, _ in links:
             try:
-                urls.append(public_url(url))
+                urls.append(article_link(url))
             except ValueError:
                 continue
         for related_url in related[:5]:
@@ -121,7 +136,7 @@ def discover(config, read=read_public):
                 continue
             for url, _ in article_links:
                 try:
-                    urls.append(public_url(url))
+                    urls.append(article_link(url))
                 except ValueError:
                     continue
     return list(dict.fromkeys(urls)), warnings
@@ -179,11 +194,24 @@ def recognize(record, limit, *, read=read_public, engine=ocr_image):
                              "failed": failures, "pages": texts}}
 
 
-def scan(config, seeds, max_articles, use_ocr, max_images, *, get=fetch, read=read_public, pause=time.sleep):
+def scan(config, seeds, max_articles, use_ocr, max_images, *, get=fetch, read=read_public, pause=time.sleep,
+         previous=None):
+    limit = config.get("wechatMaxAgeDays")
+    cutoff = datetime.now(CST) - timedelta(days=limit) if limit else None
+    previous = previous or {}
+    leads, stats, issues, blocked = subscriptions(config.get("wechatSources", []), read, parse_links, cutoff,
+                                                 pause, previous.get("pendingLinks", []))
+    subscriptions_by_url = {item["url"]: item for item in leads}
     discovered, warnings = discover(config, read=read)
+    warnings.extend(issues)
     official, found_wechat, search_warnings = search(config.get("searchQueries", []), read)
     warnings.extend(search_warnings)
-    urls = {}
+    urls, manual = {}, set()
+    for seed in seeds:
+        try:
+            manual.add(public_url(seed))
+        except ValueError:
+            continue
     for url in [*seeds, *discovered, *found_wechat]:
         try:
             urls[public_url(url)] = None
@@ -192,24 +220,8 @@ def scan(config, seeds, max_articles, use_ocr, max_images, *, get=fetch, read=re
                 official.setdefault(government_url(url), "")
             except ValueError:
                 warnings.append("Unsupported article URL in source configuration or input")
-    records = []
-    blocked = False
-    for url in list(urls)[:max_articles]:
-        if blocked:
-            records.append(result(url, "retry", reason="batch paused after source restriction"))
-            continue
-        if records:
-            pause(3)
-        row = get(url, True)
-        blocked = row["status"] == "blocked"
-        records.append(row)
-    unique = merge_results(records)
-    if use_ocr:
-        unique = [recognize(row, max_images) if row["status"] in OCR_STATES and row.get("images")
-                  else row for row in unique]
     checked = 0
-    verified = []
-    titles = {re.sub(r"\W+", "", row["title"]).casefold() for row in unique if row.get("title")}
+    verified, crosslinks = [], []
     for url in list(official)[:max_articles]:
         try:
             raw, _ = read(url, {urlsplit(url).netloc}, 3 * 1024 * 1024)
@@ -217,22 +229,90 @@ def scan(config, seeds, max_articles, use_ocr, max_images, *, get=fetch, read=re
             warnings.append(f"{url} · {type(error).__name__}")
             continue
         checked += 1
-        row = extract_official(raw.decode("utf-8", "replace"), url,
-                               max_age_days=config.get("searchMaxAgeDays", 120))
-        if row:
-            key = re.sub(r"\W+", "", row["title"]).casefold()
-            if key not in titles:
-                titles.add(key)
-                verified.append(row)
-    return {"results": unique + verified, "discoveryWarnings": warnings,
-            "found": len(urls) + len(official), "officialFound": len(official),
-            "officialChecked": checked, "officialVerified": len(verified)}
+        html = raw.decode("utf-8", "replace")
+        row = extract_official(html, url, max_age_days=config.get("searchMaxAgeDays", 120))
+        if not row:
+            continue
+        verified.append(row)
+        for linked, _ in parse_links(url, html):
+            try:
+                crosslinks.append(article_link(linked))
+            except ValueError:
+                continue
+    known = set()
+    for item in previous.get("results", []):
+        if (item["article_id"].startswith("gov-") or item["status"] not in
+                {"text_extracted", "mixed_media", "media_only"}):
+            continue
+        known.update((item["article_id"], link_key(item["url"])))
+    order = {}
+    for url in [*filter(lambda url: url in manual, urls), *subscriptions_by_url, *crosslinks, *urls]:
+        order.setdefault(link_key(url), url)
+    pending = [url for key, url in order.items() if url in manual or key not in known]
+    deferred = {url: subscriptions_by_url[url] for url in pending if url in subscriptions_by_url}
+    today = datetime.now(CST).date().isoformat()
+    pending_today = [url for url in pending if url in manual or
+                     not deferred.get(url, {}).get("attempted", "").startswith(today)]
+    records, stale, mismatched, unrelated = [], 0, 0, 0
+    requested = 0
+    for url in pending_today[:max_articles]:
+        if blocked:
+            break
+        if requested or any(info["kind"] == "album" for info in stats):
+            pause(3)
+        row = get(url, True)
+        requested += 1
+        blocked = row["status"] == "blocked"
+        if url in deferred:
+            if row["status"] in {"retry", "blocked", "unverified"} or (
+                    row["status"] == "partial" and not row.get("article_id")):
+                deferred[url] = {**deferred[url], "attempted": datetime.now(CST).isoformat(timespec="minutes")}
+            else:
+                del deferred[url]
+        published = row.get("publish_time")
+        if cutoff and published and url not in manual and datetime.fromisoformat(published) < cutoff:
+            stale += 1
+            continue
+        if row.get("article_id") and url not in manual:
+            source = subscriptions_by_url.get(url)
+            if source and row["article_id"].split(":")[0] != source["biz"]:
+                mismatched += 1
+                continue
+            if not WECHAT_TOPIC.search(row["title"] + "\n" + row.get("body_text", "")):
+                unrelated += 1
+                continue
+            if source:
+                row["discoveredVia"] = source["source"]
+        records.append(row)
+    unique = merge_results(records)
+    if use_ocr:
+        unique = [recognize(row, max_images) if row["status"] in OCR_STATES and row.get("images")
+                  else row for row in unique]
+    official_results = []
+    titles = {re.sub(r"\W+", "", row["title"]).casefold() for row in unique if row.get("article_id")}
+    for row in verified:
+        key = re.sub(r"\W+", "", row["title"]).casefold()
+        if key not in titles:
+            titles.add(key)
+            official_results.append(row)
+    verified_ids = {row.get("article_id") for row in unique}
+    backlog = [lead for url, lead in deferred.items() if link_key(url) not in verified_ids]
+    return {"results": unique + official_results, "discoveryWarnings": warnings,
+            "pendingLinks": sorted(backlog, key=lambda lead: lead["rank"], reverse=True)[:100],
+            "found": len(order) + len(official), "officialFound": len(official),
+            "officialChecked": checked, "officialVerified": len(official_results),
+            "wechatSearchFound": len(found_wechat), "wechatSourceLinks": len(set(crosslinks)),
+            "wechatDiscovery": stats, "wechatSubscriptionLinks": len(leads),
+            "wechatKnownSkipped": len(order) - len(pending), "wechatAccountSkipped": mismatched,
+            "wechatUnrelatedSkipped": unrelated, "wechatPaused": blocked,
+            "wechatChecked": requested, "wechatStaleSkipped": stale,
+            "wechatVerified": sum(bool(row.get("article_id")) for row in unique)}
 
 
 def public_candidates(report):
     # GitHub Actions is public. Upload identifiers and measures, never article/OCR text.
     visible = ("article_id", "channel", "title", "publisher_account", "publish_time", "url",
-               "status", "action", "reason", "body_chars", "images")
+               "status", "action", "reason", "body_chars", "images", "discoveredVia")
     cleaned = []
     for record in report["results"]:
         item = {k: record[k] for k in visible if k in record}
@@ -323,13 +403,16 @@ def spreadsheet_text(value):
 def approve(review, candidates, previous=None):
     available = {row["article_id"]: row for row in candidates["results"]
                  if row.get("article_id") and row["status"] not in {"unverified", "blocked", "unavailable", "retry", "invalid"}}
-    selected = {item["id"]: item for item in (previous or {"articles": []})["articles"]}
+    previous = previous or {"articles": []}
+    selected = {item["id"]: item for item in previous["articles"]}
+    rejected = set(previous.get("rejectedIds", []))
     with review.open(encoding="utf-8-sig", newline="") as handle:
         for row in csv.DictReader(handle):
             status = row["审核状态"].strip()
             article_id = row["article_id"].strip()
             if status == "不予收录" or row.get("归并主条目", "").strip():
                 selected.pop(article_id, None)
+                rejected.add(article_id)
                 continue
             if status != "审核通过":
                 continue
@@ -353,7 +436,11 @@ def approve(review, candidates, previous=None):
                 origin=attribution if is_repost else "",
                 partners=attribution if not is_repost else "",
             ))
-    return {"articles": sorted(selected.values(), key=lambda item: item["id"])}
+            rejected.discard(article_id)
+    catalog = {"articles": sorted(selected.values(), key=lambda item: item["id"])}
+    if rejected:
+        catalog["rejectedIds"] = sorted(rejected)
+    return catalog
 
 
 def write_json(path, data):
@@ -402,6 +489,7 @@ def main():
     collect = modes.add_parser("collect")
     collect.add_argument("--sources", type=Path, default=SOURCES)
     collect.add_argument("--input", type=Path)
+    collect.add_argument("--previous", type=Path, help="Verified review queue for incremental collection")
     collect.add_argument("--output", type=Path, required=True)
     collect.add_argument("--ocr", action="store_true")
     collect.add_argument("--include-text", action="store_true")
@@ -425,7 +513,8 @@ def main():
         if args.max_articles < 1 or args.max_images < 0:
             parser.error("Set a positive article limit and a nonnegative image limit.")
         report = scan(read_json(args.sources), input_urls(args.input) if args.input else [],
-                      args.max_articles, args.ocr, args.max_images)
+                      args.max_articles, args.ocr, args.max_images,
+                      previous=read_json(args.previous) if args.previous else None)
         write_json(args.output, report if args.include_text else public_candidates(report))
         for item in report["results"]:
             print(item["status"], item.get("body_chars", 0), item.get("ocr", {}).get("status", ""))
@@ -433,6 +522,16 @@ def main():
             print("Source unavailable:", warning)
         print(f"Government originals verified: {report['officialVerified']} "
               f"of {report['officialFound']} candidates ({report['officialChecked']} accessible).")
+        print(f"WeChat: {report['wechatVerified']} verified, {report['wechatSearchFound']} search hits, "
+              f"{report['wechatSubscriptionLinks']} subscription leads, "
+              f"{report['wechatSourceLinks']} links from recent official pages, "
+              f"{report['wechatKnownSkipped']} already queued, {report['wechatStaleSkipped']} archived, "
+              f"{report['wechatAccountSkipped']} account mismatches, {report['wechatUnrelatedSkipped']} off topic, "
+              f"{len(report['pendingLinks'])} awaiting verification.")
+        for source in report["wechatDiscovery"]:
+            print(source["name"], source["matched"], "leads from", source["links"], "links")
+        if report["wechatPaused"]:
+            print("WeChat collection paused after source restriction.")
     elif args.mode == "approve":
         previous = read_json(args.output) if args.output.exists() else None
         write_json(args.output, approve(args.review, read_json(args.candidates), previous))

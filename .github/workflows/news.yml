@@ -12,8 +12,11 @@ on:
       - scripts/news_sources.json
       - scripts/update_news.py
       - scripts/news_search.py
+      - scripts/wechat_discovery.py
       - scripts/collect_wechat_news.py
       - scripts/test_update_news.py
+      - scripts/news_review_queue.py
+      - scripts/sync_news_review_queue.sh
       - assets/data/news.json
 
 permissions:
@@ -25,18 +28,29 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     concurrency: taf-news-scan
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          persist-credentials: false
+          fetch-depth: 2
+      - name: Skip collection on review-only commits
+        id: source
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --quiet HEAD^ HEAD -- . \
+            ':!scripts/news_approved.json' ':!assets/data/news.json'; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Install Chinese and English OCR
+        if: steps.source.outputs.skip != 'true'
         run: |
           sudo apt-get update
           sudo apt-get install -y tesseract-ocr tesseract-ocr-chi-sim tesseract-ocr-eng
-      - name: Collect candidate metadata and check picture coverage
-        run: |
-          python3 -B scripts/update_news.py collect --ocr --output "$RUNNER_TEMP/news-candidates.json"
+      - name: Collect new candidates, check picture coverage and sync the review queue
+        if: steps.source.outputs.skip != 'true'
+        run: bash scripts/sync_news_review_queue.sh "$RUNNER_TEMP/news-candidates.json" --collect
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: (success() || failure()) && steps.source.outputs.skip != 'true'
         with:
           name: news-review-candidates
           path: ${{ runner.temp }}/news-candidates.json
