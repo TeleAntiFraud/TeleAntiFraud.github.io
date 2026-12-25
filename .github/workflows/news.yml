@@ -1,0 +1,87 @@
+name: Collect and publish reviewed news
+
+on:
+  schedule:
+    - cron: "37 1 * * *" # 09:37 China time
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/news.yml
+      - scripts/news_approved.json
+      - scripts/news_sources.json
+      - scripts/update_news.py
+      - scripts/news_search.py
+      - scripts/collect_wechat_news.py
+      - scripts/test_update_news.py
+      - assets/data/news.json
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency: taf-news-scan
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Chinese and English OCR
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-chi-sim tesseract-ocr-eng
+      - name: Collect candidate metadata and check picture coverage
+        run: |
+          python3 -B scripts/update_news.py collect --ocr --output "$RUNNER_TEMP/news-candidates.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: news-review-candidates
+          path: ${{ runner.temp }}/news-candidates.json
+          retention-days: 14
+
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: library-arxiv
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Test and export the reviewed index
+        run: |
+          python3 -B -m unittest discover -s scripts
+          python3 -B scripts/update_news.py publish
+          python3 -B scripts/update_news.py check
+      - name: Push only the public news index
+        run: |
+          file=assets/data/news.json
+          if git diff --quiet -- "$file"; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$file"
+          git commit -m "Publish reviewed anti-fraud news" -- "$file"
+          git push origin HEAD:refs/heads/main
+      - name: Verify the public Pages index
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          file=assets/data/news.json
+          url="https://teleantifraud.github.io/$file?rev=$(git rev-parse HEAD)"
+          is_live() {
+            curl -fsSL --max-time 12 "$url&attempt=$1" | cmp -s - "$file"
+          }
+          if is_live 0; then exit 0; fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          for attempt in {1..18}; do
+            sleep 10
+            if is_live "$attempt"; then exit 0; fi
+          done
+          echo "::error::Public Pages news index did not match main."
+          exit 1

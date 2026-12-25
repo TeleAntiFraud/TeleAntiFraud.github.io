@@ -27,7 +27,10 @@
     bench: ['模型评测', 'Evaluation'],
     data: ['数据处理', 'Data processing']
   };
-  const subjectName = key => (section === 'code' ? toolTopics : topics)[key][zh ? 0 : 1];
+  const sections = ['papers', 'news', 'code'];
+  const subjectLabels = () => section === 'news' ? newsTopics
+    : section === 'code' ? toolTopics : topics;
+  const subjectName = key => subjectLabels()[key][zh ? 0 : 1];
   const figures = {
     detect: 'M3 20h4m3-6v12m4-17v22m4-27v32m4-25v18m4-15v12m4-10v8m4-4h3',
     web: 'M5 30V8h30v12M5 14h30M10 11h.1m4 0h.1M11 21h7m-7 4h4m-9 5h11M31 28a6 6 0 1 1-12 0 6 6 0 1 1 12 0m-2 4 5 5',
@@ -98,6 +101,59 @@
       </footer>
     </article>`;
   }
+  const newsTopics = {
+    alerts: ['风险预警', 'Risk alerts'],
+    government: ['治理动态', 'Enforcement & policy'],
+    education: ['宣传教育', 'Public education'],
+    technology: ['技术前沿', 'Technology'],
+    industry: ['行业动态', 'Industry'],
+    research: ['学术动态', 'Research']
+  };
+  function validNewsSource(item) {
+    if (/^gov-[0-9a-f]{24}$/.test(item.id)) {
+      return /^https:\/\/(?:[a-z0-9-]+\.)+gov\.cn\/[\w./%-]+$/i.test(item.url);
+    }
+    return /^[\w+/]+=*:[1-9]\d*:[1-9]\d*$/.test(item.id) &&
+      /^https:\/\/mp\.weixin\.qq\.com\/s(?:\/[\w-]+|\?[^#\s]+)?$/.test(item.url);
+  }
+  function prepareNews(feed) {
+    if (!Array.isArray(feed.articles)) throw Error('Invalid news index');
+    return feed.articles.filter(item =>
+      validNewsSource(item) &&
+      /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}\+08:00$/.test(item.published) &&
+      item.title && item.publisher && Object.hasOwn(newsTopics, item.category)
+    ).map(item => ({
+      ...item, topic: item.category,
+      search: [item.title, item.publisher, item.origin, item.summaryZh, item.summaryEn,
+        ...newsTopics[item.category], item.published.slice(0,10)].join(' ').toLowerCase()
+    })).sort((a,b) => b.published.localeCompare(a.published));
+  }
+
+  function newsCard(item) {
+    const id = recordId(item);
+    const starred = saved.has(id);
+    const label = saveLabel(starred);
+    const [year, month, day] = item.published.slice(0,10).split('-');
+    const publisher = escape(item.publisher);
+    const summary = zh ? item.summaryZh || item.summaryEn : item.summaryEn || item.summaryZh;
+    const summaryLang = zh ? item.summaryZh ? 'zh' : 'en' : item.summaryEn ? 'en' : 'zh';
+    return `<article class="lib-news" data-id="${id}" data-subject="${item.topic}">
+      <time datetime="${item.published}"><span>${month}.${day}</span><small>${year}</small></time>
+      <div class="news-entry">
+        <header><span>${subjectName(item.topic)}</span><span lang="zh">${publisher}</span>
+          <button data-save aria-pressed="${starred}" aria-label="${label} · ${escape(item.title)}" title="${label}">${icon('saved')}</button>
+        </header>
+        <h3 lang="zh"><a href="${escape(item.url)}" target="_blank" rel="noopener noreferrer">${escape(item.title)}</a></h3>
+        ${summary ? `<p lang="${summaryLang}">${escape(summary)}</p>` : ''}
+        <footer>
+          <a href="${escape(item.url)}" target="_blank" rel="noopener noreferrer">${icon('link')}${t('阅读原文','Read original')}</a>
+          ${item.origin && item.origin !== item.publisher ? `<span>${t('原始来源','Original source')} <b lang="zh">${escape(item.origin)}</b></span>` : ''}
+          ${item.partners ? `<span>${t('联合发布','Jointly published with')} <b lang="zh">${escape(item.partners)}</b></span>` : ''}
+        </footer>
+      </div>
+    </article>`;
+  }
+
   const paths = {
     star: 'M12 3l2.8 5.8 6.4.9-4.6 4.5 1 6.4-5.6-3-5.6 3 1-6.4-4.6-4.5 6.4-.9z',
     fork: 'M8 5a2 2 0 1 1-4 0 2 2 0 1 1 4 0m12 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0M6 7v2a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7m-6 5v5m2 2a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
@@ -121,6 +177,9 @@
   const saveKey = 'taf.library.saved';
   let tools = [], paperInfo = t('无法读取论文索引','Paper index unavailable');
   let toolInfo = t('无法读取工具索引','Tool index unavailable');
+  let news = null;
+  let newsInfo = t('无法读取新闻索引', 'News index unavailable');
+  let newsDemo = false;
   const paperSort = [...$('order').options].map(o => [o.value,o.text]);
   const paperPlaceholder = $('query').placeholder;
   let papers = [], saved = new Set(), pageSize = 12;
@@ -147,14 +206,18 @@
     if ($('code').checked) next.set(section === 'code' ? 'community' : 'code', '1');
     if (section === 'code' && $('license').value) next.set('license', $('license').value);
     if ($('order').selectedIndex > 0) next.set('sort', $('order').value);
-    if (view !== 'grid') next.set('view', view);
+    if (section !== 'news' && view !== 'grid') next.set('view', view);
     const query = next.size ? '?' + next : '';
     if (location.search !== query) history.replaceState(null, '', location.pathname + query);
     for (const a of document.querySelectorAll('.lang-switch a')) a.search = query;
   }
 
   const url = p => 'https://arxiv.org/abs/' + p.id;
-  const saveLabel = active => active ? t('取消收藏','Unsave') : section === 'code' ? t('收藏工具','Save tool') : t('收藏论文','Save paper');
+  function saveLabel(active) {
+    if (active) return t('取消收藏','Unsave');
+    if (section === 'news') return t('收藏新闻','Save news');
+    return section === 'code' ? t('收藏工具','Save tool') : t('收藏论文','Save paper');
+  }
   function updateSavedCount() {
     $('saved').querySelector('span').textContent = currentItems().filter(p => saved.has(recordId(p))).length;
   }
@@ -217,8 +280,9 @@
     return `<div class="lib-message"><p>${title}</p><button data-action="${action}">${label}</button></div>`;
   }
 
-  const currentItems = () => section === 'code' ? tools : papers;
-  const recordId = item => section === 'code' ? toolId(item) : item.id;
+  const currentItems = () => section === 'news' ? news || [] : section === 'code' ? tools : papers;
+  const recordId = item => section === 'news' ? 'news-' + item.id
+    : section === 'code' ? toolId(item) : item.id;
   const state = {};
   function switchSection(next) {
     state[section] = {topic, q: $('query').value, sort: $('order').value,
@@ -229,31 +293,41 @@
 
   function configure(options) {
     const isTool = section === 'code';
+    const isNews = section === 'news';
     const counts = new Map();
     for (const p of currentItems()) counts.set(p.topic, (counts.get(p.topic) || 0) + 1);
     topic = counts.has(options.topic) ? options.topic : '';
-    const heading = isTool ? t('工具分类','Tool categories') : t('研究方向','Research topics');
+    const heading = isNews ? t('新闻分类','News categories')
+      : isTool ? t('工具分类','Tool categories') : t('研究方向','Research topics');
     const filters = document.querySelector('.library-filters');
     filters.querySelector('h2').textContent = heading;
     filters.setAttribute('aria-label', heading);
     $('topic').setAttribute('aria-label', heading);
     $('papers').classList.toggle('tool-library', isTool);
-    $('info').textContent = isTool ? toolInfo : paperInfo;
-    $('query').placeholder = isTool ? t('搜索工具、用途、仓库或论文编号','Tool, task, repository or arXiv ID') : paperPlaceholder;
+    $('papers').classList.toggle('news-library', isNews);
+    $('info').classList.toggle('is-news-demo', isNews && newsDemo);
+    $('info').textContent = isNews ? newsInfo : isTool ? toolInfo : paperInfo;
+    $('query').placeholder = isNews ? t('新闻标题、发布方或关键词','Headline, publisher or keyword')
+      : isTool ? t('搜索工具、用途、仓库或论文编号','Tool, task, repository or arXiv ID') : paperPlaceholder;
     $('query').setAttribute('aria-label', $('query').placeholder);
     $('query').value = (options.q || '').slice(0,160);
-    $('year').hidden = isTool;
-    $('year').value = isTool ? '' : options.year || '';
+    $('year').hidden = isTool || isNews;
+    $('year').value = isTool || isNews ? '' : options.year || '';
     $('license').hidden = !isTool;
     $('license').value = ['open','limited'].includes(options.license) ? options.license : '';
-    $('code').checked = !!options.checked;
+    $('code').closest('label').hidden = isNews;
+    $('code').checked = !isNews && !!options.checked;
+    $('views').hidden = isNews;
     $('code').nextElementSibling.textContent = isTool ? t('仅看社区成果','Community only') : t('仅看有代码的论文','With code only');
     $('order').setAttribute('aria-label', t('排序方式','Sort by'));
-    $('order').replaceChildren(...(isTool ? toolSort : paperSort).map(([value,label]) => new Option(label,value)));
+    const newsSort = [['new',t('最新发布','Newest first')], ['old',t('最早发布','Oldest first')]];
+    $('order').replaceChildren(...(isNews ? newsSort : isTool ? toolSort : paperSort).map(([value,label]) => new Option(label,value)));
     if ([...$('order').options].some(o => o.value === options.sort)) $('order').value = options.sort;
-    $('more').textContent = isTool ? t('查看更多工具','Show more tools') : t('查看更多论文','Show more papers');
-    const subjects = ['', ...Object.keys(isTool ? toolTopics : topics).filter(key => counts.has(key))];
-    const all = isTool ? t('全部工具','All tools') : t('全部方向','All topics');
+    $('more').textContent = isNews ? t('查看更多新闻','Show more news')
+      : isTool ? t('查看更多工具','Show more tools') : t('查看更多论文','Show more papers');
+    const subjects = ['', ...Object.keys(subjectLabels()).filter(key => counts.has(key))];
+    const all = isNews ? t('全部新闻','All news')
+      : isTool ? t('全部工具','All tools') : t('全部方向','All topics');
     $('topic').replaceChildren();
     $('topics').innerHTML = subjects.map(key => {
       const name = key ? subjectName(key) : all;
@@ -266,8 +340,9 @@
   function update(limit = 12) {
     pageSize = limit;
     const isTool = section === 'code';
-    const catalog = section === 'papers' || isTool;
-    const failed = catalog && !currentItems().length;
+    const isNews = section === 'news';
+    const catalog = sections.includes(section);
+    const failed = catalog && (isNews ? news === null : !currentItems().length);
     $('papers').hidden = !catalog || failed;
     $('empty').hidden = catalog && !failed;
     for (const btn of $('types').querySelectorAll('[data-type]')) {
@@ -285,6 +360,13 @@
       const name = categories[section];
       $('empty').innerHTML = empty(icon(section) + t(name + '栏目正在整理中。', name + ' will be available soon.'),
         'papers', t('浏览论文','Browse papers'));
+      return;
+    }
+    if (isNews && !news.length) {
+      $('items').innerHTML = empty(t('暂无已审核发布的反诈新闻。','No reviewed news has been published yet.'),
+        'papers', t('浏览论文','Browse papers'));
+      $('total').textContent = t('0 条新闻','0 news articles');
+      $('more').hidden = true;
       return;
     }
     for (const btn of $('topics').children) btn.setAttribute('aria-pressed', btn.dataset.topic === topic);
@@ -305,17 +387,19 @@
     if (isTool && order === 'new') filtered.sort((a,b) => b.pushed.localeCompare(a.pushed));
     const n = filtered.length;
     const resettable = topic || terms.length || year || license || $('code').checked;
-    const total = isTool ? t(`共 <strong>${n}</strong> 项`, `<strong>${n}</strong> ${n === 1 ? 'tool' : 'tools'}`)
+    const total = isNews ? t(`共 <strong>${n}</strong> 条新闻`, `<strong>${n}</strong> ${n === 1 ? 'news article' : 'news articles'}`)
+      : isTool ? t(`共 <strong>${n}</strong> 项`, `<strong>${n}</strong> ${n === 1 ? 'tool' : 'tools'}`)
       : t(`共 <strong>${n}</strong> 篇`, `<strong>${n}</strong> ${n === 1 ? 'paper' : 'papers'}`);
     $('total').innerHTML = total + (resettable && n ? ` <button data-action="reset">${reset}</button>` : '');
     $('items').dataset.view = view;
-    $('items').innerHTML = filtered.slice(0, limit).map(isTool ? toolCard : article).join('');
+    $('items').innerHTML = filtered.slice(0, limit).map(isNews ? newsCard : isTool ? toolCard : article).join('');
     $('more').hidden = n <= limit;
     if (!n) {
       $('items').innerHTML = resettable
         ? empty(t('未找到匹配的结果。','No results match these filters.'), 'reset', reset)
         : empty(t('点击右上角的书签，即可收藏到本浏览器。','Use the bookmark to save items in this browser.'),
-          'browse', isTool ? t('浏览工具','Browse tools') : t('浏览论文','Browse papers'));
+          'browse', isNews ? t('浏览新闻','Browse news')
+            : isTool ? t('浏览工具','Browse tools') : t('浏览论文','Browse papers'));
     }
   }
 
@@ -344,7 +428,7 @@
   }
 
   function setup() {
-    if (!['code','papers'].includes(section)) savedOnly = false;
+    if (!sections.includes(section)) savedOnly = false;
     $('types').innerHTML = Object.entries(categories).map(([type,label]) =>
       `<button data-type="${type}">${icon(type)}${label}</button>`).join('') +
       `<button id="library-saved" title="${t('保存在当前浏览器','Stored in this browser')}">${icon('saved')}${readingList} <span></span></button>`;
@@ -358,7 +442,7 @@
       year: params.get('year'), checked: params.has(section === 'code' ? 'community' : 'code')});
     $('query').disabled = false;
     $('query').oninput = () => {
-      if (!['papers','code'].includes(section)) {
+      if (!sections.includes(section)) {
         const query = $('query').value;
         switchSection('papers');
         $('query').value = query;
@@ -382,7 +466,7 @@
       if (btn === $('more')) {
         const index = pageSize;
         update(index + 12);
-        $('items').children[index].querySelector('h3 a').focus({preventScroll:true});
+        $('items').children[index]?.querySelector('h3 a, [data-save]')?.focus({preventScroll:true});
         return;
       }
       if ('view' in data) {
@@ -391,7 +475,7 @@
         return;
       }
       if (btn === $('saved')) {
-        if (section !== 'code' && section !== 'papers') switchSection('papers');
+        if (!sections.includes(section)) switchSection('papers');
         savedOnly = !savedOnly;
       } else if (data.type || data.action === 'papers') {
         switchSection(data.type || 'papers');
@@ -422,7 +506,8 @@
 
   async function load() {
     $('query').disabled = true;
-    const [library, catalog] = await Promise.allSettled([fetchIndex('library'), fetchIndex('tools')]);
+    const [library, catalog, newsIndex] = await Promise.allSettled(
+      ['library', 'tools', 'news'].map(fetchIndex));
     try {
       if (library.status === 'rejected') throw library.reason;
       const feed = library.value;
@@ -448,6 +533,17 @@
       toolInfo = t(`${tools.length} 款工具 · 更新于 ${feed.updatedAt}`, `${tools.length} tools · Updated ${feed.updatedAt}`);
     } catch (error) {
       console.warn('Tool index unavailable', error);
+    }
+    try {
+      if (newsIndex.status === 'rejected') throw newsIndex.reason;
+      const feed = newsIndex.value;
+      news = prepareNews(feed);
+      newsDemo = feed.demo === true;
+      newsInfo = newsDemo ? t(`本地审核演练 · ${news.length} 条样例`, `Local review preview · ${news.length} sample articles`)
+        : news.length ? t(`${news.length} 条新闻 · 更新于 ${feed.updatedAt}`, `${news.length} news articles · Updated ${feed.updatedAt}`)
+          : t('浏览已审核的反诈新闻和风险提醒', 'Browse reviewed anti-fraud news and alerts');
+    } catch (error) {
+      console.warn('News index unavailable', error);
     }
     setup();
   }

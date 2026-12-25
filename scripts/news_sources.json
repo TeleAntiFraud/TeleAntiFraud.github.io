@@ -1,0 +1,16 @@
+{
+  "articles": [
+    "https://mp.weixin.qq.com/s/bgOH2ceJ0rUWQX2_z9grlA"
+  ],
+  "officialPages": [
+    "https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/",
+    "https://ao.china-embassy.gov.cn/lsfw_0/tsyj/202606/t20260625_11951857.htm"
+  ],
+  "searchQueries": [
+    "反诈 site:gov.cn",
+    "电信网络诈骗 site:gov.cn",
+    "涉诈APP site:gov.cn",
+    "反诈 site:mp.weixin.qq.com"
+  ],
+  "searchMaxAgeDays": 120
+}

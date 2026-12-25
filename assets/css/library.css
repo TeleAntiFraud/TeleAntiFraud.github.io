@@ -286,6 +286,43 @@ body[data-page="library"] .banner-sky {
 #library-copy { margin: 0; }
 #library-citation p { margin-top: 6px; color: var(--ice); }
 
+[data-subject="alerts"] { --tint: #ffbf88; }
+[data-subject="government"] { --tint: #80caff; }
+[data-subject="research"], [data-subject="technology"] { --tint: #c6acff; }
+#library-info.is-news-demo { color: #ffca94; }
+.news-library #library-items {
+  grid-template-columns: minmax(0,1fr);
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+.lib-news {
+  display: grid;
+  grid-template-columns: clamp(70px, 7.5vw, 108px) minmax(0,1fr);
+  gap: clamp(13px, 2.4vw, 33px);
+  padding-block: 23px 25px;
+  border-bottom: 1px solid var(--line);
+}
+.lib-news time { color: var(--text); align-self: start; font-variant-numeric: tabular-nums; }
+.lib-news time span { display: block; font-size: clamp(1.38rem, 2vw, 1.82rem); font-weight: 600; }
+.lib-news time small { display: block; color: var(--muted); font-size: .89rem; }
+.news-entry { min-width: 0; padding-inline-start: clamp(12px, 1.7vw, 23px); border-inline-start: 1px solid var(--line); }
+.news-entry header { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 12px; color: var(--muted); font-size: .85rem; }
+.news-entry header span:first-child { color: var(--tint); padding-inline-end: 12px; border-inline-end: 1px solid var(--line); }
+#library .news-entry [data-save] { margin-inline-end: 0; }
+.news-entry h3 { margin: 9px 0 10px; line-height: 1.4; font-size: clamp(1.15rem, 1.8vw, 1.46rem); text-wrap: pretty; }
+.news-entry p { max-width: 65ch; color: #ccdfef; line-height: 1.75; font-size: .94rem; overflow-wrap: anywhere; }
+.news-entry footer { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 13px; align-items: center; font-size: .88rem; }
+.news-entry footer a { display: inline-flex; gap: 5px; align-items: center; min-height: 30px; color: var(--ice); }
+.news-entry footer a:hover { text-decoration: underline; }
+.news-entry footer span, .news-entry footer b { font-weight: 400; color: var(--muted); }
+@media (max-width: 580px) {
+  .lib-news { grid-template-columns: minmax(0, 1fr); padding-block: 16px 19px; gap: 9px; }
+  .lib-news time { display: flex; align-items: baseline; gap: 8px; }
+  .lib-news time span { font-size: 1.18rem; }
+  .news-entry { border: 0; padding: 0; }
+  .news-entry h3 { margin-block: 8px; }
+}
+
 /* Tool categories share their accent with the research filters. */
 [data-subject="detect"] { --tint: #78d3ff; }
 [data-subject="bench"] { --tint: #ffc68f; }
