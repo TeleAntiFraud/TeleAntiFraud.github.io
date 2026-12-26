@@ -309,6 +309,35 @@ def scan(config, seeds, max_articles, use_ocr, max_images, *, get=fetch, read=re
             "wechatVerified": sum(bool(row.get("article_id")) for row in unique)}
 
 
+@lru_cache(maxsize=1)
+def category_terms():
+    rules = read_json(BASE.parent / "news-review/category-rules.json")
+    if set(rules) != set(CATEGORIES.values()):
+        raise ValueError("News category rules do not match the review categories")
+    return tuple(term for rule in rules.values() for group in ("strong", "context")
+                 for term in rule[group])
+
+
+def category_signals(record):
+    # The review queue is public. Only emit fixed vocabulary, never excerpts.
+    terms = category_terms()
+    pages = record.get("ocr", {}).get("pages", [])
+    sources = {"body": record.get("body_text", ""),
+               "ocr": "\n".join(page["text"] for page in pages if isinstance(page, dict))}
+    signals = {}
+    for key, text in sources.items():
+        if text:
+            compact = re.sub(r"[ \t\u3000]+", "", text).casefold()
+            hits = [term for term in terms if term.casefold() in compact]
+        else:
+            # The queue builder also processes already sanitized reports.
+            previous = record.get("categorySignals", {}).get(key, [])
+            hits = [term for term in terms if term in previous]
+        if hits:
+            signals[key] = hits
+    return signals
+
+
 def public_candidates(report):
     # GitHub Actions is public. Upload identifiers and measures, never article/OCR text.
     visible = ("article_id", "channel", "title", "publisher_account", "publish_time", "url",
@@ -316,6 +345,10 @@ def public_candidates(report):
     cleaned = []
     for record in report["results"]:
         item = {k: record[k] for k in visible if k in record}
+        if record.get("article_id") and record["status"] in {"text_extracted", "mixed_media", "media_only"}:
+            signals = category_signals(record)
+            if signals:
+                item["categorySignals"] = signals
         if "ocr" in record:
             item["ocr"] = {k: v for k, v in record["ocr"].items() if k != "pages"}
         cleaned.append(item)

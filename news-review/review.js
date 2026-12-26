@@ -1,3 +1,5 @@
+import {recommend} from './category.js?v=1';
+
 const $ = id => document.getElementById(id);
 const repo = 'https://api.github.com/repos/TeleAntiFraud/TeleAntiFraud.github.io';
 const approvedPath = '/contents/scripts/news_approved.json';
@@ -11,6 +13,8 @@ const categories = {
   technology: '技术前沿', industry: '行业动态', research: '学术动态'
 };
 const seen = { token: '', queue: [], catalog: {articles: []}, sha: '', selected: '', filter: 'pending', busy: false, feedback: 0 };
+const manualCategories = new Map();
+let categoryRules;
 
 function notice(message, error = false) {
   $('status').textContent = message;
@@ -59,9 +63,12 @@ async function remoteQueue() {
 }
 
 async function loadFiles() {
-  const [queue, file] = demo
-    ? await Promise.all([request('/__news_review_demo__/queue'), request('/__news_review_demo__/approved')])
-    : await Promise.all([remoteQueue(), github(approvedPath + '?ref=main')]);
+  const [queue, file, rules] = await Promise.all([
+    demo ? request('/__news_review_demo__/queue') : remoteQueue(),
+    demo ? request('/__news_review_demo__/approved') : github(approvedPath + '?ref=main'),
+    request('./category-rules.json', {signal: AbortSignal.timeout(4000)}).catch(() => null)
+  ]);
+  categoryRules = rules;
   const catalog = demo ? file.catalog : decode(file);
   if (!Array.isArray(queue.results) || !Array.isArray(catalog.articles)) throw Error('Invalid news files');
   seen.queue = queue.results;
@@ -164,6 +171,53 @@ function sourceChannel(item) {
   return item.id.startsWith('gov-') ? 'government' : 'wechat';
 }
 
+function showRecommendation(item) {
+  const select = $('category');
+  const hint = $('category-hint');
+  const use = $('use-category');
+  use.hidden = true;
+  for (const option of select.options) {
+    if (option.value) option.textContent = categories[option.value];
+  }
+  if (item.state !== 'pending') {
+    hint.textContent = '';
+    return;
+  }
+  let suggestion;
+  try {
+    suggestion = recommend(categoryRules, item.title, item.capture?.categorySignals, $('summary-zh').value);
+  } catch {
+    hint.textContent = '暂时无法推荐，请手动选择分类。';
+    return;
+  }
+  // A new suggestion may replace only an automatic choice for this candidate.
+  const manual = manualCategories.has(item.id);
+  if (!manual) select.value = '';
+  if (!suggestion) {
+    hint.textContent = '分类依据不足，请核对原文后选择。填写中文导读可补充线索。';
+    return;
+  }
+  if (suggestion.tie) {
+    hint.textContent = '内容同时涉及' + suggestion.tie.map(key => '「' + categories[key] + '」').join('和') +
+      '，请按原文重点选择。';
+    return;
+  }
+  const {key, source, terms, preselect} = suggestion;
+  const label = categories[key];
+  const option = [...select.options].find(option => option.value === key);
+  option.textContent = label + '（推荐）';
+  if (!manual && preselect) select.value = key;
+  const reason = source + '中出现' + terms.map(term => '「' + term + '」').join('、');
+  hint.textContent = (select.value === key ? '' : '推荐「' + label + '」。') + reason +
+    (preselect ? '。' : '。分类接近，请核对原文。');
+  use.hidden = select.value === key;
+  use.onclick = () => {
+    select.value = key;
+    select.dispatchEvent(new Event('change'));
+    select.focus();
+  };
+}
+
 function details(item) {
   $('detail').hidden = !item;
   $('detail-empty').hidden = Boolean(item);
@@ -184,9 +238,10 @@ function details(item) {
     Number.isInteger(capture.body_chars) ? '已提取 ' + capture.body_chars + ' 个正文字符' : '',
     OCR ? 'OCR 已识别 ' + OCR.recognized + '/' + OCR.detected + ' 张' : '',
   ].filter(Boolean).join(' · ') : '';
-  $('category').value = item.category || '';
+  $('category').value = item.category ?? manualCategories.get(item.id) ?? '';
   $('summary-zh').value = item.summaryZh || '';
   $('summary-en').value = item.summaryEn || '';
+  showRecommendation(item);
   $('summary-en').closest('details').open = Boolean(item.summaryEn);
   $('approve').textContent = item.state === 'approved' ? '保存并更新官网' : '通过并发布';
   $('reject').hidden = item.state === 'rejected';
@@ -265,6 +320,7 @@ async function decide(action) {
         content:encode(next), sha:seen.sha, branch:'main'
       })});
     seen.catalog = next;
+    manualCategories.delete(item.id);
     seen.sha = demo ? response.sha : response.content.sha;
     if (action === 'restore') {
       seen.filter = 'pending';
@@ -312,6 +368,15 @@ async function connect(token) {
 }
 
 $('category').replaceChildren(new Option('请选择分类',''), ...Object.entries(categories).map(([key,label]) => new Option(label,key)));
+function updateRecommendation() {
+  const item = items().find(candidate => candidate.id === seen.selected);
+  if (item) showRecommendation(item);
+}
+$('category').addEventListener('change', () => {
+  manualCategories.set(seen.selected, $('category').value);
+  updateRecommendation();
+});
+$('summary-zh').addEventListener('input', updateRecommendation);
 $('login-form').addEventListener('submit', event => {
   event.preventDefault();
   const token = $('token').value.trim();

@@ -32,9 +32,27 @@
     web: ['钓鱼网页', 'Phishing websites'], video: ['诈骗视频', 'Scam videos'],
     spoof: ['语音鉴伪', 'Speech deepfakes'], apps: ['应用分析', 'App analysis']
   };
-  const sections = ['papers', 'datasets', 'news', 'code'];
+  const policyTopics = {
+    law: ['法律与规章', 'Laws & regulations'],
+    justice: ['司法文件', 'Judicial guidance'],
+    joint: ['联合治理', 'Joint action'],
+    telecom: ['通信治理', 'Telecoms'],
+    finance: ['金融与支付', 'Banking & payments'],
+    local: ['地方文件', 'Local measures']
+  };
+  const reportTopics = {
+    justice: ['司法分析', 'Judicial analysis'],
+    local: ['地方治理', 'Local governance'],
+    telecom: ['通信治理', 'Telecom safeguards'],
+    apps: ['平台研究', 'Platform research'],
+    statistics: ['警务统计', 'Police statistics']
+  };
+  const sections = ['papers', 'datasets', 'news', 'policy', 'reports', 'code'];
   const subjectLabels = () => section === 'news' ? newsTopics
-    : section === 'datasets' ? datasetTopics : section === 'code' ? toolTopics : topics;
+    : section === 'datasets' ? datasetTopics
+    : section === 'reports' ? reportTopics
+    : section === 'policy' ? policyTopics
+    : section === 'code' ? toolTopics : topics;
   const subjectName = key => subjectLabels()[key][zh ? 0 : 1];
   const figures = {
     detect: 'M3 20h4m3-6v12m4-17v22m4-27v32m4-25v18m4-15v12m4-10v8m4-4h3',
@@ -182,6 +200,65 @@
       </footer>
     </article>`;
   }
+  // Match common forms of reference numbers, e.g. 银发〔2019〕85号 and 银发[2019]85号.
+  const policyText = value => value.normalize('NFKC').toLowerCase().replace(/[〔〕【】\[\]（）()《》〈〉“”]/g,'');
+  function preparePolicies(feed) {
+    return feed.policies.filter(p => /^[a-z0-9-]+$/.test(p.id) && /^20\d{2}$/.test(p.published) &&
+      Object.hasOwn(policyTopics, p.topic) && p.title && p.publisher &&
+      /^https:\/\/(?:[a-z0-9-]+\.)+gov\.cn\/[\w./%?=&-]+$/i.test(p.url)
+    ).map(p => {
+      const names = p.publisher.replaceAll('中国人民银行','央行').replaceAll('工业和信息化部','工信部')
+        .replaceAll('最高人民法院','最高法').replaceAll('最高人民检察院','最高检');
+      const shortTitle = p.title.replace('反电信网络诈骗法','反诈法').replace('帮助信息网络犯罪活动','帮信');
+      const search = policyText([p.title, shortTitle, p.publisher, names, p.number, p.published,
+        ...policyTopics[p.topic], p.summaryZh, p.summaryEn].join(' '));
+      return {...p, search};
+    });
+  }
+
+  function prepareReports(feed) {
+    const source = /^https:\/\/(?:(?:[a-z0-9-]+\.)+gov\.(?:cn|mo|hk)|www\.caict\.ac\.cn|weishi\.360\.cn)\/[\w./%?=&-]+$/i;
+    return feed.reports.filter(p => /^[a-z0-9-]+$/.test(p.id) && /^20\d{2}$/.test(p.published) &&
+      Object.hasOwn(reportTopics, p.topic) && p.title && p.publisher && p.summaryZh && p.summaryEn &&
+      source.test(p.url) && ['pdf','html'].includes(p.format) &&
+      (!p.page || (Number.isInteger(p.page) && p.page > 0 && p.format === 'pdf'))
+    ).map(p => {
+      const aliases = p.publisher.replace('最高人民法院','最高法').replace('最高人民检察院','最高检')
+        .replace('中国信息通信研究院','信通院').replace('人民代表大会','人大');
+      const search = policyText([p.title, p.publisher, aliases, p.published, p.focus, p.format,
+        ...reportTopics[p.topic], p.summaryZh, p.summaryEn].join(' '));
+      return {...p, search};
+    });
+  }
+
+  function documentCard(p) {
+    const report = section === 'reports';
+    const id = recordId(p);
+    const starred = saved.has(id);
+    const label = saveLabel(starred);
+    const title = escape(p.title);
+    const link = 'href="' + escape(p.url) + '" target="_blank" rel="noopener noreferrer"';
+    const pdf = report ? p.format === 'pdf' : p.url.endsWith('.pdf');
+    const read = report ? t('阅读原文','Read in Chinese') : t('官方原文','Original (Chinese)');
+    let detail = p.number ? `<small lang="zh">${escape(p.number)}</small>` : '';
+    if (report && p.page) {
+      detail = `<a href="${escape(p.url)}#page=${p.page}" target="_blank" rel="noopener noreferrer">${t(`跳至第 ${p.page} 页`,`Go to p. ${p.page}`)}</a>`;
+    } else if (report && p.focus) {
+      const term = escape(p.focus);
+      detail = `<a href="${escape(p.url)}#:~:text=${encodeURIComponent(p.focus)}" target="_blank" rel="noopener noreferrer">${t(`查找「${term}」`,`Find “${term}”`)}</a>`;
+    }
+    return `<article class="lib-paper lib-document ${report ? 'lib-report' : 'lib-policy'}" data-id="${id}" data-subject="${p.topic}">
+      <header><span>${subjectName(p.topic)}</span><time datetime="${p.published}">${p.published}</time>
+        <button data-save aria-pressed="${starred}" aria-label="${label} · ${title}" title="${label}">${icon('saved')}</button>
+      </header>
+      <h3 lang="zh"><a ${link}>${title}</a></h3>
+      <p class="lib-authors" lang="zh">${escape(p.publisher)}</p>
+      <p class="lib-summary">${escape(zh ? p.summaryZh : p.summaryEn)}</p>
+      <footer><a ${link}>${icon('link')}${read}${pdf ? ' · PDF' : ''}</a>
+        ${detail}
+      </footer>
+    </article>`;
+  }
 
   const newsTopics = {
     alerts: ['风险预警', 'Risk alerts'],
@@ -261,6 +338,8 @@
   let toolInfo = t('无法读取工具索引','Tool index unavailable');
   let datasetInfo = t('无法读取数据集索引', 'Dataset index unavailable');
   let news = null;
+  let policies = [], policyInfo = t('无法读取政策索引','Policy index unavailable');
+  let reports = [], reportInfo = t('无法读取报告索引','Report index unavailable');
   let newsInfo = t('无法读取新闻索引', 'News index unavailable');
   let newsDemo = false;
   const paperSort = [...$('order').options].map(o => [o.value,o.text]);
@@ -286,7 +365,7 @@
     if (topic) next.set('topic', topic);
     if ($('query').value) next.set('q', $('query').value);
     if ($('year').value) next.set('year', $('year').value);
-    if ($('code').checked) next.set(section === 'code' ? 'community' : 'code', '1');
+    if ($('code').checked) next.set(checkParam(), '1');
     if (section === 'code' && $('license').value) next.set('license', $('license').value);
     if (section === 'datasets' && $('access').value) next.set('access', $('access').value);
     if ($('order').selectedIndex > 0) next.set('sort', $('order').value);
@@ -297,10 +376,13 @@
   }
 
   const url = p => 'https://arxiv.org/abs/' + p.id;
+  const checkParam = () => ({policy:'national', reports:'pdf', code:'community'})[section] || 'code';
   function saveLabel(active) {
     if (active) return t('取消收藏','Unsave');
     if (section === 'datasets') return t('收藏数据集','Save dataset');
     if (section === 'news') return t('收藏新闻','Save news');
+    if (section === 'policy') return t('收藏政策','Save policy');
+    if (section === 'reports') return t('收藏报告','Save report');
     return section === 'code' ? t('收藏工具','Save tool') : t('收藏论文','Save paper');
   }
   function updateSavedCount() {
@@ -365,9 +447,15 @@
     return `<div class="lib-message"><p>${title}</p><button data-action="${action}">${label}</button></div>`;
   }
 
-  const currentItems = () => section === 'news' ? news || [] : section === 'datasets' ? datasets : section === 'code' ? tools : papers;
+  const currentItems = () => section === 'policy' ? policies
+    : section === 'datasets' ? datasets
+    : section === 'reports' ? reports
+    : section === 'news' ? news || [] : section === 'code' ? tools : papers;
   const recordId = item => section === 'news' ? 'news-' + item.id
-    : section === 'datasets' ? 'dataset-' + item.id : section === 'code' ? toolId(item) : item.id;
+    : section === 'datasets' ? 'dataset-' + item.id
+    : section === 'policy' ? 'policy-' + item.id
+    : section === 'reports' ? 'report-' + item.id
+    : section === 'code' ? toolId(item) : item.id;
   const state = {};
   function switchSection(next) {
     state[section] = {topic, q: $('query').value, sort: $('order').value,
@@ -377,13 +465,16 @@
   }
 
   function configure(options) {
+    const isPolicy = section === 'policy';
+    const isReport = section === 'reports';
     const isTool = section === 'code';
     const isDataset = section === 'datasets';
     const isNews = section === 'news';
     const counts = new Map();
     for (const p of currentItems()) counts.set(p.topic, (counts.get(p.topic) || 0) + 1);
     topic = counts.has(options.topic) ? options.topic : '';
-    const heading = isNews ? t('新闻分类','News categories') : isDataset ? t('数据集分类','Dataset categories')
+    const heading = isReport ? t('报告分类','Report categories')
+      : isPolicy ? t('政策分类','Policy categories') : isNews ? t('新闻分类','News categories') : isDataset ? t('数据集分类','Dataset categories')
       : isTool ? t('工具分类','Tool categories') : t('研究方向','Research topics');
     const filters = document.querySelector('.library-filters');
     filters.querySelector('h2').textContent = heading;
@@ -393,13 +484,21 @@
     $('papers').classList.toggle('dataset-library', isDataset);
     $('papers').classList.toggle('news-library', isNews);
     $('info').classList.toggle('is-news-demo', isNews && newsDemo);
-    $('info').textContent = isNews ? newsInfo : isDataset ? datasetInfo : isTool ? toolInfo : paperInfo;
-    $('query').placeholder = isNews ? t('新闻标题、发布方或关键词','Headline, publisher or keyword')
+    $('policy-note').hidden = !isPolicy || !policies.length;
+    $('report-note').hidden = !isReport || !reports.length;
+    $('info').textContent = isReport ? reportInfo : isPolicy ? policyInfo : isNews ? newsInfo : isDataset ? datasetInfo : isTool ? toolInfo : paperInfo;
+    $('query').placeholder = isReport ? t('搜索报告、机构、地区或关键词','Report, publisher, region or keyword')
+      : isPolicy ? t('政策标题、发文机关、文号或关键词','Policy, issuer, reference or keyword')
+      : isNews ? t('新闻标题、发布方或关键词','Headline, publisher or keyword')
       : isDataset ? t('数据集、语言、模态或论文编号','Dataset, language, modality or arXiv ID')
       : isTool ? t('搜索工具、用途、仓库或论文编号','Tool, task, repository or arXiv ID') : paperPlaceholder;
     $('query').setAttribute('aria-label', $('query').placeholder);
     $('query').value = (options.q || '').slice(0,160);
     $('year').hidden = isTool || isDataset || isNews;
+    $('year').setAttribute('aria-label',isReport ? t('报告年份','Report year') : isPolicy ? t('文件年份','Document year') : t('提交年份','Submission year'));
+    const years = new Set((isTool || isDataset || isNews ? [] : currentItems()).map(p => p.published.slice(0,4)));
+    $('year').replaceChildren(new Option(t('全部年份','All years'), ''),
+      ...[...years].sort().reverse().map(year => new Option(year,year)));
     $('year').value = isTool || isDataset || isNews ? '' : options.year || '';
     $('license').hidden = !isTool;
     $('license').value = ['open','limited'].includes(options.license) ? options.license : '';
@@ -408,15 +507,20 @@
     $('code').closest('label').hidden = isDataset || isNews;
     $('code').checked = !isDataset && !isNews && !!options.checked;
     $('views').hidden = isNews;
-    $('code').nextElementSibling.textContent = isTool ? t('仅看社区成果','Community only') : t('仅看有代码的论文','With code only');
+    $('code').nextElementSibling.textContent = isReport ? t('仅看 PDF','PDF only') + ' (' + reports.filter(p => p.format === 'pdf').length + ')'
+      : isPolicy ? t('仅看国家级文件','National only')
+      : isTool ? t('仅看社区成果','Community only') : t('仅看有代码的论文','With code only');
     $('order').setAttribute('aria-label', t('排序方式','Sort by'));
     const newsSort = [['new',t('最新发布','Newest first')], ['old',t('最早发布','Oldest first')]];
-    $('order').replaceChildren(...(isNews ? newsSort : isDataset ? datasetSort : isTool ? toolSort : paperSort).map(([value,label]) => new Option(label,value)));
+    const documentSort = [['featured',isReport ? t('精选报告优先','Featured first') : t('重点文件优先','Featured first')],['new',t('年份从新到旧','Newest year')],['old',t('年份从旧到新','Oldest year')]];
+    $('order').replaceChildren(...(isPolicy || isReport ? documentSort : isNews ? newsSort : isDataset ? datasetSort : isTool ? toolSort : paperSort).map(([value,label]) => new Option(label,value)));
     if ([...$('order').options].some(o => o.value === options.sort)) $('order').value = options.sort;
-    $('more').textContent = isNews ? t('查看更多新闻','Show more news') : isDataset ? t('查看更多数据集','Show more datasets')
+    $('more').textContent = isReport ? t('查看更多报告','Show more reports')
+      : isPolicy ? t('查看更多政策','Show more policies') : isNews ? t('查看更多新闻','Show more news')
+      : isDataset ? t('查看更多数据集','Show more datasets')
       : isTool ? t('查看更多工具','Show more tools') : t('查看更多论文','Show more papers');
     const subjects = ['', ...Object.keys(subjectLabels()).filter(key => counts.has(key))];
-    const all = isNews ? t('全部新闻','All news') : isDataset ? t('全部数据集','All datasets')
+    const all = isReport ? t('全部报告','All reports') : isPolicy ? t('全部政策','All policies') : isNews ? t('全部新闻','All news') : isDataset ? t('全部数据集','All datasets')
       : isTool ? t('全部工具','All tools') : t('全部方向','All topics');
     $('topic').replaceChildren();
     $('topics').innerHTML = subjects.map(key => {
@@ -428,6 +532,8 @@
   }
 
   function update(limit = 12) {
+    const isPolicy = section === 'policy';
+    const isReport = section === 'reports';
     pageSize = limit;
     const isTool = section === 'code';
     const isDataset = section === 'datasets';
@@ -463,7 +569,8 @@
     for (const btn of $('topics').children) btn.setAttribute('aria-pressed', btn.dataset.topic === topic);
     $('topic').value = topic;
     for (const btn of $('views').children) btn.setAttribute('aria-pressed', btn.dataset.view === view);
-    const terms = $('query').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    const query = $('query').value;
+    const terms = (isPolicy || isReport ? policyText(query) : query.toLowerCase()).trim().split(/\s+/).filter(Boolean);
     const year = $('year').value;
     const license = $('license').value;
     const access = $('access').value;
@@ -471,10 +578,11 @@
       (!savedOnly || saved.has(recordId(p))) && (!topic || p.topic === topic) &&
       (isDataset ? (!access || (p.state === 'active' && p.access === access))
         : isTool ? (!license || (p.state !== 'changed' && restricted(p) === (license === 'limited'))) && (!$('code').checked || p.community)
-        : (!year || p.published.startsWith(year)) && (!$('code').checked || p.code)) &&
+        : (!year || p.published.startsWith(year)) && (!$('code').checked || (isReport ? p.format === 'pdf' : isPolicy ? p.topic !== 'local' : p.code))) &&
       terms.every(term => p.search.includes(term)));
     const order = $('order').value;
-    if (order === 'old') filtered.reverse();
+    if ((isReport || isPolicy) && order !== 'featured') filtered.sort((a,b) => (order === 'old' ? 1 : -1) * (a.published - b.published));
+    else if (order === 'old') filtered.reverse();
     if (order === 'title') filtered.sort((a,b) => (a.name || a.title).localeCompare(b.name || b.title, 'en'));
     if (order === 'stars') filtered.sort((a,b) => b.stars - a.stars);
     if (order === 'downloads') filtered.sort((a,b) => (b.downloads ?? -1) - (a.downloads ?? -1));
@@ -485,17 +593,20 @@
     const resettable = topic || terms.length || year || license || access || $('code').checked;
     const total = isNews ? t(`共 <strong>${n}</strong> 条新闻`, `<strong>${n}</strong> ${n === 1 ? 'news article' : 'news articles'}`)
       : isDataset ? t(`共 <strong>${n}</strong> 个数据集`, `<strong>${n}</strong> ${n === 1 ? 'dataset' : 'datasets'}`)
+      : isReport ? t(`共 <strong>${n}</strong> 份报告`, `<strong>${n}</strong> ${n === 1 ? 'report' : 'reports'}`)
+      : isPolicy ? t(`共 <strong>${n}</strong> 份文件`, `<strong>${n}</strong> ${n === 1 ? 'document' : 'documents'}`)
       : isTool ? t(`共 <strong>${n}</strong> 项`, `<strong>${n}</strong> ${n === 1 ? 'tool' : 'tools'}`)
       : t(`共 <strong>${n}</strong> 篇`, `<strong>${n}</strong> ${n === 1 ? 'paper' : 'papers'}`);
     $('total').innerHTML = total + (resettable && n ? ` <button data-action="reset">${reset}</button>` : '');
     $('items').dataset.view = view;
-    $('items').innerHTML = filtered.slice(0, limit).map(isNews ? newsCard : isDataset ? datasetCard : isTool ? toolCard : article).join('');
+    $('items').innerHTML = filtered.slice(0, limit).map(isPolicy || isReport ? documentCard : isNews ? newsCard : isDataset ? datasetCard : isTool ? toolCard : article).join('');
     $('more').hidden = n <= limit;
     if (!n) {
       $('items').innerHTML = resettable
         ? empty(t('未找到匹配的结果。','No results match these filters.'), 'reset', reset)
         : empty(t('点击右上角的书签，即可收藏到本浏览器。','Use the bookmark to save items in this browser.'),
-          'browse', isNews ? t('浏览新闻','Browse news') : isDataset ? t('浏览数据集','Browse datasets')
+          'browse', isReport ? t('浏览报告','Browse reports') : isPolicy ? t('浏览政策','Browse policies') : isNews ? t('浏览新闻','Browse news')
+            : isDataset ? t('浏览数据集','Browse datasets')
             : isTool ? t('浏览工具','Browse tools') : t('浏览论文','Browse papers'));
     }
   }
@@ -529,14 +640,16 @@
     $('types').innerHTML = Object.entries(categories).map(([type,label]) =>
       `<button data-type="${type}">${icon(type)}${label}</button>`).join('') +
       `<button id="library-saved" title="${t('保存在当前浏览器','Stored in this browser')}">${icon('saved')}${readingList} <span></span></button>`;
-    $('topic').onchange = () => { topic = $('topic').value; update(); };
+    function chooseTopic(key) {
+      topic = key;
+      if (section === 'policy' && key === 'local') $('code').checked = false;
+      update();
+    }
+    $('topic').onchange = () => chooseTopic($('topic').value);
     $('views').innerHTML = Object.entries(layouts).map(([key,label]) =>
       `<button data-view="${key}" title="${label}" aria-label="${label}">${icon(key)}</button>`).join('');
-    const years = new Set(papers.map(p => p.published.slice(0,4)));
-    $('year').add(new Option(t('全部年份', 'All years'), ''));
-    for (const year of years) $('year').add(new Option(year, year));
     configure({topic, q: params.get('q'), license: params.get('license'), access: params.get('access'), sort: params.get('sort'),
-      year: params.get('year'), checked: params.has(section === 'code' ? 'community' : 'code')});
+      year: params.get('year'), checked: params.has(checkParam())});
     $('query').disabled = false;
     $('query').oninput = () => {
       if (!sections.includes(section)) {
@@ -546,7 +659,11 @@
       }
       update();
     };
-    for (const key of ['year','order','code','license','access']) $(key).onchange = () => update();
+    for (const key of ['year','order','license','access']) $(key).onchange = () => update();
+    $('code').onchange = () => {
+      if (section === 'policy' && $('code').checked && topic === 'local') topic = '';
+      update();
+    };
     document.addEventListener('keydown', event => {
       if (event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey &&
           event.target !== $('query') && !$('citation').open) {
@@ -583,7 +700,8 @@
       } else if (data.action === 'browse') {
         savedOnly = false;
       } else if ('topic' in data) {
-        topic = data.topic;
+        chooseTopic(data.topic);
+        return;
       } else if (data.action === 'reset') {
         topic = '';
         $('query').value = $('year').value = $('license').value = $('access').value = '';
@@ -603,8 +721,28 @@
 
   async function load() {
     $('query').disabled = true;
-    const [library, catalog, datasetIndex, newsIndex] = await Promise.allSettled(
-      ['library', 'tools', 'datasets', 'news'].map(fetchIndex));
+    const [library, catalog, datasetIndex, newsIndex, policyIndex, reportIndex] = await Promise.allSettled(
+      ['library', 'tools', 'datasets', 'news', 'policies', 'reports'].map(fetchIndex));
+    try {
+      if (reportIndex.status === 'rejected') throw reportIndex.reason;
+      const feed = reportIndex.value;
+      reports = prepareReports(feed);
+      if (!reports.length) throw Error('Missing reports');
+      reportInfo = t(`中国反诈报告 · ${reports.length} 份 · 更新于 ${feed.updatedAt}`,
+        `China · ${reports.length} reports · Updated ${feed.updatedAt}`);
+    } catch (error) {
+      console.warn('Report index unavailable', error);
+    }
+    try {
+      if (policyIndex.status === 'rejected') throw policyIndex.reason;
+      const feed = policyIndex.value;
+      policies = preparePolicies(feed);
+      if (!policies.length) throw Error('Missing policies');
+      policyInfo = t(`中国反诈政策 · ${policies.length} 份文件 · 更新于 ${feed.updatedAt}`,
+        `China · ${policies.length} policy documents · Updated ${feed.updatedAt}`);
+    } catch (error) {
+      console.warn('Policy index unavailable', error);
+    }
     try {
       if (library.status === 'rejected') throw library.reason;
       const feed = library.value;

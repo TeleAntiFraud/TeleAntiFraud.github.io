@@ -146,6 +146,17 @@ body[data-page="library"] .banner-sky {
 [data-subject="apps"] { --tint: #a4c0ff; }
 [data-subject="social"] { --tint: #f5a6c3; }
 [data-subject="finance"] { --tint: #f3d384; }
+[data-subject="law"] { --tint: #94c9ff; }
+[data-subject="justice"] { --tint: #c6acff; }
+[data-subject="telecom"] { --tint: #77efda; }
+[data-subject="joint"] { --tint: #f5a6c3; }
+[data-subject="local"] { --tint: #ffbf88; }
+[data-subject="statistics"] { --tint: #f3d384; }
+.lib-document footer small { margin-left: auto; color: var(--muted); font-size: .82rem; }
+.lib-document footer a + a { margin-left: auto; }
+.lib-document h3[lang="zh"] { line-height: 1.55; letter-spacing: 0; }
+#library-items[data-view="list"] .lib-document .lib-summary { display: block; }
+.policy-note { color: var(--muted); line-height: 1.6; font-size: .85rem; margin: 0 0 16px; }
 #library-topics [data-topic]::before, .lib-paper header span::before {
   content: "";
   width: 7px;

@@ -266,6 +266,25 @@ class NewsWorkflowTests(unittest.TestCase):
         self.assertEqual(merge({"results": [{**enriched, "status": "retry"}]}, first), first)
         self.assertEqual(merge({"results": [{**enriched, "status": "unavailable"}]}, first)["results"], [])
 
+    def test_category_signals_survive_collection_without_exposing_text(self):
+        article = {**ARTICLE, "body_text": "内部样例：开展反诈宣传，提醒大家。",
+                   "ocr": {"pages": [{"text": "图片内容：高风险 APP 清单"}]}}
+        public = public_candidates({"results": [article]})
+        row = merge(public, {})["results"][0]
+        self.assertEqual(row["categorySignals"], {
+            "body": ["反诈宣传", "宣传"], "ocr": ["高风险App"]})
+        self.assertNotIn("内部样例", str(public))
+        self.assertNotIn("图片内容", str(row))
+        self.assertNotIn("category", row)
+        self.assertEqual(merge({"results": [article]}, {})["results"][0], row)
+
+    def test_ignore_untrusted_signals_and_partial_text(self):
+        article = {**ARTICLE, "body_text": "", "categorySignals": {"body": ["任意输入"]}}
+        partial = {**ARTICLE, "status": "partial", "body_text": "反诈宣传"}
+        for record in (article, partial):
+            row = merge({"results": [record]}, {})["results"][0]
+            self.assertNotIn("categorySignals", row)
+
     def test_csv_export_preserves_browser_rejections(self):
         ignored = {"articles": [], "rejectedIds": [ID]}
         self.assertEqual(approve(self.review(), {"results": []}, ignored), ignored)
