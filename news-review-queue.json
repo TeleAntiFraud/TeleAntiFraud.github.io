@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-26",
   "results": [
     {
       "article_id": "gov-748ade205d6132855293f98d",
@@ -19,6 +19,16 @@
       "url": "https://www.tongren.gov.cn/2026/1222/357702.shtml",
       "status": "text_extracted",
       "body_chars": 497,
+      "images": 0
+    },
+    {
+      "article_id": "gov-743b868e47d6e73ce564e9d9",
+      "title": "警企协同打击电信网络诈骗",
+      "publisher_account": "永州日报",
+      "publish_time": "2026-12-22T11:32+08:00",
+      "url": "https://yzcity.gov.cn/cnyz/bmkx/202612/275ed3c70ed849fc910b1d679478a3f8.shtml",
+      "status": "text_extracted",
+      "body_chars": 858,
       "images": 0
     },
     {
@@ -102,7 +112,8 @@
       "date": "2026-12-21",
       "rank": 1797845640.0,
       "biz": "MzA5MzE5MDAzOA==",
-      "source": "中国信息安全"
+      "source": "中国信息安全",
+      "attempted": "2026-12-26T15:48+08:00"
     },
     {
       "url": "https://mp.weixin.qq.com/s?__biz=MzI4NDY2MDMwMw==&mid=2247517067&idx=2&sn=9fb5dde843363ed3459f7fd2ba676b0f",
