@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-26",
   "datasets": [
     {
       "id": "teleantifraud",
@@ -25,7 +25,7 @@
       "summaryEn": "Chinese telecom fraud audio and dialogues with risk annotations and evaluation materials.",
       "upstreamId": "69d8586e154944bdc13b8c8b",
       "url": "https://huggingface.co/datasets/JimmyMa99/TeleAntiFraud",
-      "downloads": 756,
+      "downloads": 747,
       "modified": "2026-04-11",
       "state": "active"
     },
@@ -103,7 +103,7 @@
       "summaryEn": "Synthetic Chinese conversations grounded in public case narratives, with paired audio and hierarchical fraud labels.",
       "upstreamId": "6a04834cc984fbbd45eba38a",
       "url": "https://huggingface.co/datasets/jensenlx/FraudRecon",
-      "downloads": 988,
+      "downloads": 1090,
       "modified": "2026-12-12",
       "state": "active"
     },
@@ -196,7 +196,7 @@
       "summaryEn": "A phishing website benchmark with URLs, HTML and splits for reproducible evaluation.",
       "upstreamId": "682434fc6ed29a7ed3756172",
       "url": "https://huggingface.co/datasets/phreshphish/phreshphish",
-      "downloads": 12555,
+      "downloads": 13568,
       "modified": "2026-10-24",
       "state": "active"
     },
@@ -222,7 +222,7 @@
       "summaryEn": "Genuine and synthetic English speech for evaluating detectors beyond lab datasets.",
       "upstreamId": "6a1b65012dd080641960af02",
       "url": "https://huggingface.co/datasets/SpeechAntiSpoofingBenchmarks/InTheWild",
-      "downloads": 5628,
+      "downloads": 5829,
       "modified": "2026-12-20",
       "state": "active"
     },
