@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Research library | TeleAntiFraud Community</title>
     <meta
-      name="description" content="Browse anti-fraud news, research papers and open-source tools."
+      name="description" content="Browse telecom fraud research papers, datasets and open-source tools by topic."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -73,6 +73,12 @@
             <div class="library-results">
               <div class="library-tools">
                 <p role="status" id="library-total"></p>
+                <select id="library-access" aria-label="Dataset access" hidden>
+                  <option value="">All access types</option>
+                  <option value="open">Open access</option>
+                  <option value="terms">Accept terms</option>
+                  <option value="request">Approval required</option>
+                </select>
                 <select id="library-license" aria-label="License scope" hidden>
                   <option value="">All licenses</option>
                   <option value="open">Open source</option>
@@ -89,6 +95,7 @@
               <div id="library-items"></div>
               <button type="button" id="library-more" hidden>Show more papers</button>
               <p class="tool-note">License labels cover repository code. Check separate terms for models, datasets and third-party components. Dates show the last push to each repository.</p>
+              <p class="dataset-note">Access and license terms are set by each publisher. Check the source for coverage, splits and conditions before accessing data.</p>
             </div>
           </div>
           <noscript>Enable JavaScript to search this collection.</noscript>

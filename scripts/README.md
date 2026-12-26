@@ -1,5 +1,18 @@
 # 资料库维护
 
+## 数据集
+
+中英文「数据集」栏目共用 [datasets.json](../assets/data/datasets.json)。索引包含双语描述、模态、语言、许可、访问方式、可核实的样本规模、原始来源和关联论文。国内外来源的许可适用范围以数据发布方为准。Hugging Face 下载量为近月统计。
+
+[Sync research datasets](../.github/workflows/datasets.yml) 发布后每天北京时间 09:13 同步。周一和手动运行可检索 Hugging Face 新候选。Hugging Face API 更新下载量、许可、更新时间及开放状态，UCI API 更新样本规模及更新时间，GitHub API 检查数据发布仓库及推送时间，AndroZoo 检查官方访问说明页。抓取限于公开元数据，不请求样本文件。遇到接口错误时保留上一版索引。来源消失或无法确认身份时保留条目并停用直达链接。
+
+运行摘要列出带有许可标记的候选，可用 arXiv 标签辅助定位资料库中的相关论文。收录时人工核对发布方、许可与隐私处理，在 JSON 中补充双语描述。已收录数据自动同步到 main，只有索引变化时才提交，随后核对 Pages 版本。
+
+```sh
+python3 -B scripts/update_datasets.py --check
+python3 -B scripts/update_datasets.py --dry-run --discover
+```
+
 ## 开源工具
 
 [中文工具页](https://teleantifraud.github.io/zh/library.html?type=code) 和[英文工具页](https://teleantifraud.github.io/library.html?type=code) 读取同一份 [tools.json](../assets/data/tools.json)。浏览器直接读取本站的静态文件，不需要 GitHub token。按 GitHub 仓库地址匹配 `library.json` 的论文链接及 `assets/js/data.js` 的社区成果。

@@ -1,0 +1,249 @@
+{
+  "updatedAt": "2026-12-25",
+  "datasets": [
+    {
+      "id": "teleantifraud",
+      "source": "hf",
+      "key": "JimmyMa99/TeleAntiFraud",
+      "name": "TeleAntiFraud-28k",
+      "topic": "voice",
+      "modalities": [
+        "audio",
+        "text"
+      ],
+      "languages": [
+        "zh"
+      ],
+      "license": "apache-2.0",
+      "access": "terms",
+      "records": null,
+      "papers": [
+        "2503.24115",
+        "2601.01392"
+      ],
+      "summaryZh": "面向中文电信诈骗检测的音频与对话数据，包含风险标注和评测材料。",
+      "summaryEn": "Chinese telecom fraud audio and dialogues with risk annotations and evaluation materials.",
+      "upstreamId": "69d8586e154944bdc13b8c8b",
+      "url": "https://huggingface.co/datasets/JimmyMa99/TeleAntiFraud",
+      "downloads": 756,
+      "modified": "2026-04-11",
+      "state": "active"
+    },
+    {
+      "id": "riskchain",
+      "source": "hf",
+      "key": "leonliuzx/riskchainbench-task1-paper-inputs",
+      "name": "RiskChainBench Task 1",
+      "topic": "sms",
+      "modalities": [
+        "text"
+      ],
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "license": "cc-by-4.0",
+      "access": "open",
+      "records": 3600,
+      "papers": [
+        "2609.16900"
+      ],
+      "summaryZh": "评测平台消息的混淆文本还原。公开版本包含合成输入，评分参考答案需另行获取。",
+      "summaryEn": "Tests restoration of obfuscated platform messages. The public release contains synthetic inputs, with scoring references available separately.",
+      "upstreamId": "6ab5fb0db386daf00bc3110c",
+      "url": "https://huggingface.co/datasets/leonliuzx/riskchainbench-task1-paper-inputs",
+      "downloads": 72,
+      "modified": "2026-09-25",
+      "state": "active"
+    },
+    {
+      "id": "mechscam",
+      "source": "github",
+      "key": "SuperYFan/MechScam",
+      "name": "MechScam",
+      "topic": "video",
+      "modalities": [
+        "video-annotations",
+        "text"
+      ],
+      "languages": [
+        "en"
+      ],
+      "license": "cc-by-nc-4.0",
+      "access": "open",
+      "records": 6614,
+      "papers": [
+        "2611.06110"
+      ],
+      "summaryZh": "诈骗视频的链接索引、分型与证据标注。样本数按标注视频计，原视频由创作者持有。",
+      "summaryEn": "A catalog of annotated videos with scam categories and supporting evidence. The count covers annotated videos. The creators retain the original videos.",
+      "upstreamId": "1424109049",
+      "url": "https://github.com/SuperYFan/MechScam",
+      "modified": "2026-11-04",
+      "state": "active"
+    },
+    {
+      "id": "fraudrecon",
+      "source": "hf",
+      "key": "jensenlx/FraudRecon",
+      "name": "FraudRecon",
+      "topic": "voice",
+      "modalities": [
+        "audio",
+        "text"
+      ],
+      "languages": [
+        "zh"
+      ],
+      "license": "cc-by-4.0",
+      "access": "request",
+      "records": 80319,
+      "papers": [],
+      "summaryZh": "从公开案例叙述合成的中文多轮对话，包含配对语音和分层反诈标签。",
+      "summaryEn": "Synthetic Chinese conversations grounded in public case narratives, with paired audio and hierarchical fraud labels.",
+      "upstreamId": "6a04834cc984fbbd45eba38a",
+      "url": "https://huggingface.co/datasets/jensenlx/FraudRecon",
+      "downloads": 988,
+      "modified": "2026-12-12",
+      "state": "active"
+    },
+    {
+      "id": "cfsdd",
+      "source": "hf",
+      "key": "Izzyzlin/CFSDD",
+      "name": "CFSDD",
+      "topic": "spoof",
+      "modalities": [
+        "audio",
+        "text"
+      ],
+      "languages": [
+        "zh"
+      ],
+      "license": "apache-2.0",
+      "access": "request",
+      "records": 394908,
+      "papers": [],
+      "summaryZh": "用于电信场景的中文语音鉴伪数据，结合音频真伪和语义风险进行评测。",
+      "summaryEn": "Chinese speech deepfake data for telecom research, with evaluation across acoustic authenticity and semantic risk.",
+      "upstreamId": "69cd04e5f43752048e299a61",
+      "url": "https://huggingface.co/datasets/Izzyzlin/CFSDD",
+      "downloads": 96,
+      "modified": "2026-06-05",
+      "state": "active"
+    },
+    {
+      "id": "sms-spam",
+      "source": "uci",
+      "key": "228",
+      "name": "SMS Spam Collection",
+      "topic": "sms",
+      "modalities": [
+        "text"
+      ],
+      "languages": [
+        "en"
+      ],
+      "license": "cc-by-4.0",
+      "access": "open",
+      "records": 5574,
+      "papers": [],
+      "summaryZh": "带正常／垃圾标签的英文短信，可作为短信筛查实验的经典基线。",
+      "summaryEn": "English messages labeled as legitimate or spam, useful as a baseline for SMS screening.",
+      "url": "https://archive.ics.uci.edu/dataset/228",
+      "modified": "2024-01-11",
+      "state": "active"
+    },
+    {
+      "id": "phiusiil",
+      "source": "uci",
+      "key": "967",
+      "name": "PhiUSIIL Phishing URL",
+      "topic": "web",
+      "modalities": [
+        "url",
+        "tabular"
+      ],
+      "languages": [],
+      "license": "cc-by-4.0",
+      "access": "open",
+      "records": 235795,
+      "papers": [],
+      "summaryZh": "带真伪标签的 URL 和预提取网页特征，可用于钓鱼分类基线。",
+      "summaryEn": "Labeled URLs and precomputed webpage features for phishing classification baselines.",
+      "url": "https://archive.ics.uci.edu/dataset/967",
+      "modified": "2024-05-12",
+      "state": "active"
+    },
+    {
+      "id": "phreshphish",
+      "source": "hf",
+      "key": "phreshphish/phreshphish",
+      "name": "PhreshPhish",
+      "topic": "web",
+      "modalities": [
+        "url",
+        "html"
+      ],
+      "languages": [],
+      "license": "cc-by-4.0",
+      "access": "open",
+      "records": null,
+      "papers": [
+        "2507.10854"
+      ],
+      "summaryZh": "用于网页钓鱼检测的基准，包含 URL、HTML 及用于复现实验的划分。",
+      "summaryEn": "A phishing website benchmark with URLs, HTML and splits for reproducible evaluation.",
+      "upstreamId": "682434fc6ed29a7ed3756172",
+      "url": "https://huggingface.co/datasets/phreshphish/phreshphish",
+      "downloads": 12555,
+      "modified": "2026-10-24",
+      "state": "active"
+    },
+    {
+      "id": "in-the-wild",
+      "source": "hf",
+      "key": "SpeechAntiSpoofingBenchmarks/InTheWild",
+      "name": "In-the-Wild Audio Deepfake",
+      "topic": "spoof",
+      "modalities": [
+        "audio"
+      ],
+      "languages": [
+        "en"
+      ],
+      "license": "apache-2.0",
+      "access": "open",
+      "records": 31779,
+      "papers": [
+        "2203.16263"
+      ],
+      "summaryZh": "英语真实语音与伪造语音片段，便于检验鉴伪模型在实验室数据之外的表现。",
+      "summaryEn": "Genuine and synthetic English speech for evaluating detectors beyond lab datasets.",
+      "upstreamId": "6a1b65012dd080641960af02",
+      "url": "https://huggingface.co/datasets/SpeechAntiSpoofingBenchmarks/InTheWild",
+      "downloads": 5628,
+      "modified": "2026-12-20",
+      "state": "active"
+    },
+    {
+      "id": "androzoo",
+      "source": "androzoo",
+      "key": "androzoo",
+      "name": "AndroZoo",
+      "topic": "apps",
+      "modalities": [
+        "apk"
+      ],
+      "languages": [],
+      "license": "source",
+      "access": "request",
+      "records": null,
+      "papers": [],
+      "summaryZh": "卢森堡大学维护的 Android 应用研究语料。可作为涉诈应用研究的背景数据，需向项目申请访问。",
+      "summaryEn": "An Android application corpus maintained at the University of Luxembourg. It can provide background data for app analysis and requires approved access.",
+      "url": "https://androzoo.uni.lu/access",
+      "state": "active"
+    }
+  ]
+}

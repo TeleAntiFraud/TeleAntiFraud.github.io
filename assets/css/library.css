@@ -323,6 +323,43 @@ body[data-page="library"] .banner-sky {
   .news-entry h3 { margin-block: 8px; }
 }
 
+/* Read access first, then compare the formats and scale of each dataset. */
+[data-subject="spoof"] { --tint: #a3bcff; }
+.dataset-library .library-tools { flex-wrap: wrap; }
+.lib-dataset header { gap: 8px; flex-wrap: wrap; }
+.dataset-access {
+  color: #a5e4cb;
+  border-inline-start: 1px solid var(--line);
+  padding-inline-start: 9px;
+  font-weight: 500;
+}
+.dataset-access:not([data-access="open"]) { color: #ffcb92; }
+.lib-dataset h3 { font-size: clamp(1.2rem, 1.55vw, 1.49rem); }
+.dataset-format { color: #9ecce2; font-size: .84rem; }
+.dataset-description { font-size: .94rem; line-height: 1.68; color: #ccdfef; margin: 11px 0 17px; }
+.dataset-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px clamp(10px, 1.65vw, 22px);
+  margin: auto 0 0;
+  padding: 10px 0;
+  border-block: 1px solid var(--line);
+  font-size: .84rem;
+}
+.dataset-facts dt { color: var(--muted); font-size: .76rem; }
+.dataset-facts dd { margin: 3px 0 0; color: var(--text); font-variant-numeric: tabular-nums; }
+.lib-dataset footer { padding-top: 10px; gap: 3px 13px; }
+.lib-dataset time { margin-left: auto; color: var(--muted); font-size: .78rem; }
+.dataset-note { display: none; }
+.dataset-library .dataset-note { display: block; margin-top: 22px; font-size: .84rem; color: var(--muted); line-height: 1.65; }
+@media (max-width: 580px) {
+  #library .dataset-library .library-tools { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  .dataset-library #library-views { grid-area: 1 / 2; }
+  .dataset-library .library-tools select { min-width: 0; }
+  .dataset-description { margin-bottom: 12px; }
+  .lib-dataset .dataset-access { font-size: .75rem; }
+}
+
 /* Tool categories share their accent with the research filters. */
 [data-subject="detect"] { --tint: #78d3ff; }
 [data-subject="bench"] { --tint: #ffc68f; }
