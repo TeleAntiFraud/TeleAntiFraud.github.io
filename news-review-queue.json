@@ -9,7 +9,17 @@
       "url": "https://www.hmo.gov.cn/2026/12/23/ARTIe0nPtLGbLGXdm8q2Os7W261223.shtml",
       "status": "text_extracted",
       "body_chars": 672,
-      "images": 0
+      "images": 0,
+      "categorySignals": {
+        "body": [
+          "切勿",
+          "骗局",
+          "风险提示",
+          "预警提示",
+          "正式上线",
+          "上线"
+        ]
+      }
     },
     {
       "article_id": "gov-0901b359b52057d4ad07c327",
@@ -19,7 +29,20 @@
       "url": "https://www.tongren.gov.cn/2026/1222/357702.shtml",
       "status": "text_extracted",
       "body_chars": 497,
-      "images": 0
+      "images": 0,
+      "categorySignals": {
+        "body": [
+          "诈骗套路",
+          "受骗",
+          "工作部署",
+          "反诈宣传",
+          "进校园",
+          "宣讲",
+          "普及",
+          "宣传",
+          "反诈知识"
+        ]
+      }
     },
     {
       "article_id": "gov-743b868e47d6e73ce564e9d9",
@@ -29,7 +52,28 @@
       "url": "https://yzcity.gov.cn/cnyz/bmkx/202612/275ed3c70ed849fc910b1d679478a3f8.shtml",
       "status": "text_extracted",
       "body_chars": 858,
-      "images": 0
+      "images": 0,
+      "categorySignals": {
+        "body": [
+          "诈骗套路",
+          "刷单返利",
+          "受骗",
+          "冒充",
+          "风险提示",
+          "抓获",
+          "破获",
+          "治理",
+          "公安机关",
+          "犯罪嫌疑人",
+          "反诈宣传",
+          "宣传活动",
+          "进校园",
+          "进社区",
+          "进企业",
+          "宣讲",
+          "宣传"
+        ]
+      }
     },
     {
       "article_id": "MzA4MDAzNDk0Mw==:2247495239:1",
@@ -56,7 +100,16 @@
       "url": "https://gxt.fujian.gov.cn/zwgk/xw/hydt/xydt/202612/t20261221_7270070.htm",
       "status": "text_extracted",
       "body_chars": 669,
-      "images": 0
+      "images": 0,
+      "categorySignals": {
+        "body": [
+          "工作会议",
+          "前端治理",
+          "治理",
+          "监管",
+          "AI赋能"
+        ]
+      }
     },
     {
       "article_id": "gov-497b4caf88aef82d49bd726a",
@@ -66,7 +119,23 @@
       "url": "https://www.tj.gov.cn/sy/tjxw/202612/t20261221_7691499.html",
       "status": "text_extracted",
       "body_chars": 2067,
-      "images": 0
+      "images": 0,
+      "categorySignals": {
+        "body": [
+          "冒充公检法",
+          "骗局",
+          "被骗",
+          "受骗",
+          "冒充",
+          "风险提示",
+          "治理",
+          "通报",
+          "进社区",
+          "宣讲",
+          "宣传",
+          "96110"
+        ]
+      }
     },
     {
       "article_id": "gov-43bda4f6762bf78ecd9b0e51",
@@ -76,7 +145,17 @@
       "url": "https://www.beijing.gov.cn/ywdt/zybwdt/202612/t20261218_5000298.html",
       "status": "text_extracted",
       "body_chars": 376,
-      "images": 0
+      "images": 0,
+      "categorySignals": {
+        "body": [
+          "工作会议",
+          "前端治理",
+          "治理",
+          "监管",
+          "人工智能赋能",
+          "人工智能"
+        ]
+      }
     },
     {
       "article_id": "MzI0OTU5MjQ5NQ==:2247509138:1",
@@ -121,7 +200,8 @@
       "date": "2026-12-18",
       "rank": 1797586980.0,
       "biz": "MzI4NDY2MDMwMw==",
-      "source": "安全内参"
+      "source": "安全内参",
+      "attempted": "2026-12-26T16:01+08:00"
     },
     {
       "url": "https://mp.weixin.qq.com/s?__biz=MzU4ODQ3NTM2OA==&mid=2247506678&idx=1&sn=244b5506d5134ccb61d6288efa03427e",
