@@ -16,6 +16,7 @@ on:
       - scripts/collect_wechat_news.py
       - scripts/test_update_news.py
       - scripts/news_review_queue.py
+      - news-review/category-rules.json
       - scripts/sync_news_review_queue.sh
       - assets/data/news.json
 

@@ -1,5 +1,18 @@
 # 资料库维护
 
+## 中国反诈政策
+
+中英文资料库的 `?type=policy` 读取 [policies.json](../assets/data/policies.json)。文件按重点阅读顺序排列，`published` 使用文件发布或修订年份，`updatedAt` 为索引更新日期。按发文机关、文号、标题和版本去重。相同文件的不同转载只保留一个官方链接。保留已有条目的稳定 ID，以免浏览器收藏失效。
+
+使用 PowerShell 7 在仓库根目录运行以下命令。第一条仅提取指定官方网页的候选信息，第二条重新检查全部已收录链接。两者均不写入索引。
+
+```powershell
+./scripts/collect_policies.ps1 -Url 'https://www.court.gov.cn/fabu/xiangqing/310161.html'
+./scripts/collect_policies.ps1 | Format-Table id,status,pageTitle
+```
+
+标题匹配仅说明页面包含该标题。文号线索可能属于被引用的其他文件。遇到 PDF、扫描件、跳转或标题不符时需打开原文复核。确认原文、发文机关、适用地区、条款及期限后再编写双语导读。地方文件统一归入 `local`，其他分类仅放国家级材料。仅提及文件的报道、政策解读和个案公示不收录。收录不表示文件当前有效。用 `python -B -m unittest discover -s scripts` 检查索引，不自动发布。
+
 ## 开源工具
 
 [中文工具页](https://teleantifraud.github.io/zh/library.html?type=code) 和[英文工具页](https://teleantifraud.github.io/library.html?type=code) 读取同一份 [tools.json](../assets/data/tools.json)。浏览器直接读取本站的静态文件，不需要 GitHub token。按 GitHub 仓库地址匹配 `library.json` 的论文链接及 `assets/js/data.js` 的社区成果。
@@ -30,6 +43,21 @@ python3 -B -m unittest discover -s scripts
 4. 工作流检查[在线索引](https://teleantifraud.github.io/assets/data/library.json)，如有差异就[请求 Pages 构建](https://docs.github.com/en/rest/pages/pages#request-a-github-pages-build)并等待文件一致。发布失败时检查 Actions 日志并重新运行，即使没有新增也会复查同步。若 main 有并发更新，重新运行最新 main，勿强推。
 
 运行摘要列出命中数、收录总数及本次变动，可按编号检查[中文资料库](https://teleantifraud.github.io/zh/library.html)和[英文资料库](https://teleantifraud.github.io/library.html)。网页的更新日期只在索引变化时刷新。发现误收或后续撤稿时，在 main 的索引中移除对应记录，同时把不带版本号的编号加入顶层 `excludedIds` 数组，避免下次收回。
+
+## 中国反诈报告
+
+中英文报告页共用 `assets/data/reports.json`。优先收录中国大陆和港澳地区发布的电信网络诈骗专题研究、白皮书、司法统计和地方治理报告。综合报告必须有实质性的反诈分析，并提供具体章节或查找词。只发布消息、没有分析正文的页面不入库。保留来源网址、自写中英文摘要和原文定位，不在网站托管原始附件。
+
+在仓库根目录使用 PowerShell 7.2 或以上版本，可逐条复核现有索引或检查新来源。
+
+```powershell
+./scripts/collect_reports.ps1 | Format-Table ids,status,error
+./scripts/collect_reports.ps1 -Url 'https://www.spp.gov.cn/xwfbh/wsfbt/202311/t20231130_635181.shtml'
+```
+
+脚本只读，按网址去重。同一公报内的不同报告可以共用来源，分别填写独立标题、发布机构和从 1 开始的 PDF 文件页序号 `page`，不使用印刷页码。PDF 内容与核验时记录的 SHA-256 一致时返回 `pdf-match`。网页按正文长度、反诈词和标题或 `focus` 查找词进行初筛，命中返回 `text-match`。新来源、附件变更或内容不符返回 `review`，读取失败返回 `unavailable`。人工打开原文确认范围、定位和摘要，尤其注意年度统计及阶段性通报的口径差异。浏览器不支持跳页或文本定位时，按卡片提示在原文内查找。
+
+录入时 `published` 用报告期末年，无明确报告期则用发布年。保持已有 `id` 不变以保留收藏。按精选顺序整理，更新 `updatedAt`，运行 `python -B -m unittest discover -s scripts`。报告目前由人工核验后更新，不随下方的论文自动发布流程变更。
 
 ## 日后切换人工审核
 

@@ -28,7 +28,7 @@ def merge(report, previous, now=None):
         records[ident] = {
             "article_id": ident, "title": entry["title"], "publisher_account": entry["publisher"],
             "publish_time": entry["published"], "url": entry["url"], "status": row["status"],
-            **{key: row[key] for key in ("body_chars", "images", "ocr", "discoveredVia") if key in row},
+            **{key: row[key] for key in ("body_chars", "images", "ocr", "discoveredVia", "categorySignals") if key in row},
         }
     new = sorted(records.values(),
                  key=lambda row: (row["publish_time"], row["article_id"]), reverse=True)[:150]

@@ -75,6 +75,14 @@ summary { cursor:pointer; color:var(--teal); font-weight:600; }
 .coverage { padding:8px 10px; margin-block:14px 13px; border-left:2px solid #729c9b; background:#eff4f2; color:var(--muted); font-size:.84rem; }
 label { display:block; font-weight:650; margin:12px 0 5px; }
 label span { font-size:.78rem; margin-inline-start:5px; font-weight:400; }
+.category-advice { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 12px; margin-top:6px; font-size:.86rem; color:var(--teal); }
+#category-hint { flex:1 1 18em; overflow-wrap:anywhere; }
+#use-category { padding:3px 9px; color:var(--teal); border-color:#a4c2bf; background:#e4f2ed; font-weight:600; }
+.category-guide { margin-top:6px; color:var(--muted); font-size:.85rem; }
+.category-guide p { margin-top:6px; }
+.category-guide dl { display:grid; grid-template-columns:auto 1fr; gap:5px 12px; margin:8px 0 0; }
+.category-guide dt { color:var(--ink); font-weight:600; }
+.category-guide dd { margin:0; }
 input,textarea,select,button { border:1px solid #b9ccce; border-radius:6px; font:inherit; color:var(--ink); background:#fbfdfb; }
 input,select,textarea { width:100%; padding:8px 10px; }
 textarea { resize:vertical; } .optional textarea { margin-top:7px; }
