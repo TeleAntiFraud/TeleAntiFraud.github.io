@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-27",
   "results": [
     {
       "article_id": "gov-748ade205d6132855293f98d",
@@ -209,7 +209,8 @@
       "date": "2026-12-07",
       "rank": 1796635200.0,
       "biz": "MzU4ODQ3NTM2OA==",
-      "source": "慢雾科技"
+      "source": "慢雾科技",
+      "attempted": "2026-12-27T15:45+08:00"
     },
     {
       "url": "https://mp.weixin.qq.com/s?__biz=MzI3NDY3NDUxNg==&mid=2247505942&idx=1&sn=63aede51848c4d0873036d12b15bbb6f",
@@ -224,14 +225,6 @@
       "title": "绕开电信网的诈骗新物种：2026 涉诈黑灰产脱网演进与跨行业外溢研究报告",
       "date": "2026-11-30",
       "rank": 1796019840.0,
-      "biz": "MzI3NDY3NDUxNg==",
-      "source": "威胁猎人 Threat Hunter"
-    },
-    {
-      "url": "https://mp.weixin.qq.com/s?__biz=MzI3NDY3NDUxNg==&mid=2247505670&idx=1&sn=f0647f715dfc21daae974251a02c369a",
-      "title": "资金打入真实对公户仍被骗？企业采购涉诈资金链与“冒名认款”风险解析",
-      "date": "2026-11-26",
-      "rank": 1795664280.0,
       "biz": "MzI3NDY3NDUxNg==",
       "source": "威胁猎人 Threat Hunter"
     }
