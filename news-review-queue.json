@@ -1,6 +1,24 @@
 {
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-28",
   "results": [
+    {
+      "article_id": "gov-96e2144974e33b214531dcdc",
+      "title": "96110来电一定要接！北京警方发布寒假防骗提示",
+      "publisher_account": "北京日报",
+      "publish_time": "2026-12-24T15:24+08:00",
+      "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202612/t20261224_5014899.html",
+      "status": "text_extracted",
+      "body_chars": 1355,
+      "images": 0,
+      "categorySignals": {
+        "body": [
+          "切勿",
+          "被骗",
+          "96110来电",
+          "96110"
+        ]
+      }
+    },
     {
       "article_id": "gov-748ade205d6132855293f98d",
       "title": "“反诈程式”资料库预警提示 延伸至“跨境支付通” 司警局与金管局深化协作 筑牢跨境资金安全防线",
@@ -218,7 +236,8 @@
       "date": "2026-12-04",
       "rank": 1796356920.0,
       "biz": "MzI3NDY3NDUxNg==",
-      "source": "威胁猎人 Threat Hunter"
+      "source": "威胁猎人 Threat Hunter",
+      "attempted": "2026-12-28T16:50+08:00"
     },
     {
       "url": "https://mp.weixin.qq.com/s?__biz=MzI3NDY3NDUxNg==&mid=2247505907&idx=1&sn=020505f7081fef4d2ee66704103a616d",
