@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-28",
   "datasets": [
     {
       "id": "teleantifraud",
@@ -25,7 +25,7 @@
       "summaryEn": "Chinese telecom fraud audio and dialogues with risk annotations and evaluation materials.",
       "upstreamId": "69d8586e154944bdc13b8c8b",
       "url": "https://huggingface.co/datasets/JimmyMa99/TeleAntiFraud",
-      "downloads": 747,
+      "downloads": 902,
       "modified": "2026-04-11",
       "state": "active"
     },
@@ -52,7 +52,7 @@
       "summaryEn": "Tests restoration of obfuscated platform messages. The public release contains synthetic inputs, with scoring references available separately.",
       "upstreamId": "6ab5fb0db386daf00bc3110c",
       "url": "https://huggingface.co/datasets/leonliuzx/riskchainbench-task1-paper-inputs",
-      "downloads": 72,
+      "downloads": 70,
       "modified": "2026-09-25",
       "state": "active"
     },
@@ -103,7 +103,7 @@
       "summaryEn": "Synthetic Chinese conversations grounded in public case narratives, with paired audio and hierarchical fraud labels.",
       "upstreamId": "6a04834cc984fbbd45eba38a",
       "url": "https://huggingface.co/datasets/jensenlx/FraudRecon",
-      "downloads": 1090,
+      "downloads": 1141,
       "modified": "2026-12-12",
       "state": "active"
     },
@@ -128,7 +128,7 @@
       "summaryEn": "Chinese speech deepfake data for telecom research, with evaluation across acoustic authenticity and semantic risk.",
       "upstreamId": "69cd04e5f43752048e299a61",
       "url": "https://huggingface.co/datasets/Izzyzlin/CFSDD",
-      "downloads": 96,
+      "downloads": 99,
       "modified": "2026-06-05",
       "state": "active"
     },
@@ -196,7 +196,7 @@
       "summaryEn": "A phishing website benchmark with URLs, HTML and splits for reproducible evaluation.",
       "upstreamId": "682434fc6ed29a7ed3756172",
       "url": "https://huggingface.co/datasets/phreshphish/phreshphish",
-      "downloads": 13568,
+      "downloads": 13938,
       "modified": "2026-10-24",
       "state": "active"
     },
@@ -222,7 +222,7 @@
       "summaryEn": "Genuine and synthetic English speech for evaluating detectors beyond lab datasets.",
       "upstreamId": "6a1b65012dd080641960af02",
       "url": "https://huggingface.co/datasets/SpeechAntiSpoofingBenchmarks/InTheWild",
-      "downloads": 5829,
+      "downloads": 5918,
       "modified": "2026-12-20",
       "state": "active"
     },
