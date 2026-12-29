@@ -48,7 +48,7 @@
     timer = setTimeout(() => {
       active = (active + 1) % eras.length;
       display();
-    }, 12000);
+    }, 3000);
   }
 
   play.addEventListener("click", () => {

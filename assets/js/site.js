@@ -374,7 +374,7 @@
     const join = document.querySelector(".site-nav a[target='_blank']").href;
     const columns = [
       [label("研究", "Research"), [
-        [label("论文成果", "Publications"), "publications.html"],
+        [label("前沿成果", "Research Frontiers"), "publications.html"],
         [label("资料库", "Library"), "library.html"],
         [label("研究图谱", "Research map"), "index.html#research-map"],
         [label("科研进展", "Milestones"), "index.html#milestones"]

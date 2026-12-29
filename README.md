@@ -2,7 +2,7 @@
 
 [中文首页](https://teleantifraud.github.io/zh/) · [English site](https://teleantifraud.github.io/) · [反诈资料库](https://teleantifraud.github.io/zh/library.html)
 
-这是 TeleAntiFraud 社区官网的沉浸版，包含通信地球、反诈历程、研究图谱、论文成果、社区成员与反诈资料库。中英文页面共用数据和静态资源。
+这是 TeleAntiFraud 社区官网的沉浸版，包含通信地球、反诈历程、研究图谱、前沿成果、社区成员与反诈资料库。中英文页面共用数据和静态资源。
 
 ## 本地预览
 
