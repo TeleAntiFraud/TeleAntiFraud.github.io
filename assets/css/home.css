@@ -314,7 +314,7 @@ html[lang="zh-CN"] .lead { text-wrap: balance; }
 #campuses a:hover { color: var(--ice); }
 #campuses img { width: 28px; height: 28px; border-radius: 50%; background: white; }
 #campuses a::after { content: "↗"; color: var(--ice); margin-left: auto; }
-@media (prefers-reduced-motion: no-preference) {
+@media all {
   .hero:not(.paused) .scene-next svg { animation: drift 2s ease-in-out infinite; }
   .hero-copy > * { animation: arrive .95s cubic-bezier(.19,1,.35,1) both; }
   .hero-copy > :nth-child(n+3) { animation-delay: .15s; }
@@ -654,7 +654,7 @@ main [data-topic="agents"] { --topic: #8fcaff; }
 .map-section .paper-title:hover { color: #80ecdc; }
 .map-section .arxiv .resource-icon { background: white; border-radius: 3px; }
 .motion-paused .map-section .map-wires .lit { animation-play-state: paused; }
-@media (prefers-reduced-motion: no-preference) {
+@media all {
   body:not(.motion-paused) .map-section .charted .map-wires {
     animation: trace-stars 1.15s ease-out both;
   }
@@ -734,9 +734,7 @@ main [data-topic="agents"] { --topic: #8fcaff; }
   #research-map { padding-inline: 16px; scroll-margin-top: 70px; }
   #map-title { font-size: 1.65rem; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .site-header, .star-field { transition: none; }
-}
+
 
 /* The invitation and university wall share the same pool of light. */
 .cta-band {

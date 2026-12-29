@@ -469,12 +469,9 @@ html .page-hero .eyebrow {
   .search-box { padding-inline: 10px; gap: 6px; }
   .search-box input { font-size: .82rem; }
 }
-@media (prefers-reduced-motion: no-preference) {
+@media all {
   .banner-sky canvas { animation: reveal-sky 1.15s ease-out; }
   .banner-sky .research-signal { animation: reveal-sky .9s ease-out, receive-signal 1.6s ease-out; }
   @keyframes receive-signal { from { transform: translateX(2%) scaleY(.65); } }
   @keyframes reveal-sky { from { opacity: 0; } }
-}
-@media (prefers-reduced-motion: reduce) {
-  .member-card:is(:hover, :focus-visible) .member-avatar { transform: none; transition: none; }
 }

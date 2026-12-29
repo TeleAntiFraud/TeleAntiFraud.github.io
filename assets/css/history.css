@@ -229,7 +229,7 @@
   .era-tabs button { font-size: clamp(.7rem, 3vw, .8rem); }
   .show-eras { font-size: .8rem; gap: 6px; }
 }
-@media (prefers-reduced-motion: no-preference) {
+@media all {
   body:not(.motion-paused) .era-panel:not([hidden]) .era-art { animation: illuminate 1.2s ease-out both; }
   body:not(.motion-paused) .era-panel:not([hidden]) .era-copy { animation: illustrate 1s ease-out both; }
   @keyframes illuminate { from { opacity: 0; transform: translateY(8px) scale(.97); } }

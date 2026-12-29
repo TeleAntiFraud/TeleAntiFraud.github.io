@@ -333,8 +333,7 @@
 
     const hero = document.querySelector(".hero");
     const toggles = document.querySelectorAll(".motion-toggle");
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let paused = motion.matches;
+    let paused = false;
     function syncMotion() {
       hero.classList.toggle("paused", paused);
       document.body.classList.toggle("motion-paused", paused);
@@ -352,10 +351,6 @@
       paused = !paused;
       syncMotion();
     }));
-    motion.addEventListener("change", () => {
-      paused = motion.matches;
-      syncMotion();
-    });
     syncMotion();
     let visible = false;
     new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(stage);

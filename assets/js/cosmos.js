@@ -8,7 +8,6 @@ window.renderCosmos = function renderCosmos(container) {
   if (!ctx) return;
   sky.style.opacity = "0";
   container.prepend(sky);
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let targetWidth = 0, targetHeight = 0, revision = 0;
   const tau = Math.PI * 2;
   const smooth = n => n * n * (3 - 2 * n);
@@ -158,7 +157,7 @@ window.renderCosmos = function renderCosmos(container) {
   }
 
   let visible = false, timer, frame;
-  const paused = () => reduced.matches || document.body.classList.contains("motion-paused");
+  const paused = () => document.body.classList.contains("motion-paused");
   function move() {
     frame = 0;
     if (!visible || paused()) return;

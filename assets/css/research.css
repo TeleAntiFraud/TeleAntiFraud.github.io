@@ -363,6 +363,3 @@ body:has(.research-dialog[open]) { overflow: hidden; }
   .map-preview { display: none; }
   .publication-thumb img { padding: 5px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .map-wires .lit { animation: none; stroke-dasharray: none; }
-}

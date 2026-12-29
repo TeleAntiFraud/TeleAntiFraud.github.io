@@ -1393,30 +1393,3 @@ main {
 @media (max-width: 380px) {
   .partner-group .partner-grid { grid-template-columns: minmax(0, 1fr); }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-
-  .hero,
-  .page-hero,
-  .home-columns,
-  .publication-table-section,
-  .community-layout,
-  .cta-band,
-  .home-publications {
-    animation: none;
-    opacity: 1;
-    transform: none;
-  }
-
-  .school-wall a:is(:hover, :focus-visible) img {
-    transform: none;
-  }
-
-  .school-wall img,
-  .slider-track,
-  .site-nav.is-ready::before,
-  .lang-switch.is-ready::before {
-    transition: none;
-  }
-}
