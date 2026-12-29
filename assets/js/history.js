@@ -7,8 +7,8 @@
   const expand = history.querySelector(".show-eras");
   const labels = language ? ["Show all", "Collapse"] : ["展开全部", "收起"];
   const play = history.querySelector(".play-eras");
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  let paused = reduced.matches;
+  // The yearbook has its own playback control. Reduced motion is handled by CSS.
+  let paused = false;
   let visible = false;
   let timer;
   let active = 0;
@@ -41,8 +41,8 @@
 
   function schedule() {
     clearTimeout(timer);
-    const stopped = paused || document.body.classList.contains("motion-paused");
-    play.hidden = expanded || document.body.classList.contains("motion-paused");
+    const stopped = paused;
+    play.hidden = expanded;
     play.textContent = language ? (stopped ? "Play" : "Pause") : (stopped ? "自动播放" : "暂停播放");
     if (stopped || expanded || !visible || document.hidden || panels.matches(":focus-within")) return;
     timer = setTimeout(() => {
@@ -58,15 +58,10 @@
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     schedule();
-  }).observe(panels);
+  }).observe(history);
   document.addEventListener("visibilitychange", schedule);
   panels.addEventListener("focusin", schedule);
   panels.addEventListener("focusout", () => queueMicrotask(schedule));
-  reduced.addEventListener("change", () => {
-    paused = reduced.matches;
-    schedule();
-  });
-  new MutationObserver(schedule).observe(document.body, { attributes: true, attributeFilter: ["class"] });
 
   function display() {
     schedule();
