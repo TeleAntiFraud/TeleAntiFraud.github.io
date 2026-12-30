@@ -1,6 +1,18 @@
 {
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-30",
   "papers": [
+    {
+      "id": "2612.44229",
+      "title": "Evaluating Mobile Agent Safety in Real-World Scam Scenarios",
+      "authors": [
+        "Xinyi Wu",
+        "Siquan Li",
+        "Yihe Huang",
+        "Geng Hong"
+      ],
+      "published": "2026-12-28",
+      "topic": "other"
+    },
     {
       "id": "2612.26774",
       "title": "SCAMBRIDGE: Bridging Language Models and Humans in Scam Detection through Psychological Techniques",
