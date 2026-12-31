@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30",
+  "updatedAt": "2026-12-31",
   "tools": [
     {
       "repo": "JimmyMa99/TeleAntiFraud",
@@ -106,7 +106,7 @@
       "license": "MIT",
       "spdx": "MIT",
       "language": "Python",
-      "stars": 4,
+      "stars": 5,
       "forks": 2,
       "pushed": "2026-04-24",
       "state": "active",
@@ -142,8 +142,8 @@
       "license": "GPL-3.0",
       "spdx": "GPL-3.0",
       "language": "Python",
-      "stars": 22638,
-      "forks": 3889,
+      "stars": 22652,
+      "forks": 3891,
       "pushed": "2026-12-23",
       "state": "active",
       "mode": "local"
@@ -179,9 +179,9 @@
       "license": "MIT",
       "spdx": "MIT",
       "language": "Python",
-      "stars": 21517,
-      "forks": 2231,
-      "pushed": "2026-12-30",
+      "stars": 21532,
+      "forks": 2236,
+      "pushed": "2026-12-31",
       "state": "active",
       "mode": "local"
     },
@@ -197,8 +197,8 @@
       "license": "Apache-2.0",
       "spdx": "Apache-2.0",
       "language": "Python",
-      "stars": 95178,
-      "forks": 11861,
+      "stars": 95223,
+      "forks": 11866,
       "pushed": "2026-12-03",
       "state": "active",
       "mode": "local"
@@ -215,8 +215,8 @@
       "license": "MIT",
       "spdx": "MIT",
       "language": "Python",
-      "stars": 12955,
-      "forks": 1622,
+      "stars": 12971,
+      "forks": 1624,
       "pushed": "2026-12-27",
       "state": "active",
       "mode": "local"
