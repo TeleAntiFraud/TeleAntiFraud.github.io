@@ -1,6 +1,23 @@
 {
-  "updatedAt": "2026-12-30",
+  "updatedAt": "2026-12-31",
   "results": [
+    {
+      "article_id": "gov-dd7389c37a8946fc7aac15fe",
+      "title": "市公安局：九江市打击治理电信网络诈骗工作视频调度会召开",
+      "publisher_account": "中共九江市委、九江市人民政府门户网站",
+      "publish_time": "2026-12-30T00:00+08:00",
+      "url": "https://www.jiujiang.gov.cn/zwzx/bmyw/202612/t20261230_7398136.html",
+      "status": "text_extracted",
+      "body_chars": 433,
+      "images": 0,
+      "categorySignals": {
+        "body": [
+          "前端治理",
+          "治理",
+          "通报"
+        ]
+      }
+    },
     {
       "article_id": "gov-96e2144974e33b214531dcdc",
       "title": "96110来电一定要接！北京警方发布寒假防骗提示",
@@ -210,7 +227,7 @@
       "rank": 1797845640.0,
       "biz": "MzA5MzE5MDAzOA==",
       "source": "中国信息安全",
-      "attempted": "2026-12-26T15:48+08:00"
+      "attempted": "2026-12-31T16:34+08:00"
     },
     {
       "url": "https://mp.weixin.qq.com/s?__biz=MzI4NDY2MDMwMw==&mid=2247517067&idx=2&sn=9fb5dde843363ed3459f7fd2ba676b0f",
@@ -238,15 +255,6 @@
       "biz": "MzI3NDY3NDUxNg==",
       "source": "威胁猎人 Threat Hunter",
       "attempted": "2026-12-28T16:50+08:00"
-    },
-    {
-      "url": "https://mp.weixin.qq.com/s?__biz=MzI3NDY3NDUxNg==&mid=2247505907&idx=1&sn=020505f7081fef4d2ee66704103a616d",
-      "title": "绕开电信网的诈骗新物种：2026 涉诈黑灰产脱网演进与跨行业外溢研究报告",
-      "date": "2026-11-30",
-      "rank": 1796019840.0,
-      "biz": "MzI3NDY3NDUxNg==",
-      "source": "威胁猎人 Threat Hunter",
-      "attempted": "2026-12-29T16:50+08:00"
     }
   ]
 }
