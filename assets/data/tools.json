@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2027-01-01",
   "tools": [
     {
       "repo": "JimmyMa99/TeleAntiFraud",
@@ -142,8 +142,8 @@
       "license": "GPL-3.0",
       "spdx": "GPL-3.0",
       "language": "Python",
-      "stars": 22652,
-      "forks": 3891,
+      "stars": 22655,
+      "forks": 3893,
       "pushed": "2026-12-23",
       "state": "active",
       "mode": "local"
@@ -161,7 +161,7 @@
       "spdx": "NOASSERTION",
       "language": "Python",
       "stars": 1156,
-      "forks": 203,
+      "forks": 202,
       "pushed": "2025-08-20",
       "state": "active",
       "licenseDigest": "44ac394fae2ed10bbbe021936425043e6b7bc9f91014d42f3dd9f1c0803d31d1",
@@ -179,9 +179,9 @@
       "license": "MIT",
       "spdx": "MIT",
       "language": "Python",
-      "stars": 21532,
-      "forks": 2236,
-      "pushed": "2026-12-31",
+      "stars": 21542,
+      "forks": 2237,
+      "pushed": "2027-01-01",
       "state": "active",
       "mode": "local"
     },
@@ -197,8 +197,8 @@
       "license": "Apache-2.0",
       "spdx": "Apache-2.0",
       "language": "Python",
-      "stars": 95223,
-      "forks": 11866,
+      "stars": 95259,
+      "forks": 11877,
       "pushed": "2026-12-03",
       "state": "active",
       "mode": "local"
@@ -215,9 +215,9 @@
       "license": "MIT",
       "spdx": "MIT",
       "language": "Python",
-      "stars": 12971,
-      "forks": 1624,
-      "pushed": "2026-12-27",
+      "stars": 12984,
+      "forks": 1626,
+      "pushed": "2026-12-31",
       "state": "active",
       "mode": "local"
     }
